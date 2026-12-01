@@ -1,0 +1,1442 @@
+[
+ {
+  "species": "Albarracin Mountain Bush-cricket",
+  "scientific_name": "Antaxius kraussii",
+  "xc_ids": [
+   "866289",
+   "866290",
+   "866291",
+   "966517",
+   "966518",
+   "1033096",
+   "1033097",
+   "1033098",
+   "1033102",
+   "1033103",
+   "1033108",
+   "1033109"
+  ]
+ },
+ {
+  "species": "Alpine Saddle-backed Bush-cricket",
+  "scientific_name": "Ephippiger terrestris",
+  "xc_ids": [
+   "967335",
+   "967336",
+   "967337",
+   "967338",
+   "967339",
+   "967340",
+   "967341",
+   "970002",
+   "970034",
+   "970035",
+   "970036",
+   "970037"
+  ]
+ },
+ {
+  "species": "Balkan Ornate Bush-cricket",
+  "scientific_name": "Metaplastes ornatus",
+  "xc_ids": [
+   "867733",
+   "867734",
+   "867735",
+   "877144",
+   "877145",
+   "877146",
+   "877147",
+   "877148",
+   "907354",
+   "907355",
+   "907361",
+   "907363"
+  ]
+ },
+ {
+  "species": "Balkan Saw Bush-cricket",
+  "scientific_name": "Barbitistes yersini",
+  "xc_ids": [
+   "885276",
+   "885277",
+   "886942",
+   "886943",
+   "887064",
+   "887065",
+   "887076",
+   "887084",
+   "970588",
+   "970847",
+   "970850",
+   "1008872"
+  ]
+ },
+ {
+  "species": "Basque Bush-cricket",
+  "scientific_name": "Zeuneriana abbreviata",
+  "xc_ids": [
+   "969922",
+   "969923",
+   "969924",
+   "969925",
+   "969926",
+   "969927",
+   "969928",
+   "969929",
+   "969995",
+   "969999",
+   "970000",
+   "1038592"
+  ]
+ },
+ {
+  "species": "Bei-Bienko's Bush-cricket",
+  "scientific_name": "Yersinella beybienkoi",
+  "xc_ids": [
+   "970239",
+   "970240",
+   "970241",
+   "970619",
+   "970620",
+   "970621",
+   "970688",
+   "970690",
+   "970691",
+   "970694",
+   "970695",
+   "1037632"
+  ]
+ },
+ {
+  "species": "Bellied Bright Bush-cricket",
+  "scientific_name": "Poecilimon thoracicus",
+  "xc_ids": [
+   "869634",
+   "869635",
+   "869636",
+   "876701",
+   "886797",
+   "886798",
+   "886799",
+   "886800",
+   "886801",
+   "886802",
+   "886803",
+   "886804"
+  ]
+ },
+ {
+  "species": "Blackwinged Saw Bush-cricket",
+  "scientific_name": "Ancistrura nigrovittata",
+  "xc_ids": [
+   "866226",
+   "876358",
+   "876359",
+   "876360",
+   "876361",
+   "876362",
+   "876363",
+   "876364",
+   "876365",
+   "876366",
+   "876367",
+   "907380"
+  ]
+ },
+ {
+  "species": "Blunt Plump Bush-cricket",
+  "scientific_name": "Isophya obtusa",
+  "xc_ids": [
+   "876730",
+   "876731",
+   "876732",
+   "876733",
+   "876734",
+   "907608",
+   "907614",
+   "907616",
+   "907919",
+   "907920",
+   "907921",
+   "907922"
+  ]
+ },
+ {
+  "species": "Bronze Glandular Bush-cricket",
+  "scientific_name": "Bradyporus dasypus",
+  "xc_ids": [
+   "866468",
+   "866469",
+   "866470",
+   "866471",
+   "866472",
+   "866473",
+   "866474",
+   "866475",
+   "866476",
+   "866477",
+   "866478",
+   "866479"
+  ]
+ },
+ {
+  "species": "Calabrian Green Bush-cricket",
+  "scientific_name": "Tettigonia silana",
+  "xc_ids": [
+   "970333",
+   "970440",
+   "970442",
+   "970443",
+   "970444",
+   "970445",
+   "970447",
+   "970448",
+   "970458",
+   "970459",
+   "970460",
+   "970461"
+  ]
+ },
+ {
+  "species": "Chopard's Bright Bush-cricket",
+  "scientific_name": "Poecilimon chopardi",
+  "xc_ids": [
+   "868546",
+   "868547",
+   "877177",
+   "877178",
+   "877179",
+   "877180",
+   "877181",
+   "877183",
+   "877192",
+   "877193",
+   "877215",
+   "877216"
+  ]
+ },
+ {
+  "species": "Chopard's Mountain Bush-cricket",
+  "scientific_name": "Antaxius chopardi",
+  "xc_ids": [
+   "966386",
+   "966387",
+   "966388",
+   "966389",
+   "966390",
+   "966391",
+   "966392",
+   "966393",
+   "966394",
+   "966395",
+   "966396",
+   "966397"
+  ]
+ },
+ {
+  "species": "Common Green grasshopper",
+  "scientific_name": "Omocestus viridulus",
+  "xc_ids": [
+   "752275",
+   "752276",
+   "752277",
+   "752278",
+   "752419",
+   "752420",
+   "757980",
+   "757982",
+   "766765",
+   "772378",
+   "779468",
+   "786541"
+  ]
+ },
+ {
+  "species": "Cordoba Bush-cricket",
+  "scientific_name": "Pterolepis cordubensis",
+  "xc_ids": [
+   "968343",
+   "968344",
+   "968345",
+   "968347",
+   "968348",
+   "968349",
+   "968350",
+   "968351",
+   "1023255",
+   "1023256",
+   "1023258",
+   "1023259"
+  ]
+ },
+ {
+  "species": "Corsican Bush-cricket",
+  "scientific_name": "Rhacocleis corsicana",
+  "xc_ids": [
+   "969287",
+   "969288",
+   "969289",
+   "969290",
+   "969291",
+   "969292",
+   "969293",
+   "969294",
+   "969295",
+   "969296",
+   "969297",
+   "969298"
+  ]
+ },
+ {
+  "species": "Corsican grasshopper",
+  "scientific_name": "Chorthippus corsicus",
+  "xc_ids": [
+   "928410",
+   "928411",
+   "928435",
+   "928436",
+   "928437",
+   "928438",
+   "928439",
+   "928441",
+   "928442",
+   "928443",
+   "966958",
+   "966959"
+  ]
+ },
+ {
+  "species": "Dark-palped Toothed grasshopper",
+  "scientific_name": "Stenobothrus grammicus",
+  "xc_ids": [
+   "1017538",
+   "1017739",
+   "1017741",
+   "1017742",
+   "1017743",
+   "1017744",
+   "1017746",
+   "1017748",
+   "1017750",
+   "1017751",
+   "1017754",
+   "1017821"
+  ]
+ },
+ {
+  "species": "Domogled Meadow Bush-cricket",
+  "scientific_name": "Broughtonia domogledi",
+  "xc_ids": [
+   "907680",
+   "907684",
+   "907685",
+   "907686",
+   "907687",
+   "907688",
+   "907689",
+   "907690",
+   "907948",
+   "908308",
+   "908309",
+   "908310"
+  ]
+ },
+ {
+  "species": "Durmitor Bright Bush-cricket",
+  "scientific_name": "Poecilimon pseudornatus",
+  "xc_ids": [
+   "907429",
+   "907439",
+   "907440",
+   "907441",
+   "907442",
+   "907587",
+   "907588",
+   "907863",
+   "907865",
+   "908141",
+   "908142",
+   "908143"
+  ]
+ },
+ {
+  "species": "Durmitor Plump Bush-cricket",
+  "scientific_name": "Isophya clara",
+  "xc_ids": [
+   "865160",
+   "865161",
+   "865162",
+   "865171",
+   "865173",
+   "865240",
+   "865245",
+   "865246",
+   "865247",
+   "865248",
+   "865249",
+   "865250"
+  ]
+ },
+ {
+  "species": "Ebner's Bright Bush-cricket",
+  "scientific_name": "Poecilimon ebneri",
+  "xc_ids": [
+   "877174",
+   "877175",
+   "877176",
+   "887339",
+   "887340",
+   "887341",
+   "907566",
+   "907567",
+   "907568",
+   "907569",
+   "907582",
+   "907583"
+  ]
+ },
+ {
+  "species": "Elegant Bright Bush-cricket",
+  "scientific_name": "Poecilimon elegans",
+  "xc_ids": [
+   "970528",
+   "970529",
+   "970530",
+   "970531",
+   "970536",
+   "970537",
+   "970538",
+   "970539",
+   "970540",
+   "970541",
+   "970542",
+   "970842"
+  ]
+ },
+ {
+  "species": "Elegant Saddle Bush-cricket",
+  "scientific_name": "Uromenus elegans",
+  "xc_ids": [
+   "885681",
+   "885682",
+   "885683",
+   "885684",
+   "885685",
+   "885686",
+   "970545",
+   "970548",
+   "970561",
+   "970562",
+   "970564",
+   "970568"
+  ]
+ },
+ {
+  "species": "Exposed Saddle Bush-cricket",
+  "scientific_name": "Synephippius obvius",
+  "xc_ids": [
+   "1039274",
+   "1039327",
+   "1039362",
+   "1039412",
+   "1039415",
+   "1039416",
+   "1039417",
+   "1039420",
+   "1039566",
+   "1039567",
+   "1039569",
+   "1039570"
+  ]
+ },
+ {
+  "species": "Fat-bellied Saddle Bush-cricket",
+  "scientific_name": "Pycnogaster jugicola",
+  "xc_ids": [
+   "870094",
+   "870095",
+   "870096",
+   "870097",
+   "870098",
+   "870099",
+   "870100",
+   "926194",
+   "926219",
+   "926225",
+   "926357",
+   "927706"
+  ]
+ },
+ {
+  "species": "Field grasshopper",
+  "scientific_name": "Chorthippus brunneus",
+  "xc_ids": [
+   "751545",
+   "751831",
+   "752037",
+   "752156",
+   "752229",
+   "753039",
+   "753092",
+   "754049",
+   "754708",
+   "760827",
+   "776070",
+   "786687"
+  ]
+ },
+ {
+  "species": "Fuss' Bright Bush-cricket",
+  "scientific_name": "Poecilimon fussii",
+  "xc_ids": [
+   "868633",
+   "868634",
+   "868635",
+   "868636",
+   "868637",
+   "868638",
+   "868639",
+   "868640",
+   "868641",
+   "868642",
+   "868643",
+   "868644"
+  ]
+ },
+ {
+  "species": "Gargano Marbled Bush-cricket",
+  "scientific_name": "Eupholidoptera garganica",
+  "xc_ids": [
+   "887250",
+   "887251",
+   "887252",
+   "887253",
+   "887254",
+   "887255",
+   "887256",
+   "907910",
+   "907911",
+   "969976",
+   "969977",
+   "970194"
+  ]
+ },
+ {
+  "species": "Ghiliani's Alpine Bush-cricket",
+  "scientific_name": "Anonconotus ghilianii",
+  "xc_ids": [
+   "966455",
+   "966456",
+   "966457",
+   "966458",
+   "966459",
+   "966460",
+   "966461",
+   "966462",
+   "966463",
+   "966464",
+   "966465",
+   "966466"
+  ]
+ },
+ {
+  "species": "Greek Marbled Bush-cricket",
+  "scientific_name": "Eupholidoptera megastyla",
+  "xc_ids": [
+   "886855",
+   "886856",
+   "886857",
+   "886858",
+   "887089",
+   "887090",
+   "907385",
+   "907386",
+   "907387",
+   "907394",
+   "907395",
+   "907396"
+  ]
+ },
+ {
+  "species": "Hidden Marbled Bush-cricket",
+  "scientific_name": "Eupholidoptera latens",
+  "xc_ids": [
+   "866927",
+   "866928",
+   "866929",
+   "866930",
+   "866931",
+   "866932",
+   "866933",
+   "866934",
+   "866935",
+   "866936",
+   "866937",
+   "866938"
+  ]
+ },
+ {
+  "species": "Iberian grasshopper",
+  "scientific_name": "Omocestus bolivari",
+  "xc_ids": [
+   "853098",
+   "853099",
+   "853100",
+   "853101",
+   "853102",
+   "853103",
+   "853104",
+   "853105",
+   "853107",
+   "853108",
+   "853109",
+   "853110"
+  ]
+ },
+ {
+  "species": "Iberian Straw grasshopper",
+  "scientific_name": "Euchorthippus chopardi",
+  "xc_ids": [
+   "939353",
+   "939368",
+   "967206",
+   "1011940",
+   "1011941",
+   "1011943",
+   "1011945",
+   "1012027",
+   "1012045",
+   "1015550",
+   "1015639",
+   "1017537"
+  ]
+ },
+ {
+  "species": "Iberian Striped Bush-cricket",
+  "scientific_name": "Odontura aspericauda",
+  "xc_ids": [
+   "849024",
+   "849026",
+   "849027",
+   "849032",
+   "849033",
+   "849034",
+   "849036",
+   "849054",
+   "867750",
+   "867751",
+   "867752",
+   "867753"
+  ]
+ },
+ {
+  "species": "Idi Marbled Bush-cricket",
+  "scientific_name": "Eupholidoptera forcipata",
+  "xc_ids": [
+   "886694",
+   "886695",
+   "886696",
+   "886697",
+   "886698",
+   "886699",
+   "886700",
+   "886701",
+   "886702",
+   "886703",
+   "886704",
+   "886705"
+  ]
+ },
+ {
+  "species": "Italian Ornate Bush-cricket",
+  "scientific_name": "Metaplastes pulchripennis",
+  "xc_ids": [
+   "967937",
+   "967938",
+   "967939",
+   "967940",
+   "970578",
+   "970580",
+   "970581",
+   "970585",
+   "970586",
+   "970587",
+   "1015513",
+   "1015520"
+  ]
+ },
+ {
+  "species": "Large Marsh grasshopper",
+  "scientific_name": "Stethophyma grossum",
+  "xc_ids": [
+   "1032075",
+   "1032077",
+   "1032079",
+   "1032080",
+   "1032081",
+   "1038447",
+   "1038451",
+   "1038461",
+   "1038462",
+   "1038896",
+   "1038897",
+   "1038898"
+  ]
+ },
+ {
+  "species": "Large Speckled Bush-cricket",
+  "scientific_name": "Isophya pyrenaea",
+  "xc_ids": [
+   "967625",
+   "967626",
+   "967627",
+   "967628",
+   "967629",
+   "967630",
+   "1018067",
+   "1018073",
+   "1018078",
+   "1018085",
+   "1018089",
+   "1018094"
+  ]
+ },
+ {
+  "species": "Lesbos Bush-cricket",
+  "scientific_name": "Rhacocleis distinguenda",
+  "xc_ids": [
+   "851683",
+   "851684",
+   "851685",
+   "851686",
+   "851687",
+   "851688",
+   "851689",
+   "851690",
+   "851691",
+   "851692",
+   "851693",
+   "851694"
+  ]
+ },
+ {
+  "species": "Lesser Mottled grasshopper",
+  "scientific_name": "Stenobothrus stigmaticus",
+  "xc_ids": [
+   "752020",
+   "752021",
+   "752022",
+   "752023",
+   "752024",
+   "752025",
+   "752617",
+   "779803",
+   "779933",
+   "780547",
+   "785390",
+   "786536"
+  ]
+ },
+ {
+  "species": "Long-tailed Speckled Bush-cricket",
+  "scientific_name": "Leptophyes laticauda",
+  "xc_ids": [
+   "1037647",
+   "1037648",
+   "1037650",
+   "1037675",
+   "1037677",
+   "1037697",
+   "1037698",
+   "1037703",
+   "1037704",
+   "1038919",
+   "1040867",
+   "1040868"
+  ]
+ },
+ {
+  "species": "Lost Bright Bush-cricket",
+  "scientific_name": "Poecilimon amissus",
+  "xc_ids": [
+   "968296",
+   "968297",
+   "968298",
+   "968299",
+   "968300",
+   "968301",
+   "968302",
+   "968303",
+   "968304",
+   "968305",
+   "968306",
+   "968307"
+  ]
+ },
+ {
+  "species": "Macpherson's Striped Bush-cricket",
+  "scientific_name": "Odontura macphersoni",
+  "xc_ids": [
+   "860920",
+   "860921",
+   "867754",
+   "867755",
+   "867756",
+   "867757",
+   "968085",
+   "968086",
+   "968087",
+   "968088",
+   "968089",
+   "968090"
+  ]
+ },
+ {
+  "species": "Master Plump Bush-cricket",
+  "scientific_name": "Isophya hospodar",
+  "xc_ids": [
+   "874948",
+   "907596",
+   "907598",
+   "907599",
+   "907600",
+   "907601",
+   "907602",
+   "907603",
+   "907779",
+   "907780",
+   "907783",
+   "907784"
+  ]
+ },
+ {
+  "species": "Meadow grasshopper",
+  "scientific_name": "Pseudochorthippus parallelus",
+  "xc_ids": [
+   "752314",
+   "752561",
+   "753808",
+   "753826",
+   "766766",
+   "766767",
+   "777827",
+   "777828",
+   "781252",
+   "784848",
+   "785388",
+   "785392"
+  ]
+ },
+ {
+  "species": "Mediterranean Bush-cricket",
+  "scientific_name": "Rhacocleis germanica",
+  "xc_ids": [
+   "969316",
+   "969317",
+   "969318",
+   "969319",
+   "969320",
+   "969321",
+   "969322",
+   "969323",
+   "969324",
+   "969325",
+   "1031622",
+   "1031623"
+  ]
+ },
+ {
+  "species": "Mieg's Saddle Bush-cricket",
+  "scientific_name": "Neocallicrania miegii",
+  "xc_ids": [
+   "849251",
+   "849252",
+   "854077",
+   "854086",
+   "854087",
+   "854089",
+   "854096",
+   "854254",
+   "854255",
+   "854256",
+   "854257",
+   "854258"
+  ]
+ },
+ {
+  "species": "More-modest Plump Bush-cricket",
+  "scientific_name": "Isophya modestior",
+  "xc_ids": [
+   "907621",
+   "907622",
+   "907634",
+   "907635",
+   "967604",
+   "967605",
+   "967606",
+   "967607",
+   "970532",
+   "970533",
+   "970836",
+   "970838"
+  ]
+ },
+ {
+  "species": "Obese Bright Bush-cricket",
+  "scientific_name": "Poecilimon obesus",
+  "xc_ids": [
+   "869184",
+   "869185",
+   "869186",
+   "869187",
+   "869188",
+   "869189",
+   "907356",
+   "907357",
+   "907358",
+   "907359",
+   "907360",
+   "907362"
+  ]
+ },
+ {
+  "species": "Oblong Meadow Bush-cricket",
+  "scientific_name": "Vichetia oblongicollis",
+  "xc_ids": [
+   "887299",
+   "907639",
+   "907640",
+   "907641",
+   "907642",
+   "907643",
+   "907644",
+   "907645",
+   "907646",
+   "907647",
+   "907648",
+   "907673"
+  ]
+ },
+ {
+  "species": "Orbelicos Bright Bush-cricket",
+  "scientific_name": "Poecilimon orbelicus",
+  "xc_ids": [
+   "869207",
+   "869208",
+   "869209",
+   "869210",
+   "869211",
+   "869212",
+   "869213",
+   "869214",
+   "869215",
+   "869216",
+   "869217",
+   "876700"
+  ]
+ },
+ {
+  "species": "Ornate Bright Bush-cricket",
+  "scientific_name": "Poecilimon ornatus",
+  "xc_ids": [
+   "968983",
+   "968984",
+   "968985",
+   "968986",
+   "970550",
+   "970551",
+   "970552",
+   "970553",
+   "1037463",
+   "1037464",
+   "1037465",
+   "1037466"
+  ]
+ },
+ {
+  "species": "Paros Bright Bush-cricket",
+  "scientific_name": "Poecilimon paros",
+  "xc_ids": [
+   "869351",
+   "907502",
+   "907503",
+   "907504",
+   "907505",
+   "907506",
+   "907507",
+   "907520",
+   "907521",
+   "907527",
+   "907529",
+   "907530"
+  ]
+ },
+ {
+  "species": "Pelopponesian Bright Bush-cricket",
+  "scientific_name": "Poecilimon artedentatus",
+  "xc_ids": [
+   "868498",
+   "868499",
+   "868500",
+   "868501",
+   "868502",
+   "868503",
+   "868504",
+   "868505",
+   "908083",
+   "908084",
+   "908085",
+   "908086"
+  ]
+ },
+ {
+  "species": "Ponel's Bush-cricket",
+  "scientific_name": "Rhacocleis poneli",
+  "xc_ids": [
+   "969380",
+   "969381",
+   "969382",
+   "969383",
+   "969384",
+   "969385",
+   "969386",
+   "969387",
+   "969388",
+   "969389",
+   "969390",
+   "969391"
+  ]
+ },
+ {
+  "species": "Pyrenean Bush-cricket",
+  "scientific_name": "Antaxius hispanicus",
+  "xc_ids": [
+   "966490",
+   "966491",
+   "966492",
+   "966493",
+   "966494",
+   "966495",
+   "966496",
+   "1038900",
+   "1038901",
+   "1038906",
+   "1038913",
+   "1039542"
+  ]
+ },
+ {
+  "species": "Pyrenean Meadow Bush-cricket",
+  "scientific_name": "Metrioptera buyssoni",
+  "xc_ids": [
+   "967838",
+   "967839",
+   "967840",
+   "967841",
+   "967842",
+   "967843",
+   "967844",
+   "967845",
+   "967846",
+   "967847",
+   "967848",
+   "967850"
+  ]
+ },
+ {
+  "species": "Raymond's Bush-cricket",
+  "scientific_name": "Yersinella raymondii",
+  "xc_ids": [
+   "969897",
+   "969898",
+   "969900",
+   "969901",
+   "969902",
+   "969903",
+   "969904",
+   "969905",
+   "969906",
+   "969907",
+   "969908",
+   "969909"
+  ]
+ },
+ {
+  "species": "Roesel’s Bush-cricket",
+  "scientific_name": "Roeseliana roeselii",
+  "xc_ids": [
+   "752370",
+   "752371",
+   "752372",
+   "752373",
+   "752374",
+   "752375",
+   "752376",
+   "752377",
+   "755355",
+   "766768",
+   "778761",
+   "779653"
+  ]
+ },
+ {
+  "species": "Rough Saddle Bush-cricket",
+  "scientific_name": "Uromenus rugosicollis",
+  "xc_ids": [
+   "969859",
+   "969860",
+   "969861",
+   "969862",
+   "969863",
+   "1015518",
+   "1022033",
+   "1025224",
+   "1038597",
+   "1040278",
+   "1040284",
+   "1040290"
+  ]
+ },
+ {
+  "species": "Rufous grasshopper",
+  "scientific_name": "Gomphocerippus rufus",
+  "xc_ids": [
+   "936439",
+   "936440",
+   "944562",
+   "944563",
+   "967574",
+   "1018001",
+   "1018059",
+   "1033469",
+   "1034811",
+   "1035315",
+   "1037676",
+   "1038509"
+  ]
+ },
+ {
+  "species": "Saint-Paul's Bright Bush-cricket",
+  "scientific_name": "Poecilimon sanctipauli",
+  "xc_ids": [
+   "887054",
+   "887055",
+   "887056",
+   "887057",
+   "907741",
+   "907742",
+   "907743",
+   "907744",
+   "908144",
+   "908145",
+   "908146",
+   "908147"
+  ]
+ },
+ {
+  "species": "Sardinian Green Bush-cricket",
+  "scientific_name": "Tettigonia longispina",
+  "xc_ids": [
+   "860856",
+   "860857",
+   "860861",
+   "860863",
+   "860864",
+   "865549",
+   "970292",
+   "970293",
+   "970294",
+   "970295",
+   "970299",
+   "970300"
+  ]
+ },
+ {
+  "species": "Short-tailed Bull Bush-cricket",
+  "scientific_name": "Polysarcus scutatus",
+  "xc_ids": [
+   "908188",
+   "908189",
+   "908190",
+   "969041",
+   "969042",
+   "969043",
+   "969044",
+   "969045",
+   "969046",
+   "969047",
+   "969048",
+   "969049"
+  ]
+ },
+ {
+  "species": "Sierra Nevadan Saddle Bush-cricket",
+  "scientific_name": "Baetica ustulata",
+  "xc_ids": [
+   "866454",
+   "1029282",
+   "1029926",
+   "1029928",
+   "1029929",
+   "1029930",
+   "1029931",
+   "1029932",
+   "1029938",
+   "1031370",
+   "1031373",
+   "1032952"
+  ]
+ },
+ {
+  "species": "Similar Bright Bush-cricket",
+  "scientific_name": "Poecilimon propinquus",
+  "xc_ids": [
+   "869414",
+   "869415",
+   "869416",
+   "869417",
+   "869418",
+   "869419",
+   "869420",
+   "869421",
+   "869422",
+   "869423",
+   "907451",
+   "907452"
+  ]
+ },
+ {
+  "species": "Spanish Green Bush-cricket",
+  "scientific_name": "Tettigonia hispanica",
+  "xc_ids": [
+   "969699",
+   "969700",
+   "969701",
+   "969702",
+   "969703",
+   "969704",
+   "969705",
+   "969706",
+   "969707",
+   "969708",
+   "969709",
+   "969710"
+  ]
+ },
+ {
+  "species": "Spiny-legged Bush-cricket",
+  "scientific_name": "Antaxius spinibrachius",
+  "xc_ids": [
+   "966654",
+   "966655",
+   "966656",
+   "966657",
+   "966658",
+   "966659",
+   "966660",
+   "966661",
+   "966662",
+   "966663",
+   "966664",
+   "1027672"
+  ]
+ },
+ {
+  "species": "Splendid Bush-cricket",
+  "scientific_name": "Andreiniimon nuptialis",
+  "xc_ids": [
+   "866103",
+   "866104",
+   "866105",
+   "866106",
+   "866107",
+   "866108",
+   "866109",
+   "866110",
+   "866111",
+   "866112",
+   "866113",
+   "866114"
+  ]
+ },
+ {
+  "species": "Thessalian Bright Bush-cricket",
+  "scientific_name": "Poecilimon thessalicus",
+  "xc_ids": [
+   "869602",
+   "869603",
+   "869604",
+   "869605",
+   "869606",
+   "869607",
+   "869608",
+   "869609",
+   "869610",
+   "869611",
+   "908161",
+   "908162"
+  ]
+ },
+ {
+  "species": "Transionian Bright Bush-cricket",
+  "scientific_name": "Poecilimon laevissimus",
+  "xc_ids": [
+   "868978",
+   "907371",
+   "907372",
+   "907373",
+   "907397",
+   "908122",
+   "908123",
+   "908124",
+   "908125",
+   "908126",
+   "970029",
+   "970030"
+  ]
+ },
+ {
+  "species": "Two-toothed Bush-cricket",
+  "scientific_name": "Thyreonotus bidens",
+  "xc_ids": [
+   "969573",
+   "969574",
+   "969575",
+   "969576",
+   "969577",
+   "969578",
+   "969579",
+   "969580",
+   "969581",
+   "969582",
+   "969583",
+   "1033093"
+  ]
+ },
+ {
+  "species": "Vichet's Bush-cricket",
+  "scientific_name": "Amedegnatiana vicheti",
+  "xc_ids": [
+   "966685",
+   "966686",
+   "966687",
+   "966688",
+   "966689",
+   "966690",
+   "966691",
+   "966692",
+   "966693",
+   "966694",
+   "966695",
+   "966696"
+  ]
+ },
+ {
+  "species": "Werner's Bright Bush-cricket",
+  "scientific_name": "Poecilimon werneri",
+  "xc_ids": [
+   "886598",
+   "886599",
+   "886600",
+   "886601",
+   "886602",
+   "886603",
+   "886604",
+   "886605",
+   "886606",
+   "886794",
+   "886795",
+   "886796"
+  ]
+ },
+ {
+  "species": "Wing-buzzing grasshopper",
+  "scientific_name": "Stenobothrus rubicundulus",
+  "xc_ids": [
+   "864842",
+   "915240",
+   "970631",
+   "1032896",
+   "1032898",
+   "1032899",
+   "1032901",
+   "1032902",
+   "1034840",
+   "1034846",
+   "1034851",
+   "1034856"
+  ]
+ },
+ {
+  "species": "Yellow-striped Saddle Bush-cricket",
+  "scientific_name": "Steropleurus flavovittatus",
+  "xc_ids": [
+   "870449",
+   "870450",
+   "870451",
+   "870452",
+   "870453",
+   "870454",
+   "870455",
+   "870456",
+   "870457",
+   "870458",
+   "870459",
+   "870460"
+  ]
+ },
+ {
+  "species": "Zapatero's Saddle Bush-cricket",
+  "scientific_name": "Albarracinia zapaterii",
+  "xc_ids": [
+   "1017440",
+   "1017451",
+   "1017456",
+   "1017457",
+   "1017460",
+   "1017462",
+   "1017463",
+   "1017468",
+   "1021538",
+   "1025504",
+   "1033188",
+   "1033193"
+  ]
+ },
+ {
+  "species": "Zimmer's Bright Bush-cricket",
+  "scientific_name": "Poecilimon zimmeri",
+  "xc_ids": [
+   "907760",
+   "907761",
+   "908163",
+   "908164",
+   "908165",
+   "908167",
+   "908168",
+   "908169",
+   "908170",
+   "908171",
+   "908172",
+   "970205"
+  ]
+ },
+ {
+  "species": "Zwick's Bright Bush-cricket",
+  "scientific_name": "Poecilimon zwicki",
+  "xc_ids": [
+   "869860",
+   "869861",
+   "869862",
+   "869863",
+   "869864",
+   "869865",
+   "869866",
+   "869867",
+   "869868",
+   "869869",
+   "869870",
+   "869871"
+  ]
+ }
+]

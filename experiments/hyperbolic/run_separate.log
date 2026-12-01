@@ -1,0 +1,55 @@
+Loading embeddings and taxonomy
+   train (17598, 1024), val (7542, 1024), 231 classes
+   tree: 351 nodes, depth 4
+
+A  production model (ensemble_model_1.pth, released val accuracy 77.0%)
+   -> species 76.8%, genus 81.8%, family 94.8%; keeping wrong <= 5%: 57.0% exact species, 33.1% coarser, 5.0% no answer
+
+B swap hyperbolic 8d
+      stopped after 110 epochs, best validation species accuracy 67.6%
+   -> species 67.6%, genus 74.1%, family 92.9%; keeping wrong <= 5%: 37.3% exact species, 49.2% coarser, 8.6% no answer
+
+C swap flat 8d
+      stopped after 128 epochs, best validation species accuracy 68.8%
+   -> species 68.8%, genus 75.2%, family 92.8%; keeping wrong <= 5%: 42.2% exact species, 47.0% coarser, 6.1% no answer
+
+B swap hyperbolic 16d
+      stopped after 62 epochs, best validation species accuracy 73.9%
+   -> species 73.9%, genus 79.6%, family 94.2%; keeping wrong <= 5%: 50.0% exact species, 40.1% coarser, 5.1% no answer
+
+C swap flat 16d
+      stopped after 50 epochs, best validation species accuracy 74.5%
+   -> species 74.5%, genus 79.7%, family 93.6%; keeping wrong <= 5%: 52.3% exact species, 37.7% coarser, 5.0% no answer
+
+B swap hyperbolic 32d
+      stopped after 66 epochs, best validation species accuracy 75.3%
+   -> species 75.3%, genus 80.6%, family 94.3%; keeping wrong <= 5%: 52.3% exact species, 34.6% coarser, 8.1% no answer
+
+C swap flat 32d
+      stopped after 43 epochs, best validation species accuracy 75.7%
+   -> species 75.7%, genus 80.9%, family 94.5%; keeping wrong <= 5%: 55.0% exact species, 34.1% coarser, 5.9% no answer
+
+D retrain hyperbolic 16d
+      stopped after 197 epochs, best validation species accuracy 75.3%
+   -> species 75.3%, genus 80.8%, family 95.0%; keeping wrong <= 5%: 55.2% exact species, 32.6% coarser, 7.5% no answer
+
+E retrain softmax
+      stopped after 97 epochs, best validation species accuracy 76.8%
+   -> species 76.8%, genus 82.0%, family 94.8%; keeping wrong <= 5%: 55.1% exact species, 35.7% coarser, 4.3% no answer
+
+==========================================================================================================
+variant                    head params  species   genus  family   order   wrong <= 5%: exact / coarser / none (threshold)
+A production                    29,799    76.8%   81.8%   94.8%   98.4%    57.0% / 33.1% /  5.0% (0.72)
+B swap hyperbolic 8d             3,841    67.6%   74.1%   92.9%   97.3%    37.3% / 49.2% /  8.6% (0.83)
+C swap flat 8d                   3,841    68.8%   75.2%   92.8%   97.3%    42.2% / 47.0% /  6.1% (0.74)
+B swap hyperbolic 16d            7,681    73.9%   79.6%   94.2%   97.8%    50.0% / 40.1% /  5.1% (0.75)
+C swap flat 16d                  7,681    74.5%   79.7%   93.6%   97.6%    52.3% / 37.7% /  5.0% (0.71)
+B swap hyperbolic 32d           15,361    75.3%   80.6%   94.3%   98.0%    52.3% / 34.6% /  8.1% (0.74)
+C swap flat 32d                 15,361    75.7%   80.9%   94.5%   97.9%    55.0% / 34.1% /  5.9% (0.71)
+D retrain hyperbolic 16d         7,681    75.3%   80.8%   95.0%   98.2%    55.2% / 32.6% /  7.5% (0.94)
+E retrain softmax               29,799    76.8%   82.0%   94.8%   98.1%    55.1% / 35.7% /  4.3% (0.71)
+
+Production model: 68 of its 1747 validation errors are between two labels for the same species (see --merge-duplicates).
+Note: like production training, early stopping uses the validation set, so every number is slightly optimistic in the same way.
+
+Saved experiments/hyperbolic/results.json  (total 178s)

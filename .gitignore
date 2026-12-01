@@ -58,3 +58,7 @@ __pycache__/
 # BirdNET-Analyzer submodule (1.8GB) - use pip-installed package instead
 # Install with: pip install 'birdnet-analyzer @ git+https://github.com/kahst/BirdNET-Analyzer.git'
 BirdNET-Analyzer/
+
+# Hyperbolic experiment: GBIF response cache (regeneratable)
+experiments/hyperbolic/gbif_cache.json
+experiments/hyperbolic/xc_page_cache.json

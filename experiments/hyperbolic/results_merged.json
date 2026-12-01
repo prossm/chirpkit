@@ -1,0 +1,507 @@
+{
+  "args": {
+    "embeddings": "data/embeddings/combined",
+    "taxonomy": "/Users/patrickmetzger/Library/CloudStorage/Dropbox/dev/chirpkit/experiments/hyperbolic/taxonomy.csv",
+    "checkpoint": "models/trained/chirpkit-ensemble/ensemble_model_1.pth",
+    "dims": "[8, 16, 32]",
+    "retrain": "True",
+    "retrain_dim": "16",
+    "merge_duplicates": "True",
+    "max_wrong": "0.05",
+    "taus": "[0.5, 0.7, 0.85]",
+    "epochs": "200",
+    "patience": "20",
+    "batch": "512",
+    "lr": "0.001",
+    "head_lr": "0.01",
+    "seed": "42",
+    "out": "experiments/hyperbolic/results_merged.json"
+  },
+  "results": {
+    "A production": {
+      "species": 0.7787059135507823,
+      "genus": 0.8187483426146911,
+      "family": 0.9482895783611774,
+      "order": 0.9836913285600637,
+      "backoff@0.5": {
+        "exact": 0.6723680721294086,
+        "coarser_but_right": 0.22315035799522673,
+        "no_answer": 0.0,
+        "wrong": 0.10448156987536462,
+        "coarser_levels": {
+          "order": 204,
+          "family": 1217,
+          "genus": 262
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.5910898965791567,
+        "coarser_but_right": 0.31702466189339695,
+        "no_answer": 0.04362238133121188,
+        "wrong": 0.04826306019623442,
+        "coarser_levels": {
+          "order": 548,
+          "family": 1518,
+          "genus": 325
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.4824980111376293,
+        "coarser_but_right": 0.3796075311588438,
+        "no_answer": 0.11575178997613365,
+        "wrong": 0.022142667727393265,
+        "coarser_levels": {
+          "order": 983,
+          "family": 1568,
+          "genus": 312
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.5910898965791567,
+        "coarser_but_right": 0.31702466189339695,
+        "no_answer": 0.04362238133121188,
+        "wrong": 0.04826306019623442,
+        "coarser_levels": {
+          "order": 548,
+          "family": 1518,
+          "genus": 325
+        },
+        "threshold": 0.7,
+        "reached": true
+      },
+      "head_params": 29799
+    },
+    "B swap hyperbolic 8d": {
+      "species": 0.6827101564571731,
+      "genus": 0.737735348713869,
+      "family": 0.9286661363033678,
+      "order": 0.9746751524794485,
+      "backoff@0.5": {
+        "exact": 0.5788915407053832,
+        "coarser_but_right": 0.2653142402545744,
+        "no_answer": 0.0,
+        "wrong": 0.15579421904004243,
+        "coarser_levels": {
+          "order": 159,
+          "family": 1510,
+          "genus": 332
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.4908512330946698,
+        "coarser_but_right": 0.3935295677539114,
+        "no_answer": 0.03367806947759215,
+        "wrong": 0.08194112967382657,
+        "coarser_levels": {
+          "order": 439,
+          "family": 2177,
+          "genus": 352
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.3541500928135773,
+        "coarser_but_right": 0.5177671705118005,
+        "no_answer": 0.08658180853884911,
+        "wrong": 0.041500928135773,
+        "coarser_levels": {
+          "order": 921,
+          "family": 2625,
+          "genus": 359
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.392468841156192,
+        "coarser_but_right": 0.4879342349509414,
+        "no_answer": 0.06974277380005303,
+        "wrong": 0.049854150092813576,
+        "coarser_levels": {
+          "order": 760,
+          "family": 2579,
+          "genus": 341
+        },
+        "threshold": 0.82,
+        "reached": true
+      },
+      "head_params": 3777,
+      "seconds": 17.8
+    },
+    "C swap flat 8d": {
+      "species": 0.6889419252187748,
+      "genus": 0.7427738000530363,
+      "family": 0.9261469106337842,
+      "order": 0.971625563511005,
+      "backoff@0.5": {
+        "exact": 0.5701405462741979,
+        "coarser_but_right": 0.3001856271546009,
+        "no_answer": 0.0,
+        "wrong": 0.12967382657120127,
+        "coarser_levels": {
+          "family": 1678,
+          "order": 164,
+          "genus": 422
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.46539379474940334,
+        "coarser_but_right": 0.43330681516839037,
+        "no_answer": 0.041500928135773,
+        "wrong": 0.059798461946433304,
+        "coarser_levels": {
+          "order": 582,
+          "family": 2251,
+          "genus": 435
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.290639087775126,
+        "coarser_but_right": 0.5609917793688677,
+        "no_answer": 0.12330946698488465,
+        "wrong": 0.025059665871121718,
+        "coarser_levels": {
+          "order": 1105,
+          "family": 2699,
+          "genus": 427
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.4258817289843543,
+        "coarser_but_right": 0.4652612039246884,
+        "no_answer": 0.061256961018297536,
+        "wrong": 0.04760010607265977,
+        "coarser_levels": {
+          "order": 724,
+          "family": 2358,
+          "genus": 427
+        },
+        "threshold": 0.75,
+        "reached": true
+      },
+      "head_params": 3777,
+      "seconds": 6.2
+    },
+    "B swap hyperbolic 16d": {
+      "species": 0.7459559798461947,
+      "genus": 0.7940864492177141,
+      "family": 0.9419252187748608,
+      "order": 0.9786528772208963,
+      "backoff@0.5": {
+        "exact": 0.6343145054362238,
+        "coarser_but_right": 0.2484752055157783,
+        "no_answer": 0.0,
+        "wrong": 0.11721028904799788,
+        "coarser_levels": {
+          "order": 171,
+          "genus": 292,
+          "family": 1411
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.5534341023601167,
+        "coarser_but_right": 0.34473614425881727,
+        "no_answer": 0.04030761071333864,
+        "wrong": 0.061522142667727396,
+        "coarser_levels": {
+          "order": 499,
+          "family": 1800,
+          "genus": 301
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.42680986475735877,
+        "coarser_but_right": 0.4262795014584991,
+        "no_answer": 0.1173428798727128,
+        "wrong": 0.02956775391142933,
+        "coarser_levels": {
+          "order": 1041,
+          "family": 1880,
+          "genus": 294
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.5153805356669319,
+        "coarser_but_right": 0.37655794219040045,
+        "no_answer": 0.059798461946433304,
+        "wrong": 0.04826306019623442,
+        "coarser_levels": {
+          "order": 663,
+          "family": 1873,
+          "genus": 304
+        },
+        "threshold": 0.76,
+        "reached": true
+      },
+      "head_params": 7553,
+      "seconds": 15.3
+    },
+    "C swap flat 16d": {
+      "species": 0.7539114293290904,
+      "genus": 0.7955449482895783,
+      "family": 0.9403341288782816,
+      "order": 0.9782551047467515,
+      "backoff@0.5": {
+        "exact": 0.6388225934765315,
+        "coarser_but_right": 0.25881728984354285,
+        "no_answer": 0.0,
+        "wrong": 0.10236011667992576,
+        "coarser_levels": {
+          "family": 1438,
+          "order": 226,
+          "genus": 288
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.549058605144524,
+        "coarser_but_right": 0.3545478652877221,
+        "no_answer": 0.049191195969238925,
+        "wrong": 0.04720233359851498,
+        "coarser_levels": {
+          "order": 602,
+          "family": 1762,
+          "genus": 310
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.3872977989923097,
+        "coarser_but_right": 0.43927340228056216,
+        "no_answer": 0.15446831079289314,
+        "wrong": 0.01896048793423495,
+        "coarser_levels": {
+          "order": 1187,
+          "family": 1804,
+          "genus": 322
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.5530363298859718,
+        "coarser_but_right": 0.3524264120922832,
+        "no_answer": 0.045611243701935825,
+        "wrong": 0.04892601431980907,
+        "coarser_levels": {
+          "order": 582,
+          "family": 1751,
+          "genus": 325
+        },
+        "threshold": 0.69,
+        "reached": true
+      },
+      "head_params": 7553,
+      "seconds": 5.2
+    },
+    "B swap hyperbolic 32d": {
+      "species": 0.7647838769557147,
+      "genus": 0.8086714399363564,
+      "family": 0.9461681251657386,
+      "order": 0.9813046937151949,
+      "backoff@0.5": {
+        "exact": 0.6477061787324317,
+        "coarser_but_right": 0.2417130734553169,
+        "no_answer": 0.0,
+        "wrong": 0.1105807478122514,
+        "coarser_levels": {
+          "family": 1362,
+          "genus": 238,
+          "order": 223
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.5662954123574648,
+        "coarser_but_right": 0.33028374436488994,
+        "no_answer": 0.04733492442322991,
+        "wrong": 0.05608591885441527,
+        "coarser_levels": {
+          "order": 553,
+          "family": 1671,
+          "genus": 267
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.4269424555820737,
+        "coarser_but_right": 0.4079819676478388,
+        "no_answer": 0.14293290904269423,
+        "wrong": 0.022142667727393265,
+        "coarser_levels": {
+          "order": 1092,
+          "family": 1706,
+          "genus": 279
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.5491911959692389,
+        "coarser_but_right": 0.3416865552903739,
+        "no_answer": 0.059931052771148234,
+        "wrong": 0.049191195969238925,
+        "coarser_levels": {
+          "order": 630,
+          "family": 1683,
+          "genus": 264
+        },
+        "threshold": 0.73,
+        "reached": true
+      },
+      "head_params": 15105,
+      "seconds": 17.4
+    },
+    "C swap flat 32d": {
+      "species": 0.7662423760275789,
+      "genus": 0.8088040307610713,
+      "family": 0.943383717846725,
+      "order": 0.9795810129939008,
+      "backoff@0.5": {
+        "exact": 0.6499602227525855,
+        "coarser_but_right": 0.24290639087775126,
+        "no_answer": 0.0,
+        "wrong": 0.10713338636966321,
+        "coarser_levels": {
+          "order": 237,
+          "family": 1367,
+          "genus": 228
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.554760010607266,
+        "coarser_but_right": 0.335852559002917,
+        "no_answer": 0.06271546009016177,
+        "wrong": 0.046671970299655266,
+        "coarser_levels": {
+          "order": 644,
+          "family": 1639,
+          "genus": 250
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.37589498806682575,
+        "coarser_but_right": 0.43728453990983823,
+        "no_answer": 0.171705118005834,
+        "wrong": 0.015115354017501989,
+        "coarser_levels": {
+          "order": 1336,
+          "family": 1683,
+          "genus": 279
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.554760010607266,
+        "coarser_but_right": 0.335852559002917,
+        "no_answer": 0.06271546009016177,
+        "wrong": 0.046671970299655266,
+        "coarser_levels": {
+          "order": 644,
+          "family": 1639,
+          "genus": 250
+        },
+        "threshold": 0.7,
+        "reached": true
+      },
+      "head_params": 15105,
+      "seconds": 5.0
+    },
+    "D retrain hyperbolic 16d": {
+      "species": 0.7633253778838505,
+      "genus": 0.8073455316892071,
+      "family": 0.9489525324847521,
+      "order": 0.9817024661893397,
+      "backoff@0.5": {
+        "exact": 0.7303102625298329,
+        "coarser_but_right": 0.10408379740121984,
+        "no_answer": 0.0,
+        "wrong": 0.16560594006894722,
+        "coarser_levels": {
+          "family": 559,
+          "genus": 175,
+          "order": 51
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.7024661893396977,
+        "coarser_but_right": 0.17236807212940863,
+        "no_answer": 0.00967913020418987,
+        "wrong": 0.1154866083267038,
+        "coarser_levels": {
+          "order": 172,
+          "family": 890,
+          "genus": 238
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.665871121718377,
+        "coarser_but_right": 0.22779103686024926,
+        "no_answer": 0.02797666401485017,
+        "wrong": 0.07836117740652347,
+        "coarser_levels": {
+          "order": 317,
+          "family": 1125,
+          "genus": 276
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.5839299920445505,
+        "coarser_but_right": 0.29779899230973217,
+        "no_answer": 0.07186422699549191,
+        "wrong": 0.046406788650225406,
+        "coarser_levels": {
+          "family": 1218,
+          "order": 710,
+          "genus": 318
+        },
+        "threshold": 0.94,
+        "reached": true
+      },
+      "head_params": 7553,
+      "seconds": 72.4
+    },
+    "E retrain softmax": {
+      "species": 0.7791036860249271,
+      "genus": 0.8183505701405462,
+      "family": 0.9456377618668788,
+      "order": 0.9803765579421904,
+      "backoff@0.5": {
+        "exact": 0.6743569345001326,
+        "coarser_but_right": 0.222619994696367,
+        "no_answer": 0.0,
+        "wrong": 0.1030230708035004,
+        "coarser_levels": {
+          "family": 1198,
+          "order": 237,
+          "genus": 244
+        }
+      },
+      "backoff@0.7": {
+        "exact": 0.6003712543092018,
+        "coarser_but_right": 0.3009811721028905,
+        "no_answer": 0.049986740917528506,
+        "wrong": 0.04866083267037921,
+        "coarser_levels": {
+          "order": 574,
+          "family": 1441,
+          "genus": 255
+        }
+      },
+      "backoff@0.85": {
+        "exact": 0.494298594537258,
+        "coarser_but_right": 0.3578626359055953,
+        "no_answer": 0.12675682842747282,
+        "wrong": 0.021081941129673827,
+        "coarser_levels": {
+          "order": 1063,
+          "family": 1425,
+          "genus": 211
+        }
+      },
+      "at_max_wrong": {
+        "exact": 0.6003712543092018,
+        "coarser_but_right": 0.3009811721028905,
+        "no_answer": 0.049986740917528506,
+        "wrong": 0.04866083267037921,
+        "coarser_levels": {
+          "order": 574,
+          "family": 1441,
+          "genus": 255
+        },
+        "threshold": 0.7,
+        "reached": true
+      },
+      "head_params": 28767,
+      "seconds": 38.8
+    }
+  }
+}
