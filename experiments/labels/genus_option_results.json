@@ -1,0 +1,83 @@
+{
+ "groups": {
+  "Ctenodecticus (genus)": [
+   "Ctenodecticus granatensis",
+   "Ctenodecticus masferreri",
+   "Ctenodecticus lusitanicus"
+  ],
+  "Teleogryllus (genus)": [
+   "Teleogryllus oceanicus",
+   "Teleogryllus commodus"
+  ],
+  "Gryllus species": [
+   "Gryllus multipulsator",
+   "Gryllus rubens",
+   "Gryllus firmus",
+   "Gryllus vocalis"
+  ]
+ },
+ "classes_current": 254,
+ "classes_grouped": 248,
+ "train_rows_in_groups": {
+  "Ctenodecticus (genus)": 21,
+  "Teleogryllus (genus)": 21,
+  "Gryllus species": 3
+ },
+ "rows": {
+  "scored": 7130,
+  "grouped_species": 14,
+  "under_30": 39
+ },
+ "current setup, summed to groups": {
+  "accuracy_at_grouped_level": 0.813884973526001,
+  "accuracy_on_grouped_species_rows": 0.4285714328289032,
+  "accuracy_on_all_under_30_rows": 0.5128205418586731,
+  "single_models_mean": 0.7819074307169233,
+  "per_group": {
+   "Ctenodecticus (genus)": {
+    "val_rows": 6,
+    "found": 0,
+    "false_alarms": 0
+   },
+   "Teleogryllus (genus)": {
+    "val_rows": 6,
+    "found": 6,
+    "false_alarms": 1
+   },
+   "Gryllus species": {
+    "val_rows": 2,
+    "found": 0,
+    "false_alarms": 3
+   }
+  },
+  "answers_in_grouped_classes": 10
+ },
+ "grouped by genus": {
+  "accuracy_at_grouped_level": 0.8119214773178101,
+  "accuracy_on_grouped_species_rows": 0.5714285969734192,
+  "accuracy_on_all_under_30_rows": 0.5897436141967773,
+  "single_models_mean": 0.7785013062613351,
+  "per_group": {
+   "Ctenodecticus (genus)": {
+    "val_rows": 6,
+    "found": 2,
+    "false_alarms": 0
+   },
+   "Teleogryllus (genus)": {
+    "val_rows": 6,
+    "found": 6,
+    "false_alarms": 1
+   },
+   "Gryllus species": {
+    "val_rows": 2,
+    "found": 0,
+    "false_alarms": 0
+   }
+  },
+  "answers_in_grouped_classes": 9
+ },
+ "current setup at species level": {
+  "accuracy": 0.813884973526001,
+  "accuracy_on_grouped_species_rows": 0.4285714328289032
+ }
+}

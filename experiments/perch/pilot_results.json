@@ -1,0 +1,1237 @@
+{
+ "machine": "macOS-26.6-arm64-arm-64bit",
+ "torch": "2.8.0",
+ "batch": 16,
+ "recordings": 200,
+ "failed": [],
+ "audio_hours": 3.768667206767865,
+ "windows": 2768,
+ "decode_seconds": 25.057776500005275,
+ "corpus_hours": 389.72051089401873,
+ "corpus_windows": 287258,
+ "expected_windows_pilot": 2768,
+ "devices": {
+  "mps": {
+   "model_seconds": 293.3826874170045,
+   "windows_per_second": 9.43477621113224,
+   "seconds_per_audio_hour": 84.49683839027935,
+   "full_run_hours": 9.177212026228549,
+   "finite": true
+  },
+  "cpu": {
+   "model_seconds": 776.3040829999954,
+   "windows_per_second": 3.565613089787158,
+   "seconds_per_audio_hour": 212.63800052732051,
+   "full_run_hours": 23.09851845007838,
+   "finite": true
+  }
+ },
+ "mps_vs_cpu": {
+  "min_cosine": 0.9999998807907104,
+  "median_cosine": 1.0,
+  "below_0.9999": 0,
+  "same_top1": 200
+ },
+ "top1": [
+  {
+   "file": "data/raw/insectset459/Train/Magicicada_septendecula_IN80291643_239539.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Thryothorus ludovicianus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_pruinosus_IN188823454_836409.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neotibicen pruinosus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neocicada_hieroglyphica_IN163678868_712042.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neocicada hieroglyphica"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_brunneus_IN55789487_128557.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Chorthippus brunneus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN184607889_818030.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Yoyetta_celis_IN99960213_323859.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Yoyetta celis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Platypedia_minor_IN206691593_963443.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Chorthippus biguttulus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Psaltoda_plaga_IN104543310_344286.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Psaltoda plaga"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Gryllotalpa_africana_IN97532383_314045.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Anaxyrus terrestris"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Nemobius_sylvestris_XC457466.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Nemobius sylvestris"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Haemopsalta_rubea_IN71411559_173290.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Aleeta curvicosta"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Popplepsalta_notialis_IN65239292_149667.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Popplepsalta notialis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Microcentrum_rhombifolium_IN131674022_523975.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Microcentrum rhombifolium"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_apricarius_IN138373170_548090.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Chorthippus apricarius"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN219501142_1070195.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_robinsonianus_IN177898957_790547.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neotibicen robinsonianus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_lyricen_IN230400842_1137423.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neotibicen lyricen"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN135606577_537949.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cystosoma_saundersii_IN18052918_27007.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Cystosoma saundersii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Tettigettalna_argentata_IN129511529_514770.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Tettigettalna argentata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN91446312_292552.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neotibicen tibicen"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Ruspolia_nitidula_XC853828.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Ruspolia nitidula"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cryptotympana_atrata_IN78656919_220356.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Cryptotympana atrata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Psaltoda_moerens_IN145989907_581911.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Psaltoda moerens"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Tettigonia_viridissima_XC912802.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Tylopsis_lilifolia_XC819896.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Tylopsis lilifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Microcentrum_rhombifolium_IN92686640_297830.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Microcentrum rhombifolium"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_dorsatus_IN174838256_777784.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Gastrophryne carolinensis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Tettigonia_cantans_IN88162463_280447.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Yoyetta_celis_IN186790926_827494.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Yoyetta celis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pholidoptera_griseoaptera_XC849582.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pholidoptera griseoaptera"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Poecilimon_affinis_XC868311.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Poecilimon affinis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Psaltoda_plaga_IN70635206_169257.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Psaltoda plaga"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neocicada_hieroglyphica_IN168151354_746150.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Passerina cyanea"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Yoyetta_celis_IN98841489_318860.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Yoyetta celis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Psaltoda_plaga_IN198097946_887658.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Aleeta curvicosta"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Barbitistes_serricauda_IN63081117_144086.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Ardea purpurea"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN135467015_537411.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Nemobius_sylvestris_IN176573331_785209.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Nemobius sylvestris"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Tettigonia_viridissima_IN123997331_486056.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN164473310_717982.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Neotibicen tibicen"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Eumodicogryllus_bordigalensis_IN126705835_501539.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Eumodicogryllus bordigalensis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_brunneus_IN177829809_790273.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Chorthippus brunneus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN184607886_818027.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN177097104_787310.wav",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cyclochila_australasiae_IN199623526_899955.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Cyclochila australasiae"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Hyalessa_maculaticollis_IN56174699_129423.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Hyalessa maculaticollis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cicada_orni_IN180090696_799529.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Cicada orni"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_mollis_IN150075077_607100.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Chorthippus mollis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Svercus_palmetorum_IN206021429_957745.mp3",
+   "source": "insectset459",
+   "length": "short",
+   "top1": "Svercus palmetorum"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_superbus_IN84549067_262501.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Gastrophryne carolinensis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neocicada_hieroglyphica_IN13412387_23061.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Neocicada hieroglyphica"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN90377889_289018.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Roeseliana_roeselii_XC922482.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Roeseliana roeselii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pholidoptera_griseoaptera_IN184588883_817943.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pholidoptera griseoaptera"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Magicicada_septendecim_IN224447030_1104869.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Magicicada cassinii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Gryllus_bimaculatus_IN179528563_797147.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Gryllodes sigillatus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Gryllus_pennsylvanicus_IN93658283_301386.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Gryllus pennsylvanicus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Yoyetta_cumberlandi_IN36451561_52129.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Yoyetta cumberlandi"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Meimuna_opalifera_IN182566294_809575.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Meimuna opalifera"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pseudochorthippus_parallelus_IN178734447_793920.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pseudochorthippus parallelus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Aleeta_curvicosta_IN114593816_419358.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Aleeta curvicosta"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN173695256_772676.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Turdus migratorius"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pseudochorthippus_parallelus_XC822320.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Metrioptera saussuriana"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pseudochorthippus_parallelus_IN175079040_778788.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pseudochorthippus parallelus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Decticus_verrucivorus_IN130773622_520349.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Decticus verrucivorus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pholidoptera_griseoaptera_IN126944048_502793.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Decticus verrucivorus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_brunneus_IN182218282_808231.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Chorthippus brunneus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neocicada_hieroglyphica_IN159034093_676157.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Antrostomus carolinensis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Palapsalta_circumdata_IN9809930_17712.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Palapsalta circumdata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Oecanthus_pellucens_IN187160542_829038.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Oecanthus pellucens"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Psaltoda_plaga_IN19794036_30404.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Psaltoda plaga"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN224620401_1105901.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Magicicada cassinii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Galanga_labeculata_IN36489550_52226.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Galanga labeculata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Atrapsalta_collina_IN145323116_578027.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pauropsalta mneme"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cicada_barbara_IN129033743_512308.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Cicada barbara"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Meimuna_opalifera_IN135736426_538440.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Meimuna opalifera"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN33201571_47382.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pterophylla_camellifolia_IN128390412_509444.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pterophylla camellifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cicada_barbara_IN128445910_509704.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Cicada barbara"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_superbus_IN127297518_504427.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Neotibicen superbus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Cyclochila_australasiae_IN147172829_587792.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Cyclochila australasiae"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Platypleura_kaempferi_IN228221035_1126409.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Planopleura kaempferi"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_biguttulus_XC850138.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Chorthippus biguttulus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pteronemobius_heydenii_XC869961.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pteronemobius heydenii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Microcentrum_rhombifolium_IN58980992_135196.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Microcentrum rhombifolium"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_linnei_IN172774588_768316.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Neotibicen linnei"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Roeseliana_roeselii_XC867500.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Roeseliana roeselii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Amblycorypha_oblongifolia_IN33103710_47295.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Amblycorypha oblongifolia"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN175379590_780003.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Neotibicen tibicen"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Chorthippus_mollis_XC848585.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Chorthippus mollis"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Phaneroptera_nana_XC847302.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Oecanthus pellucens"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Pteronemobius_heydenii_XC848636.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Pteronemobius heydenii"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_tibicen_IN92413900_296267.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Neotibicen tibicen"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Ephippiger_diurnus_XC823577.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Ephippiger diurnus"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Arunta_perulata_IN149702431_604611.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Arunta perulata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Galanga_labeculata_IN64980125_149079.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Galanga labeculata"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Neotibicen_superbus_IN127443915_505324.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Psaltoda plaga"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Yoyetta_celis_IN145242188_577533.mp3",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Atrapsalta corticina"
+  },
+  {
+   "file": "data/raw/insectset459/Train/Conocephalus_fuscus_XC848780.wav",
+   "source": "insectset459",
+   "length": "long",
+   "top1": "Conocephalus fuscus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869588_Thessalian_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon thessalicus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC848440_Large_Conehead_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Ruspolia nitidula"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852666_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC870275_Upland_Green_Bush-cricket_Austria.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC847770_Great_Green_Bush-cricket_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC968304_Lost_Bright_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Metrioptera brachyptera"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC868781_Macedonian_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon hoelzeli"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852678_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC868373_Lost_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon mytilenensis"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869285_Ornate_Bright_Bush-cricket_Slovenia.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon ornatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869500_Saint-Paul's_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon sanctipauli"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC866632_Granada_Pygmy_Wart-biter_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon jonicus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849855_Great_Green_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852973_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852478_Greek_Predatory_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC923967_Two-spotted_Cricket_Malta.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Gryllus bimaculatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC851674_Lesbos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Rhacocleis distinguenda"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC851695_Upland_Green_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC1025118_Woodland_Grasshopper_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Falco tinnunculus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC967558_European_mole_cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Gryllotalpa gryllotalpa"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869795_Zwick's_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon zwicki"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869403_Similar_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon propinquus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC870630_Basque_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Zeuneriana abbreviata"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC869554_Saint-Paul's_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Poecilimon sanctipauli"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC868431_Pelopponesian_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Emberiza rustica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC926438_Pyrenean_Grasshopper_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Omocestus antigai"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC851971_Greek_Predatory_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC868590_Elegant_Bright_Bush-cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Aegolius acadicus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC850379_La_Greca's_Slender_Bush-cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tessellana lagrecai"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC766883_Short-tailed_Bull_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC870263_Upland_Green_Bush-cricket_Austria.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC819867_Common_Straw_Grasshopper_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Euchorthippus declivus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC819942_Iberian_Field_Grasshopper_France.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Chorthippus brunneus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886457_Limnos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Isophya lemnotica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852777_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849895_Greek_Predatory_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC847415_Arabian_Sickle_Bush-cricke_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Phaneroptera sparsa"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC866091_Splendid_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Andreiniimon nuptialis"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC847324_Arabian_Sickle_Bush-cricke_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Phaneroptera sparsa"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849909_Great_Green_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852972_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC885117_Black_Saw_Bush-cricket_Montenegro.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Barbitistes ocskayi"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852726_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC866433_Balkan_Saw_Bush-cricket_Slovenia.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Barbitistes yersini"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC875013_Broad-winged_katydid_United States.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Microcentrum rhombifolium"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC780561_Spanish_Green_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Tettigonia hispanica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852724_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC870301_Great_Green_Bush-cricket_Germany.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Gryllus bimaculatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852144_Greek_Predatory_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC852578_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+   "source": "xenocanto",
+   "length": "short",
+   "top1": "Eupholidoptera schmidti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC751721_Raymond's_Bush-cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Yersinella raymondii"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC974277_Japanese_burrowing_cricket_China.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Velarifictorus micado"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC848237_Zapatero's_Saddle_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Oriolus oriolus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC970370_Vicentine_Saw-tailed_Bush-cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Barbitistes vicetinus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849034_Iberian_Striped_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Poecilimon zimmeri"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886409_Limnos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Isophya lemnotica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC1012044_Thyme_Pygmy_Wart-biter_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Ctenodecticus thymi"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849005_Chopard's_Mountain_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Antigone canadensis"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC968977_Mediterranean_Katydid_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Phaneroptera nana"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC849131_Mediterranean_Katydid_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Phaneroptera nana"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC751728_Two-spotted_Cricket_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Gryllus bimaculatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC847849_Greek_Predatory_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC966986_Eurasian_meadow_katydid_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Roeseliana roeselii"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC970211_Two-spotted_Cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Gryllus bimaculatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC934528_Exposed_Saddle_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Pseudochorthippus parallelus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886255_Limnos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Isophya lemnotica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC866765_Zapatero's_Saddle_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Albarracinia zapaterii"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC966925_African_Meadow_Katydid_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Alcedo atthis"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC854238_Hidden_Marbled_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Eupholidoptera latens"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC875696_Broad-tipped_Conehead_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Popplepsalta notialis"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC751950_Upland_Green_Bush-cricket_Germany.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Tettigonia cantans"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886166_Limnos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Isophya lemnotica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC917854_Field_Cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Gryllus campestris"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC846705_Great_Green_Bush-cricket_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC876656_Greek_Predatory_Bush-cricket_Macedonia.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Saga hellenica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC846181_Spiny-legged_Bush-cricket_Portugal.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Antaxius spinibrachius"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC838977_Great_Green_Bush-cricket_Russian Federation.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Strix aluco"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC969572_Two-toothed_Bush-cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Thyreonotus bidens"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC865843_Eisentraut's_Bow-winged_Grasshopper_Switzerland.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Chorthippus eisentrauti"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC848615_Two-spotted_Cricket_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Gryllodes sigillatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886844_Short-tailed_Bull_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Polysarcus scutatus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC847302_Mediterranean_Katydid_Spain.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Oecanthus pellucens"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC966776_Southern_Saw-tailed_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Barbitistes fischeri"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC1033479_Large_Saw-tailed_Bush-cricket_Italy.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Polysarcus denticauda"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC968864_Striped_Marsh-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Motacilla cinerea"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC876727_Blunt_Plump_Bush-cricket_Bulgaria.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Isophya obtusa"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC752360_Heath_Bushcricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Gampsocleis glabra"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC828809_Mediterranean_Katydid_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Phaneroptera falcata"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC853998_Macpherson's_Striped_Bush-cricket_Portugal.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Ephippiger diurnus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC848884_Large_Saw-tailed_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Polysarcus denticauda"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC968398_Sickle-bearing_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Phaneroptera falcata"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC969886_Raymond's_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Phaneroptera falcata"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC818346_Great_Green_Bush-cricket_France.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Tettigonia viridissima"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC919735_Large_Conehead_Italy.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Ruspolia nitidula"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886594_Werner's_Bright_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Poecilimon jonicus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC1025114_Common_Straw_Grasshopper_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Lanius collurio"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC886103_Limnos_Bush-cricket_Greece.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Isophya lemnotica"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC873956_Tinkling_leaf-runner_Thailand.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Homoeoxipha lycoides"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC752311_Meadow_Grasshopper_Netherlands.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Pseudochorthippus parallelus"
+  },
+  {
+   "file": "data/raw/xenocanto/audio/XC870028_Large_Saw-tailed_Bush-cricket_Macedonia.mp3",
+   "source": "xenocanto",
+   "length": "long",
+   "top1": "Polysarcus denticauda"
+  }
+ ]
+}

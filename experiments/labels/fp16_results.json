@@ -1,0 +1,27 @@
+{
+ "clips": 1000,
+ "failed": 0,
+ "cosine_min": 0.8805006742477417,
+ "cosine_median": 0.9999538064002991,
+ "cosine_at_least_0.999": 0.885,
+ "top1_changed": 12,
+ "right_to_wrong": 1,
+ "wrong_to_right": 2,
+ "accuracy_fp32": 0.819,
+ "accuracy_fp16": 0.82,
+ "max_confidence_shift": 0.20208144187927246,
+ "confidence_when_changed": [
+  0.072,
+  0.042,
+  0.046,
+  0.084,
+  0.059,
+  0.039,
+  0.206,
+  0.077,
+  0.065,
+  0.18,
+  0.04,
+  0.147
+ ]
+}

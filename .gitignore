@@ -61,4 +61,9 @@ BirdNET-Analyzer/
 
 # Hyperbolic experiment: GBIF response cache (regeneratable)
 experiments/hyperbolic/gbif_cache.json
+experiments/labels/gbif_cache.json
 experiments/hyperbolic/xc_page_cache.json
+
+# Perch 2.0 embeddings (regeneratable with experiments/perch/extract_perch.py)
+data/embeddings/combined_perch/
+experiments/labels/val_probs.pt

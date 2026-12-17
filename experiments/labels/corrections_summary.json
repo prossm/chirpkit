@@ -1,0 +1,637 @@
+{
+ "recordings": 25140,
+ "changes": {
+  "none": 15988,
+  "english_name": 4884,
+  "wrong_species": 4256,
+  "genus_label": 12
+ },
+ "evidence_for_wrong_species": {
+  "name": 3366,
+  "recording": 890
+ },
+ "groups": {
+  "only_misnamed": {
+   "labels": 8,
+   "recordings": 741,
+   "corrections": 741,
+   "detail": [
+    {
+     "label": "Chorthippus scalaris",
+     "recordings": 87,
+     "corrections": 87,
+     "species": {
+      "Omocestus antigai": 87
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ephippiger catalanus",
+     "recordings": 114,
+     "corrections": 114,
+     "species": {
+      "Sorapagus catalaunicus": 114
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ephippiger corsicus",
+     "recordings": 33,
+     "corrections": 33,
+     "species": {
+      "Corsteropleurus chopardi": 33
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ephippiger hispanicus",
+     "recordings": 35,
+     "corrections": 35,
+     "species": {
+      "Ephippigerida areolaria": 35
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ephippiger ramburi",
+     "recordings": 43,
+     "corrections": 43,
+     "species": {
+      "Callicrania ramburii": 43
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ornithacris cavroisi",
+     "recordings": 50,
+     "corrections": 50,
+     "species": {
+      "Conocephalus conocephalus": 50
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Pseudogryllus exiguus",
+     "recordings": 58,
+     "corrections": 58,
+     "species": {
+      "Natula averni": 58
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Saga ephippigera",
+     "recordings": 321,
+     "corrections": 321,
+     "species": {
+      "Phaneroptera sparsa": 321
+     },
+     "also_labelled": []
+    }
+   ]
+  },
+  "new_duplicate": {
+   "labels": 3,
+   "recordings": 744,
+   "corrections": 744,
+   "detail": [
+    {
+     "label": "Barbitistes alpinus",
+     "recordings": 80,
+     "corrections": 80,
+     "species": {
+      "Barbitistes obtusus": 80
+     },
+     "also_labelled": [
+      "Barbitistes obtusus"
+     ]
+    },
+    {
+     "label": "Barbitistes constrictus",
+     "recordings": 631,
+     "corrections": 631,
+     "species": {
+      "Eupholidoptera schmidti": 631
+     },
+     "also_labelled": [
+      "Eupholidoptera schmidti"
+     ]
+    },
+    {
+     "label": "Chorthippus italicus",
+     "recordings": 33,
+     "corrections": 33,
+     "species": {
+      "Chorthippus rubratibialis": 33
+     },
+     "also_labelled": [
+      "Eisentraut's Bow-winged grasshopper"
+     ]
+    }
+   ]
+  },
+  "mixed": {
+   "labels": 24,
+   "recordings": 5865,
+   "corrections": 2771,
+   "detail": [
+    {
+     "label": "Acheta domesticus",
+     "recordings": 183,
+     "corrections": 55,
+     "species": {
+      "Acheta domesticus": 128,
+      "Gryllodes sigillatus": 55
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Barbitistes fischeri",
+     "recordings": 85,
+     "corrections": 75,
+     "species": {
+      "Pholidoptera fallax": 75,
+      "Barbitistes fischeri": 10
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Barbitistes obtusus",
+     "recordings": 76,
+     "corrections": 68,
+     "species": {
+      "Antaxius difformis": 68,
+      "Barbitistes obtusus": 8
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Barbitistes serricauda",
+     "recordings": 655,
+     "corrections": 508,
+     "species": {
+      "Barbitistes ocskayi": 232,
+      "Barbitistes fischeri": 161,
+      "Barbitistes serricauda": 147,
+      "Polysarcus denticauda": 115
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Chorthippus mollis",
+     "recordings": 123,
+     "corrections": 17,
+     "species": {
+      "Chorthippus mollis": 106,
+      "Chorthippus pullus": 16,
+      "Chorthippus miramae": 1
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Chorthippus vagans",
+     "recordings": 171,
+     "corrections": 117,
+     "species": {
+      "Chorthippus jacobsi": 117,
+      "Chorthippus vagans": 54
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Decticus albifrons",
+     "recordings": 127,
+     "corrections": 17,
+     "species": {
+      "Decticus albifrons": 110,
+      "Decticus loudoni": 17
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Decticus verrucivorus",
+     "recordings": 168,
+     "corrections": 78,
+     "species": {
+      "Decticus verrucivorus": 90,
+      "Ctenodecticus thymi": 51,
+      "Ctenodecticus granatensis": 14,
+      "Ctenodecticus masferreri": 7,
+      "Ctenodecticus lusitanicus": 6
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Eisentraut's Bow-winged grasshopper",
+     "recordings": 190,
+     "corrections": 9,
+     "species": {
+      "Chorthippus eisentrauti": 181,
+      "Chorthippus rubratibialis": 9
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Euchorthippus declivus",
+     "recordings": 130,
+     "corrections": 108,
+     "species": {
+      "Chorthippus saulcyi": 108,
+      "Euchorthippus declivus": 22
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Gryllomorpha dalmatina",
+     "recordings": 219,
+     "corrections": 219,
+     "species": {
+      "Gryllus bimaculatus": 171,
+      "Melanogryllus desertus": 46,
+      "Gryllodes sigillatus": 2
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Gryllus species",
+     "recordings": 41,
+     "corrections": 29,
+     "species": {
+      "Teleogryllus oceanicus": 26,
+      "Gryllus veletis": 7,
+      "Teleogryllus commodus": 3,
+      "Gryllus multipulsator": 2,
+      "Gryllus rubens": 1,
+      "Gryllus firmus": 1,
+      "Gryllus vocalis": 1
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Macedonian Bright Bush-cricket",
+     "recordings": 99,
+     "corrections": 54,
+     "species": {
+      "Poecilimon hoelzeli": 54,
+      "Poecilimon macedonicus": 45
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Mecopoda elongata",
+     "recordings": 54,
+     "corrections": 36,
+     "species": {
+      "Homoeoxipha lycoides": 34,
+      "Mecopoda elongata": 18,
+      "Loxoblemmus equestris": 1,
+      "Natula pallidula": 1
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Microcentrum rhombifolium",
+     "recordings": 107,
+     "corrections": 3,
+     "species": {
+      "Microcentrum rhombifolium": 104,
+      "Microcentrum retinerve": 3
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Oecanthus nigricornis",
+     "recordings": 36,
+     "corrections": 1,
+     "species": {
+      "Oecanthus nigricornis": 35,
+      "Oecanthus rufescens": 1
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Oecanthus pellucens",
+     "recordings": 355,
+     "corrections": 8,
+     "species": {
+      "Oecanthus pellucens": 347,
+      "Oecanthus latipennis": 8
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Poecilimon zimmeri",
+     "recordings": 569,
+     "corrections": 550,
+     "species": {
+      "Isophya lemnotica": 550,
+      "Poecilimon zimmeri": 19
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Pseudochorthippus parallelus",
+     "recordings": 262,
+     "corrections": 126,
+     "species": {
+      "Pseudochorthippus parallelus": 136,
+      "Euchorthippus declivus": 75,
+      "Conocephalus dorsalis": 51
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Pteronemobius heydenii",
+     "recordings": 131,
+     "corrections": 64,
+     "species": {
+      "Pteronemobius heydenii": 67,
+      "Pteronemobius lineolatus": 64
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Ruspolia nitidula",
+     "recordings": 258,
+     "corrections": 21,
+     "species": {
+      "Ruspolia nitidula": 237,
+      "Neoconocephalus triops": 19,
+      "Neoconocephalus bivocatus": 1,
+      "Neoconocephalus retusus": 1
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Tettigonia viridissima",
+     "recordings": 1578,
+     "corrections": 589,
+     "species": {
+      "Tettigonia viridissima": 989,
+      "Phaneroptera nana": 589
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Tylopsis lilifolia",
+     "recordings": 174,
+     "corrections": 16,
+     "species": {
+      "Tylopsis lilifolia": 158,
+      "Odontura calaritana": 16
+     },
+     "also_labelled": []
+    },
+    {
+     "label": "Velarifictorus micado",
+     "recordings": 74,
+     "corrections": 3,
+     "species": {
+      "Velarifictorus micado": 71,
+      "Gryllus campestris": 3
+     },
+     "also_labelled": []
+    }
+   ]
+  }
+ },
+ "classes_before": 231,
+ "classes_after": 254,
+ "classes_at_or_above_minimum": 233,
+ "below_minimum": {
+  "Teleogryllus oceanicus": {
+   "recordings": 26,
+   "train": 18,
+   "val": 8,
+   "was_labelled": {
+    "Gryllus species": 26
+   }
+  },
+  "Neoconocephalus triops": {
+   "recordings": 19,
+   "train": 12,
+   "val": 7,
+   "was_labelled": {
+    "Ruspolia nitidula": 19
+   }
+  },
+  "Mecopoda elongata": {
+   "recordings": 18,
+   "train": 14,
+   "val": 4,
+   "was_labelled": {
+    "Mecopoda elongata": 18
+   }
+  },
+  "Decticus loudoni": {
+   "recordings": 17,
+   "train": 14,
+   "val": 3,
+   "was_labelled": {
+    "Decticus albifrons": 17
+   }
+  },
+  "Odontura calaritana": {
+   "recordings": 16,
+   "train": 10,
+   "val": 6,
+   "was_labelled": {
+    "Tylopsis lilifolia": 16
+   }
+  },
+  "Chorthippus pullus": {
+   "recordings": 16,
+   "train": 12,
+   "val": 4,
+   "was_labelled": {
+    "Chorthippus mollis": 16
+   }
+  },
+  "Ctenodecticus granatensis": {
+   "recordings": 14,
+   "train": 11,
+   "val": 3,
+   "was_labelled": {
+    "Decticus verrucivorus": 14
+   }
+  },
+  "Oecanthus latipennis": {
+   "recordings": 8,
+   "train": 7,
+   "val": 1,
+   "was_labelled": {
+    "Oecanthus pellucens": 8
+   }
+  },
+  "Ctenodecticus masferreri": {
+   "recordings": 7,
+   "train": 6,
+   "val": 1,
+   "was_labelled": {
+    "Decticus verrucivorus": 7
+   }
+  },
+  "Ctenodecticus lusitanicus": {
+   "recordings": 6,
+   "train": 4,
+   "val": 2,
+   "was_labelled": {
+    "Decticus verrucivorus": 6
+   }
+  },
+  "Microcentrum retinerve": {
+   "recordings": 3,
+   "train": 3,
+   "val": 0,
+   "was_labelled": {
+    "Microcentrum rhombifolium": 3
+   }
+  },
+  "Teleogryllus commodus": {
+   "recordings": 3,
+   "train": 3,
+   "val": 0,
+   "was_labelled": {
+    "Gryllus species": 3
+   }
+  },
+  "Gryllus multipulsator": {
+   "recordings": 2,
+   "train": 1,
+   "val": 1,
+   "was_labelled": {
+    "Gryllus species": 2
+   }
+  },
+  "Neoconocephalus bivocatus": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Ruspolia nitidula": 1
+   }
+  },
+  "Gryllus rubens": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Gryllus species": 1
+   }
+  },
+  "Chorthippus miramae": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Chorthippus mollis": 1
+   }
+  },
+  "Oecanthus rufescens": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Oecanthus nigricornis": 1
+   }
+  },
+  "Loxoblemmus equestris": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Mecopoda elongata": 1
+   }
+  },
+  "Gryllus firmus": {
+   "recordings": 1,
+   "train": 1,
+   "val": 0,
+   "was_labelled": {
+    "Gryllus species": 1
+   }
+  },
+  "Gryllus vocalis": {
+   "recordings": 1,
+   "train": 0,
+   "val": 1,
+   "was_labelled": {
+    "Gryllus species": 1
+   }
+  },
+  "Natula pallidula": {
+   "recordings": 1,
+   "train": 0,
+   "val": 1,
+   "was_labelled": {
+    "Mecopoda elongata": 1
+   }
+  }
+ },
+ "recordings_below_minimum": 163,
+ "names_treated_as_one_species": {},
+ "mixed_english_names": {
+  "Japanese burrowing cricket": {
+   "Velarifictorus micado": 26,
+   "Gryllus campestris": 3
+  },
+  "Two-spotted Cricket": {
+   "Gryllus bimaculatus": 171,
+   "Gryllodes sigillatus": 2
+  },
+  "Macedonian Bright Bush-cricket": {
+   "Poecilimon macedonicus": 45,
+   "Poecilimon hoelzeli": 54
+  },
+  "Eisentraut's Bow-winged Grasshopper": {
+   "Chorthippus eisentrauti": 181,
+   "Chorthippus rubratibialis": 9
+  },
+  "Tinkling leaf-runner": {
+   "Homoeoxipha lycoides": 34,
+   "Loxoblemmus equestris": 1,
+   "Natula pallidula": 1
+  },
+  "Gravel Grasshopper": {
+   "Chorthippus pullus": 16,
+   "Chorthippus miramae": 1
+  }
+ },
+ "unresolved": [
+  [
+   "Japanese burrowing cricket",
+   "929909",
+   {
+    "Velarifictorus micado": 26,
+    "Gryllus campestris": 3
+   }
+  ]
+ ],
+ "sources_disagree": [
+  [
+   "847324",
+   "Phaneroptera nana",
+   "Phaneroptera sparsa",
+   "recording"
+  ],
+  [
+   "836032",
+   "Phaneroptera falcata",
+   "Phaneroptera nana",
+   "recording"
+  ]
+ ],
+ "rubratibialis_split": {
+  "train": 29,
+  "val": 13
+ },
+ "not_found_in_gbif": [],
+ "class_list": {
+  "n_classes": 252,
+  "left_out": {
+   "Gryllus vocalis": "no training recordings",
+   "Natula pallidula": "no training recordings"
+  },
+  "rows_left_out": 2
+ }
+}

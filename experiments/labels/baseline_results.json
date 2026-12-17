@@ -1,0 +1,143 @@
+{
+ "rows": {
+  "train_original": 17598,
+  "train_corrected": 17598,
+  "val": 7542,
+  "val_also_in_train": 412,
+  "val_not_in_class_list": 2,
+  "fair_test": 7128,
+  "fair_test_with_changed_species": 1243,
+  "fair_test_under_minimum": 37,
+  "classes_original": 231,
+  "classes_corrected": 252
+ },
+ "own_labels": {
+  "original": {
+   "single": {
+    "mean": 0.7684585281780788,
+    "min": 0.7646512985229492,
+    "max": 0.7718111872673035,
+    "seed42": 0.7683638334274292
+   },
+   "ensemble": 0.7975338101387024
+  },
+  "corrected": {
+   "single": {
+    "mean": 0.7900530525616237,
+    "min": 0.7848806381225586,
+    "max": 0.7935013175010681,
+    "seed42": 0.790450930595398
+   },
+   "ensemble": 0.8192307949066162
+  }
+ },
+ "side_by_side": {
+  "all validation": {
+   "single (model_1 / seed 42)": {
+    "production, old labels": 0.768435001373291,
+    "production, corrected labels": 0.6425729393959045,
+    "retrained on corrected labels": 0.790450930595398
+   },
+   "7-model ensemble": {
+    "production, old labels": 0.7998673915863037,
+    "production, corrected labels": 0.6676392555236816,
+    "retrained on corrected labels": 0.8192307949066162
+   }
+  },
+  "validation not also in training": {
+   "single (model_1 / seed 42)": {
+    "production, old labels": 0.770061731338501,
+    "production, corrected labels": 0.6320145726203918,
+    "retrained on corrected labels": 0.7786195278167725
+   },
+   "7-model ensemble": {
+    "production, old labels": 0.8030303120613098,
+    "production, corrected labels": 0.6583894491195679,
+    "retrained on corrected labels": 0.8092031478881836
+   }
+  }
+ },
+ "fair_test": {
+  "production, literal": {
+   "single": {
+    "mean": 0.631573668548039,
+    "min": 0.6257014870643616,
+    "max": 0.6355218887329102,
+    "seed42": 0.6320145726203918
+   },
+   "ensemble": {
+    "species": 0.6583894491195679,
+    "top5": 0.8186026811599731,
+    "genus": 0.7220819304152637
+   },
+   "ensemble_species_changed_rows": 0.012067578732967377,
+   "ensemble_species_unchanged_rows": 0.7949022650718689,
+   "ensemble_under_minimum_rows": 0.027027027681469917
+  },
+  "production, generous": {
+   "single": {
+    "mean": 0.731120731149401,
+    "min": 0.7237654328346252,
+    "max": 0.7352693676948547,
+    "seed42": 0.7303591370582581
+   },
+   "ensemble": {
+    "species": 0.7605218887329102,
+    "top5": 0.8939393758773804,
+    "genus": 0.8152356902356902
+   },
+   "ensemble_species_changed_rows": 0.6122284531593323,
+   "ensemble_species_unchanged_rows": 0.7918436527252197,
+   "ensemble_under_minimum_rows": 0.1621621549129486
+  },
+  "original, literal": {
+   "single": {
+    "mean": 0.6299302492822919,
+    "min": 0.6278058290481567,
+    "max": 0.6345398426055908,
+    "seed42": 0.6278058290481567
+   },
+   "ensemble": {
+    "species": 0.6574074029922485,
+    "top5": 0.820286214351654,
+    "genus": 0.7229236812570146
+   },
+   "ensemble_species_changed_rows": 0.013676589354872704,
+   "ensemble_species_unchanged_rows": 0.7933729887008667,
+   "ensemble_under_minimum_rows": 0.054054055362939835
+  },
+  "original, generous": {
+   "single": {
+    "mean": 0.7295775158064706,
+    "min": 0.7271324396133423,
+    "max": 0.7335858345031738,
+    "seed42": 0.7286756634712219
+   },
+   "ensemble": {
+    "species": 0.7586981058120728,
+    "top5": 0.8939393758773804,
+    "genus": 0.8150953984287318
+   },
+   "ensemble_species_changed_rows": 0.6122284531593323,
+   "ensemble_species_unchanged_rows": 0.789634644985199,
+   "ensemble_under_minimum_rows": 0.1621621549129486
+  },
+  "corrected": {
+   "single": {
+    "mean": 0.7786796518734523,
+    "min": 0.773007869720459,
+    "max": 0.7822670936584473,
+    "seed42": 0.7786195278167725
+   },
+   "ensemble": {
+    "species": 0.8092031478881836,
+    "top5": 0.929713785648346,
+    "genus": 0.8518518518518519
+   },
+   "ensemble_species_changed_rows": 0.8640385866165161,
+   "ensemble_species_unchanged_rows": 0.7976210713386536,
+   "ensemble_under_minimum_rows": 0.5405405163764954
+  }
+ },
+ "seconds": 907
+}
