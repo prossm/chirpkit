@@ -1,0 +1,58 @@
+[
+ {
+  "path": "xenocanto/audio/XC850379_La_Greca's_Slender_Bush-cricket_Italy.mp3",
+  "truth": "Tessellana lagrecai",
+  "species": "Tessellana lagrecai",
+  "confidence": 0.9371,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "insectset459/Train/Quesada_gigas_IN51814008_115859.wav",
+  "truth": "Quesada gigas",
+  "species": "Quesada gigas",
+  "confidence": 0.6982,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "insectset459/Train/Neotibicen_linnei_IN132219852_526209.mp3",
+  "truth": "Neotibicen linnei",
+  "species": "Neotibicen linnei",
+  "confidence": 0.9918,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC852689_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+  "truth": "Eupholidoptera schmidti",
+  "species": "Eupholidoptera schmidti",
+  "confidence": 0.953,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC968396_Sickle-bearing_Bush-cricket_France.mp3",
+  "truth": "Phaneroptera falcata",
+  "species": "Tylopsis lilifolia",
+  "confidence": 0.6099,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "insectset459/Train/Pterophylla_camellifolia_IN179270113_796179.mp3",
+  "truth": "Pterophylla camellifolia",
+  "species": "Pterophylla camellifolia",
+  "confidence": 0.9677,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "insectset459/Train/Cicada_orni_IN168983112_748428.mp3",
+  "truth": "Cicada orni",
+  "species": "Cicada orni",
+  "confidence": 0.9263,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC850074_Wing-buzzing_Grasshopper_Albania.mp3",
+  "truth": "Stenobothrus rubicundulus",
+  "species": "Stenobothrus rubicundulus",
+  "confidence": 0.7172,
+  "model_label": "Perch 2.0 7-ensemble (model v7.0)"
+ }
+]
