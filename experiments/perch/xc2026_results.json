@@ -1,0 +1,1361 @@
+{
+ "test_recordings": 1434,
+ "scored": 1434,
+ "failed": 0,
+ "species": 103,
+ "validation_same_species_rows": 3480,
+ "models": {
+  "Perch 7.0": {
+   "fair_test_whole": {
+    "n": 1434,
+    "species": 0.7419804930686951,
+    "top5": 0.8988842368125916,
+    "per_species_average": 0.604858613976799,
+    "genus": 0.803347280334728,
+    "exact_at_5pct_wrong": 0.5529986052998606,
+    "wrong_at_that_threshold": 0.04881450488145049,
+    "threshold": 0.69
+   },
+   "fair_test_first_2min": {
+    "n": 1434,
+    "species": 0.7426778078079224,
+    "top5": 0.8988842368125916,
+    "per_species_average": 0.6050339106326781,
+    "genus": 0.802649930264993,
+    "exact_at_5pct_wrong": 0.5509065550906556,
+    "wrong_at_that_threshold": 0.04951185495118549,
+    "threshold": 0.69
+   },
+   "validation_same_103_species": {
+    "n": 3480,
+    "species": 0.892241358757019,
+    "top5": 0.9646551609039307,
+    "per_species_average": 0.8610581288447074,
+    "genus": 0.9169540229885057,
+    "exact_at_5pct_wrong": 0.8120689655172414,
+    "wrong_at_that_threshold": 0.04971264367816092,
+    "threshold": 0.5
+   },
+   "validation_all_252": {
+    "n": 7128,
+    "species": 0.8930976390838623,
+    "top5": 0.9696969985961914,
+    "per_species_average": 0.8475768792486141,
+    "genus": 0.9243827160493827,
+    "exact_at_5pct_wrong": 0.8143939393939394,
+    "wrong_at_that_threshold": 0.04882154882154882,
+    "threshold": 0.51
+   },
+   "by_quality": {
+    "A": {
+     "n": 488,
+     "species": 0.7807376980781555,
+     "top5": 0.9180327653884888,
+     "per_species_average": 0.6739907254767936,
+     "genus": 0.8422131147540983,
+     "exact_at_5pct_wrong": 0.6372950819672131,
+     "wrong_at_that_threshold": 0.04918032786885246,
+     "threshold": 0.62
+    },
+    "B": {
+     "n": 651,
+     "species": 0.7526881694793701,
+     "top5": 0.9047619104385376,
+     "per_species_average": 0.6265882538778598,
+     "genus": 0.8141321044546851,
+     "exact_at_5pct_wrong": 0.5683563748079877,
+     "wrong_at_that_threshold": 0.047619047619047616,
+     "threshold": 0.69
+    },
+    "C": {
+     "n": 260,
+     "species": 0.6538461446762085,
+     "top5": 0.8538461327552795,
+     "per_species_average": 0.6729153283991993,
+     "genus": 0.7038461538461539,
+     "exact_at_5pct_wrong": 0.4461538461538462,
+     "wrong_at_that_threshold": 0.05,
+     "threshold": 0.75
+    },
+    "D/E": {
+     "n": 35,
+     "species": 0.6571428775787354,
+     "top5": 0.8571428656578064,
+     "per_species_average": 0.7307692307692307,
+     "genus": 0.8,
+     "exact_at_5pct_wrong": 0.05714285714285714,
+     "wrong_at_that_threshold": 0.02857142857142857,
+     "threshold": 0.91
+    }
+   },
+   "by_recordist": {
+    "new recordist": {
+     "n": 149,
+     "species": 0.6644295454025269,
+     "top5": 0.8255033493041992,
+     "per_species_average": 0.6383048817011081,
+     "genus": 0.7046979865771812,
+     "exact_at_5pct_wrong": 0.4161073825503356,
+     "wrong_at_that_threshold": 0.04697986577181208,
+     "threshold": 0.8
+    },
+    "recordist in training, other species": {
+     "n": 451,
+     "species": 0.7361419200897217,
+     "top5": 0.8758314847946167,
+     "per_species_average": 0.6340843242771497,
+     "genus": 0.802660753880266,
+     "exact_at_5pct_wrong": 0.541019955654102,
+     "wrong_at_that_threshold": 0.04878048780487805,
+     "threshold": 0.73
+    },
+    "same recordist and species in training": {
+     "n": 834,
+     "species": 0.7589927911758423,
+     "top5": 0.9244604110717773,
+     "per_species_average": 0.6999525149596403,
+     "genus": 0.8213429256594724,
+     "exact_at_5pct_wrong": 0.5743405275779376,
+     "wrong_at_that_threshold": 0.047961630695443645,
+     "threshold": 0.67
+    },
+    "all": {
+     "n": 1434,
+     "species": 0.7419804930686951,
+     "top5": 0.8988842368125916,
+     "per_species_average": 0.604858613976799,
+     "genus": 0.803347280334728,
+     "exact_at_5pct_wrong": 0.5529986052998606,
+     "wrong_at_that_threshold": 0.04881450488145049,
+     "threshold": 0.69
+    }
+   }
+  },
+  "BirdNET retrained (corrected labels)": {
+   "fair_test_whole": {
+    "n": 1434,
+    "species": 0.6171548366546631,
+    "top5": 0.8124128580093384,
+    "per_species_average": 0.5050235991005697,
+    "genus": 0.6820083682008368,
+    "exact_at_5pct_wrong": 0.3591352859135286,
+    "wrong_at_that_threshold": 0.04881450488145049,
+    "threshold": 0.77
+   },
+   "fair_test_first_2min": {
+    "n": 1434,
+    "species": 0.615760087966919,
+    "top5": 0.8131101727485657,
+    "per_species_average": 0.5044176893684464,
+    "genus": 0.6813110181311018,
+    "exact_at_5pct_wrong": 0.36610878661087864,
+    "wrong_at_that_threshold": 0.04881450488145049,
+    "threshold": 0.76
+   },
+   "validation_same_103_species": {
+    "n": 3480,
+    "species": 0.8043103218078613,
+    "top5": 0.9247126579284668,
+    "per_species_average": 0.718968151728199,
+    "genus": 0.8376436781609196,
+    "exact_at_5pct_wrong": 0.6600574712643679,
+    "wrong_at_that_threshold": 0.04827586206896552,
+    "threshold": 0.65
+   },
+   "validation_all_252": {
+    "n": 7128,
+    "species": 0.8092031478881836,
+    "top5": 0.929713785648346,
+    "per_species_average": 0.7163351657238354,
+    "genus": 0.8518518518518519,
+    "exact_at_5pct_wrong": 0.6583894500561167,
+    "wrong_at_that_threshold": 0.04910213243546577,
+    "threshold": 0.64
+   },
+   "by_quality": {
+    "A": {
+     "n": 488,
+     "species": 0.688524603843689,
+     "top5": 0.8340163826942444,
+     "per_species_average": 0.5698024887121249,
+     "genus": 0.7254098360655737,
+     "exact_at_5pct_wrong": 0.4487704918032787,
+     "wrong_at_that_threshold": 0.04918032786885246,
+     "threshold": 0.67
+    },
+    "B": {
+     "n": 651,
+     "species": 0.605222761631012,
+     "top5": 0.8325653076171875,
+     "per_species_average": 0.5294507874989306,
+     "genus": 0.6973886328725039,
+     "exact_at_5pct_wrong": 0.35176651305683565,
+     "wrong_at_that_threshold": 0.04915514592933948,
+     "threshold": 0.81
+    },
+    "C": {
+     "n": 260,
+     "species": 0.5269230604171753,
+     "top5": 0.7384615540504456,
+     "per_species_average": 0.48769701624540335,
+     "genus": 0.5692307692307692,
+     "exact_at_5pct_wrong": 0.3,
+     "wrong_at_that_threshold": 0.05,
+     "threshold": 0.73
+    },
+    "D/E": {
+     "n": 35,
+     "species": 0.5142857432365417,
+     "top5": 0.6857143044471741,
+     "per_species_average": 0.5769230769230769,
+     "genus": 0.6285714285714286,
+     "exact_at_5pct_wrong": 0.17142857142857143,
+     "wrong_at_that_threshold": 0.02857142857142857,
+     "threshold": 0.6
+    }
+   },
+   "by_recordist": {
+    "new recordist": {
+     "n": 149,
+     "species": 0.5771812200546265,
+     "top5": 0.7315436005592346,
+     "per_species_average": 0.5146151542377957,
+     "genus": 0.6241610738255033,
+     "exact_at_5pct_wrong": 0.2684563758389262,
+     "wrong_at_that_threshold": 0.04697986577181208,
+     "threshold": 0.86
+    },
+    "recordist in training, other species": {
+     "n": 451,
+     "species": 0.5875831246376038,
+     "top5": 0.8004434704780579,
+     "per_species_average": 0.47883506350964966,
+     "genus": 0.6718403547671841,
+     "exact_at_5pct_wrong": 0.29711751662971175,
+     "wrong_at_that_threshold": 0.04878048780487805,
+     "threshold": 0.81
+    },
+    "same recordist and species in training": {
+     "n": 834,
+     "species": 0.6402877569198608,
+     "top5": 0.8333333134651184,
+     "per_species_average": 0.5587646413486284,
+     "genus": 0.697841726618705,
+     "exact_at_5pct_wrong": 0.4172661870503597,
+     "wrong_at_that_threshold": 0.049160671462829736,
+     "threshold": 0.69
+    },
+    "all": {
+     "n": 1434,
+     "species": 0.6171548366546631,
+     "top5": 0.8124128580093384,
+     "per_species_average": 0.5050235991005697,
+     "genus": 0.6820083682008368,
+     "exact_at_5pct_wrong": 0.3591352859135286,
+     "wrong_at_that_threshold": 0.04881450488145049,
+     "threshold": 0.77
+    }
+   }
+  },
+  "BirdNET 6.0, generous": {
+   "fair_test_whole": {
+    "n": 1434,
+    "species": 0.5634588599205017,
+    "top5": 0.7615062594413757,
+    "per_species_average": 0.44472006314509893,
+    "genus": 0.6527196652719666,
+    "exact_at_5pct_wrong": 0.28312412831241285,
+    "wrong_at_that_threshold": 0.04881450488145049,
+    "threshold": 0.83
+   },
+   "fair_test_first_2min": {
+    "n": 1434,
+    "species": 0.5613667964935303,
+    "top5": 0.7635983228683472,
+    "per_species_average": 0.4433471103158354,
+    "genus": 0.6520223152022315,
+    "exact_at_5pct_wrong": 0.2810320781032078,
+    "wrong_at_that_threshold": 0.046722454672245464,
+    "threshold": 0.83
+   },
+   "validation_same_103_species": {
+    "n": 3480,
+    "species": 0.7258620858192444,
+    "top5": 0.879023015499115,
+    "per_species_average": 0.650341838204489,
+    "genus": 0.7695402298850574,
+    "exact_at_5pct_wrong": 0.38850574712643676,
+    "wrong_at_that_threshold": 0.04770114942528736,
+    "threshold": 0.91
+   },
+   "validation_all_252": {
+    "n": 7128,
+    "species": 0.7605218887329102,
+    "top5": 0.8939393758773804,
+    "per_species_average": 0.6648689591226444,
+    "genus": 0.8152356902356902,
+    "exact_at_5pct_wrong": 0.5281986531986532,
+    "wrong_at_that_threshold": 0.04910213243546577,
+    "threshold": 0.81
+   },
+   "by_quality": {
+    "A": {
+     "n": 488,
+     "species": 0.6270492076873779,
+     "top5": 0.7540983557701111,
+     "per_species_average": 0.5385634936457304,
+     "genus": 0.7090163934426229,
+     "exact_at_5pct_wrong": 0.3237704918032787,
+     "wrong_at_that_threshold": 0.045081967213114756,
+     "threshold": 0.81
+    },
+    "B": {
+     "n": 651,
+     "species": 0.5668202638626099,
+     "top5": 0.8110598921775818,
+     "per_species_average": 0.45538732598368414,
+     "genus": 0.6666666666666666,
+     "exact_at_5pct_wrong": 0.30414746543778803,
+     "wrong_at_that_threshold": 0.04915514592933948,
+     "threshold": 0.83
+    },
+    "C": {
+     "n": 260,
+     "species": 0.4384615421295166,
+     "top5": 0.6576923131942749,
+     "per_species_average": 0.4535963319834287,
+     "genus": 0.5115384615384615,
+     "exact_at_5pct_wrong": 0.19230769230769232,
+     "wrong_at_that_threshold": 0.05,
+     "threshold": 0.86
+    },
+    "D/E": {
+     "n": 35,
+     "species": 0.5428571701049805,
+     "top5": 0.7142857313156128,
+     "per_species_average": 0.5164835164835165,
+     "genus": 0.6571428571428571,
+     "exact_at_5pct_wrong": 0.14285714285714285,
+     "wrong_at_that_threshold": 0.02857142857142857,
+     "threshold": 0.67
+    }
+   },
+   "by_recordist": {
+    "new recordist": {
+     "n": 149,
+     "species": 0.5436241626739502,
+     "top5": 0.718120813369751,
+     "per_species_average": 0.4617849655585505,
+     "genus": 0.5771812080536913,
+     "exact_at_5pct_wrong": 0.2751677852348993,
+     "wrong_at_that_threshold": 0.04697986577181208,
+     "threshold": 0.83
+    },
+    "recordist in training, other species": {
+     "n": 451,
+     "species": 0.5410199761390686,
+     "top5": 0.7427937984466553,
+     "per_species_average": 0.4381348965978458,
+     "genus": 0.656319290465632,
+     "exact_at_5pct_wrong": 0.21507760532150777,
+     "wrong_at_that_threshold": 0.04656319290465632,
+     "threshold": 0.87
+    },
+    "same recordist and species in training": {
+     "n": 834,
+     "species": 0.5791366696357727,
+     "top5": 0.7793765068054199,
+     "per_species_average": 0.5165748308286086,
+     "genus": 0.6642685851318945,
+     "exact_at_5pct_wrong": 0.31534772182254195,
+     "wrong_at_that_threshold": 0.04316546762589928,
+     "threshold": 0.81
+    },
+    "all": {
+     "n": 1434,
+     "species": 0.5634588599205017,
+     "top5": 0.7615062594413757,
+     "per_species_average": 0.44472006314509893,
+     "genus": 0.6527196652719666,
+     "exact_at_5pct_wrong": 0.28312412831241285,
+     "wrong_at_that_threshold": 0.04881450488145049,
+     "threshold": 0.83
+    }
+   }
+  },
+  "BirdNET 6.0, literal": {
+   "fair_test_whole": {
+    "n": 1434,
+    "species": 0.5509065389633179,
+    "top5": 0.7419804930686951,
+    "per_species_average": 0.42908053598819,
+    "genus": 0.6297071129707112,
+    "exact_at_5pct_wrong": 0.28382147838214783,
+    "wrong_at_that_threshold": 0.04811715481171548,
+    "threshold": 0.81
+   },
+   "fair_test_first_2min": {
+    "n": 1434,
+    "species": 0.5495118498802185,
+    "top5": 0.7433751821517944,
+    "per_species_average": 0.4280017873366258,
+    "genus": 0.6283124128312413,
+    "exact_at_5pct_wrong": 0.2824267782426778,
+    "wrong_at_that_threshold": 0.04741980474198047,
+    "threshold": 0.81
+   },
+   "validation_same_103_species": {
+    "n": 3480,
+    "species": 0.6818965673446655,
+    "top5": 0.8321838974952698,
+    "per_species_average": 0.6049260112806994,
+    "genus": 0.7448275862068966,
+    "exact_at_5pct_wrong": 0.3048850574712644,
+    "wrong_at_that_threshold": 0.04885057471264368,
+    "threshold": 0.91
+   },
+   "validation_all_252": {
+    "n": 7128,
+    "species": 0.6920594573020935,
+    "top5": 0.8242143392562866,
+    "per_species_average": 0.6215849752179045,
+    "genus": 0.7664141414141414,
+    "exact_at_5pct_wrong": 0.24312570145903478,
+    "wrong_at_that_threshold": 0.0484006734006734,
+    "threshold": 0.94
+   },
+   "by_quality": {
+    "A": {
+     "n": 488,
+     "species": 0.6372950673103333,
+     "top5": 0.7663934230804443,
+     "per_species_average": 0.5161584000293366,
+     "genus": 0.6864754098360656,
+     "exact_at_5pct_wrong": 0.3831967213114754,
+     "wrong_at_that_threshold": 0.04918032786885246,
+     "threshold": 0.67
+    },
+    "B": {
+     "n": 651,
+     "species": 0.542242705821991,
+     "top5": 0.7695852518081665,
+     "per_species_average": 0.44394062469498435,
+     "genus": 0.6405529953917051,
+     "exact_at_5pct_wrong": 0.27956989247311825,
+     "wrong_at_that_threshold": 0.04915514592933948,
+     "threshold": 0.84
+    },
+    "C": {
+     "n": 260,
+     "species": 0.4115384519100189,
+     "top5": 0.6346153616905212,
+     "per_species_average": 0.4320734999767258,
+     "genus": 0.49230769230769234,
+     "exact_at_5pct_wrong": 0.20384615384615384,
+     "wrong_at_that_threshold": 0.046153846153846156,
+     "threshold": 0.84
+    },
+    "D/E": {
+     "n": 35,
+     "species": 0.5428571701049805,
+     "top5": 0.6857143044471741,
+     "per_species_average": 0.5164835164835165,
+     "genus": 0.6571428571428571,
+     "exact_at_5pct_wrong": 0.14285714285714285,
+     "wrong_at_that_threshold": 0.02857142857142857,
+     "threshold": 0.67
+    }
+   },
+   "by_recordist": {
+    "new recordist": {
+     "n": 149,
+     "species": 0.5570470094680786,
+     "top5": 0.7248322367668152,
+     "per_species_average": 0.4833483078766097,
+     "genus": 0.5771812080536913,
+     "exact_at_5pct_wrong": 0.2751677852348993,
+     "wrong_at_that_threshold": 0.04697986577181208,
+     "threshold": 0.83
+    },
+    "recordist in training, other species": {
+     "n": 451,
+     "species": 0.5875831246376038,
+     "top5": 0.7960088849067688,
+     "per_species_average": 0.4537278004260438,
+     "genus": 0.656319290465632,
+     "exact_at_5pct_wrong": 0.270509977827051,
+     "wrong_at_that_threshold": 0.04878048780487805,
+     "threshold": 0.82
+    },
+    "same recordist and species in training": {
+     "n": 834,
+     "species": 0.5299760103225708,
+     "top5": 0.7158273458480835,
+     "per_species_average": 0.47409904812512194,
+     "genus": 0.6247002398081535,
+     "exact_at_5pct_wrong": 0.2853717026378897,
+     "wrong_at_that_threshold": 0.04436450839328537,
+     "threshold": 0.81
+    },
+    "all": {
+     "n": 1434,
+     "species": 0.5509065389633179,
+     "top5": 0.7419804930686951,
+     "per_species_average": 0.42908053598819,
+     "genus": 0.6297071129707112,
+     "exact_at_5pct_wrong": 0.28382147838214783,
+     "wrong_at_that_threshold": 0.04811715481171548,
+     "threshold": 0.81
+    }
+   }
+  },
+  "Perch alone (no training)": {
+   "fair_test_whole": {
+    "n": 1434,
+    "species": 0.672245442867279,
+    "top5": 0.8368200659751892,
+    "per_species_average": 0.5210245980100912,
+    "genus": 0.7531380753138075,
+    "exact_at_5pct_wrong": 0.37099023709902373,
+    "wrong_at_that_threshold": 0.04602510460251046,
+    "threshold": 0.78
+   },
+   "fair_test_first_2min": {
+    "n": 1434,
+    "species": 0.672245442867279,
+    "top5": 0.8347280621528625,
+    "per_species_average": 0.5214965505451504,
+    "genus": 0.7538354253835425,
+    "exact_at_5pct_wrong": 0.3716875871687587,
+    "wrong_at_that_threshold": 0.046722454672245464,
+    "threshold": 0.78
+   },
+   "validation_same_103_species": {
+    "n": 3480,
+    "species": 0.8008620738983154,
+    "top5": 0.9278735518455505,
+    "per_species_average": 0.7053336485202828,
+    "genus": 0.8410919540229885,
+    "exact_at_5pct_wrong": 0.5781609195402299,
+    "wrong_at_that_threshold": 0.04913793103448276,
+    "threshold": 0.62
+   },
+   "validation_all_252": {
+    "n": 7128,
+    "species": 0.7975589036941528,
+    "top5": 0.9269079566001892,
+    "per_species_average": 0.6721074158271251,
+    "genus": 0.8458193041526375,
+    "exact_at_5pct_wrong": 0.6073232323232324,
+    "wrong_at_that_threshold": 0.04882154882154882,
+    "threshold": 0.59
+   },
+   "by_quality": {
+    "A": {
+     "n": 488,
+     "species": 0.7315573692321777,
+     "top5": 0.9016393423080444,
+     "per_species_average": 0.6368467724011454,
+     "genus": 0.805327868852459,
+     "exact_at_5pct_wrong": 0.5,
+     "wrong_at_that_threshold": 0.0471311475409836,
+     "threshold": 0.63
+    },
+    "B": {
+     "n": 651,
+     "species": 0.683563768863678,
+     "top5": 0.8571428656578064,
+     "per_species_average": 0.536268000414913,
+     "genus": 0.7695852534562212,
+     "exact_at_5pct_wrong": 0.3778801843317972,
+     "wrong_at_that_threshold": 0.04915514592933948,
+     "threshold": 0.78
+    },
+    "C": {
+     "n": 260,
+     "species": 0.6000000238418579,
+     "top5": 0.75,
+     "per_species_average": 0.6300777358841876,
+     "genus": 0.65,
+     "exact_at_5pct_wrong": 0.2230769230769231,
+     "wrong_at_that_threshold": 0.046153846153846156,
+     "threshold": 0.86
+    },
+    "D/E": {
+     "n": 35,
+     "species": 0.17142857611179352,
+     "top5": 0.20000000298023224,
+     "per_species_average": 0.5,
+     "genus": 0.4857142857142857,
+     "exact_at_5pct_wrong": 0.02857142857142857,
+     "wrong_at_that_threshold": 0.02857142857142857,
+     "threshold": 0.88
+    }
+   },
+   "by_recordist": {
+    "new recordist": {
+     "n": 149,
+     "species": 0.6778523325920105,
+     "top5": 0.8456375598907471,
+     "per_species_average": 0.6516921233902365,
+     "genus": 0.697986577181208,
+     "exact_at_5pct_wrong": 0.3422818791946309,
+     "wrong_at_that_threshold": 0.04697986577181208,
+     "threshold": 0.78
+    },
+    "recordist in training, other species": {
+     "n": 451,
+     "species": 0.7472283840179443,
+     "top5": 0.9090909361839294,
+     "per_species_average": 0.5893493937356672,
+     "genus": 0.8181818181818182,
+     "exact_at_5pct_wrong": 0.4678492239467849,
+     "wrong_at_that_threshold": 0.04656319290465632,
+     "threshold": 0.74
+    },
+    "same recordist and species in training": {
+     "n": 834,
+     "species": 0.6306954622268677,
+     "top5": 0.7961630821228027,
+     "per_species_average": 0.5794511153290893,
+     "genus": 0.7278177458033573,
+     "exact_at_5pct_wrong": 0.33213429256594723,
+     "wrong_at_that_threshold": 0.049160671462829736,
+     "threshold": 0.79
+    },
+    "all": {
+     "n": 1434,
+     "species": 0.672245442867279,
+     "top5": 0.8368200659751892,
+     "per_species_average": 0.5210245980100912,
+     "genus": 0.7531380753138075,
+     "exact_at_5pct_wrong": 0.37099023709902373,
+     "wrong_at_that_threshold": 0.04602510460251046,
+     "threshold": 0.78
+    }
+   }
+  }
+ },
+ "groups": {
+  "new recordist": {
+   "recordings": 149,
+   "species": 53,
+   "recordists": 43,
+   "head_to_head": {
+    "Perch 7.0 vs BirdNET retrained (corrected labels)": {
+     "perch_right_other_wrong": 19,
+     "other_right_perch_wrong": 6,
+     "both_right": 80,
+     "both_wrong": 44,
+     "perch_accuracy": 0.6644295454025269,
+     "other_accuracy": 0.5771812200546265,
+     "exact_mcnemar_p": 0.01463329792022705
+    },
+    "Perch 7.0 vs BirdNET 6.0, generous": {
+     "perch_right_other_wrong": 25,
+     "other_right_perch_wrong": 7,
+     "both_right": 74,
+     "both_wrong": 43,
+     "perch_accuracy": 0.6644295454025269,
+     "other_accuracy": 0.5436241626739502,
+     "exact_mcnemar_p": 0.0021024015732109547
+    }
+   }
+  },
+  "recordist in training, other species": {
+   "recordings": 451,
+   "species": 68,
+   "recordists": 31,
+   "head_to_head": {
+    "Perch 7.0 vs BirdNET retrained (corrected labels)": {
+     "perch_right_other_wrong": 77,
+     "other_right_perch_wrong": 10,
+     "both_right": 255,
+     "both_wrong": 109,
+     "perch_accuracy": 0.7361419200897217,
+     "other_accuracy": 0.5875831246376038,
+     "exact_mcnemar_p": 5.91755837353286e-14
+    },
+    "Perch 7.0 vs BirdNET 6.0, generous": {
+     "perch_right_other_wrong": 101,
+     "other_right_perch_wrong": 13,
+     "both_right": 231,
+     "both_wrong": 106,
+     "perch_accuracy": 0.7361419200897217,
+     "other_accuracy": 0.5410199761390686,
+     "exact_mcnemar_p": 4.77403734703261e-18
+    }
+   }
+  },
+  "same recordist and species in training": {
+   "recordings": 834,
+   "species": 78,
+   "recordists": 21,
+   "head_to_head": {
+    "Perch 7.0 vs BirdNET retrained (corrected labels)": {
+     "perch_right_other_wrong": 124,
+     "other_right_perch_wrong": 25,
+     "both_right": 509,
+     "both_wrong": 176,
+     "perch_accuracy": 0.7589927911758423,
+     "other_accuracy": 0.6402877569198608,
+     "exact_mcnemar_p": 5.695232461132503e-17
+    },
+    "Perch 7.0 vs BirdNET 6.0, generous": {
+     "perch_right_other_wrong": 174,
+     "other_right_perch_wrong": 24,
+     "both_right": 459,
+     "both_wrong": 177,
+     "perch_accuracy": 0.7589927911758423,
+     "other_accuracy": 0.5791366696357727,
+     "exact_mcnemar_p": 2.864461042917998e-29
+    }
+   }
+  },
+  "all": {
+   "recordings": 1434,
+   "species": 103,
+   "recordists": 80,
+   "head_to_head": {
+    "Perch 7.0 vs BirdNET retrained (corrected labels)": {
+     "perch_right_other_wrong": 220,
+     "other_right_perch_wrong": 41,
+     "both_right": 844,
+     "both_wrong": 329,
+     "perch_accuracy": 0.7419804930686951,
+     "other_accuracy": 0.6171548366546631,
+     "exact_mcnemar_p": 8.658589726117969e-31
+    },
+    "Perch 7.0 vs BirdNET 6.0, generous": {
+     "perch_right_other_wrong": 300,
+     "other_right_perch_wrong": 44,
+     "both_right": 764,
+     "both_wrong": 326,
+     "perch_accuracy": 0.7419804930686951,
+     "other_accuracy": 0.5634588599205017,
+     "exact_mcnemar_p": 5.634983462865013e-48
+    }
+   }
+  }
+ },
+ "per_species": [
+  {
+   "species": "Barbitistes serricauda",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Isophya modestior",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Chorthippus eisentrauti",
+   "n": 15,
+   "perch": 0.3333333432674408,
+   "birdnet": 0.6666666865348816
+  },
+  {
+   "species": "Ephippiger diurnus",
+   "n": 7,
+   "perch": 0.4285714328289032,
+   "birdnet": 0.7142857313156128
+  },
+  {
+   "species": "Eupholidoptera schmidti",
+   "n": 6,
+   "perch": 0.6666666865348816,
+   "birdnet": 0.8333333134651184
+  },
+  {
+   "species": "Pholidoptera aptera",
+   "n": 11,
+   "perch": 0.9090909361839294,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Oecanthus dulcisonans",
+   "n": 14,
+   "perch": 0.7857142686843872,
+   "birdnet": 0.8571428656578064
+  },
+  {
+   "species": "Omocestus rufipes",
+   "n": 14,
+   "perch": 0.8571428656578064,
+   "birdnet": 0.9285714030265808
+  },
+  {
+   "species": "Oecanthus pellucens",
+   "n": 45,
+   "perch": 0.9111111164093018,
+   "birdnet": 0.9555555582046509
+  },
+  {
+   "species": "Tettigonia cantans",
+   "n": 29,
+   "perch": 0.931034505367279,
+   "birdnet": 0.9655172228813171
+  },
+  {
+   "species": "Gryllus campestris",
+   "n": 72,
+   "perch": 0.875,
+   "birdnet": 0.9027777910232544
+  },
+  {
+   "species": "Acheta domesticus",
+   "n": 10,
+   "perch": 0.30000001192092896,
+   "birdnet": 0.30000001192092896
+  },
+  {
+   "species": "Barbitistes yersini",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Chorthippus mollis",
+   "n": 16,
+   "perch": 0.625,
+   "birdnet": 0.625
+  },
+  {
+   "species": "Conocephalus dorsalis",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Decticus verrucivorus",
+   "n": 18,
+   "perch": 0.7777777910232544,
+   "birdnet": 0.7777777910232544
+  },
+  {
+   "species": "Ducetia japonica",
+   "n": 7,
+   "perch": 0.4285714328289032,
+   "birdnet": 0.4285714328289032
+  },
+  {
+   "species": "Ephippiger terrestris",
+   "n": 6,
+   "perch": 0.8333333134651184,
+   "birdnet": 0.8333333134651184
+  },
+  {
+   "species": "Euchorthippus chopardi",
+   "n": 2,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Gampsocleis glabra",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Gryllotalpa africana",
+   "n": 6,
+   "perch": 0.8333333134651184,
+   "birdnet": 0.8333333134651184
+  },
+  {
+   "species": "Gryllotalpa gryllotalpa",
+   "n": 6,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Gryllotalpa vineae",
+   "n": 11,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Hapithus saltator",
+   "n": 2,
+   "perch": 0.5,
+   "birdnet": 0.5
+  },
+  {
+   "species": "Homoeoxipha lycoides",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Isophya pyrenaea",
+   "n": 2,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Leptophyes punctatissima",
+   "n": 4,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Loxoblemmus equestris",
+   "n": 11,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Natula averni",
+   "n": 13,
+   "perch": 0.6153846383094788,
+   "birdnet": 0.6153846383094788
+  },
+  {
+   "species": "Nemobius sylvestris",
+   "n": 5,
+   "perch": 0.800000011920929,
+   "birdnet": 0.800000011920929
+  },
+  {
+   "species": "Neocallicrania miegii",
+   "n": 6,
+   "perch": 0.1666666716337204,
+   "birdnet": 0.1666666716337204
+  },
+  {
+   "species": "Neoconocephalus retusus",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Odontura macphersoni",
+   "n": 2,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Oecanthus latipennis",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Oecanthus rufescens",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Omocestus bolivari",
+   "n": 4,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Orchelimum nigripes",
+   "n": 4,
+   "perch": 0.75,
+   "birdnet": 0.75
+  },
+  {
+   "species": "Phaneroptera sparsa",
+   "n": 5,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Pholidoptera griseoaptera",
+   "n": 20,
+   "perch": 0.75,
+   "birdnet": 0.75
+  },
+  {
+   "species": "Poecilimon ornatus",
+   "n": 2,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Pterolepis cordubensis",
+   "n": 3,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Pteronemobius lineolatus",
+   "n": 1,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Pterophylla camellifolia",
+   "n": 4,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Stenobothrus grammicus",
+   "n": 13,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Stenobothrus rubicundulus",
+   "n": 1,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Stethophyma grossum",
+   "n": 2,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Uromenus rugosicollis",
+   "n": 14,
+   "perch": 1.0,
+   "birdnet": 1.0
+  },
+  {
+   "species": "Velarifictorus micado",
+   "n": 5,
+   "perch": 0.800000011920929,
+   "birdnet": 0.800000011920929
+  },
+  {
+   "species": "Yersinella beybienkoi",
+   "n": 1,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Yersinella raymondii",
+   "n": 5,
+   "perch": 0.0,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Chorthippus biguttulus",
+   "n": 34,
+   "perch": 0.7058823704719543,
+   "birdnet": 0.6764705777168274
+  },
+  {
+   "species": "Ruspolia nitidula",
+   "n": 50,
+   "perch": 0.9599999785423279,
+   "birdnet": 0.9200000166893005
+  },
+  {
+   "species": "Svercus palmetorum",
+   "n": 43,
+   "perch": 0.7441860437393188,
+   "birdnet": 0.6976743936538696
+  },
+  {
+   "species": "Eumodicogryllus bordigalensis",
+   "n": 42,
+   "perch": 0.976190447807312,
+   "birdnet": 0.9285714030265808
+  },
+  {
+   "species": "Chorthippus brunneus",
+   "n": 16,
+   "perch": 0.875,
+   "birdnet": 0.8125
+  },
+  {
+   "species": "Pholidoptera fallax",
+   "n": 15,
+   "perch": 0.800000011920929,
+   "birdnet": 0.7333333492279053
+  },
+  {
+   "species": "Tettigonia hispanica",
+   "n": 13,
+   "perch": 0.8461538553237915,
+   "birdnet": 0.7692307829856873
+  },
+  {
+   "species": "Tettigonia viridissima",
+   "n": 39,
+   "perch": 0.9230769276618958,
+   "birdnet": 0.8461538553237915
+  },
+  {
+   "species": "Pseudochorthippus parallelus",
+   "n": 20,
+   "perch": 0.800000011920929,
+   "birdnet": 0.699999988079071
+  },
+  {
+   "species": "Leptophyes laticauda",
+   "n": 75,
+   "perch": 0.3466666638851166,
+   "birdnet": 0.23999999463558197
+  },
+  {
+   "species": "Albarracinia zapaterii",
+   "n": 18,
+   "perch": 1.0,
+   "birdnet": 0.8888888955116272
+  },
+  {
+   "species": "Barbitistes obtusus",
+   "n": 9,
+   "perch": 0.8888888955116272,
+   "birdnet": 0.7777777910232544
+  },
+  {
+   "species": "Melanogryllus desertus",
+   "n": 9,
+   "perch": 0.6666666865348816,
+   "birdnet": 0.5555555820465088
+  },
+  {
+   "species": "Sepiana sepium",
+   "n": 9,
+   "perch": 1.0,
+   "birdnet": 0.8888888955116272
+  },
+  {
+   "species": "Tettigonia longispina",
+   "n": 9,
+   "perch": 0.8888888955116272,
+   "birdnet": 0.7777777910232544
+  },
+  {
+   "species": "Decticus albifrons",
+   "n": 26,
+   "perch": 1.0,
+   "birdnet": 0.8846153616905212
+  },
+  {
+   "species": "Chorthippus rubratibialis",
+   "n": 33,
+   "perch": 0.8181818127632141,
+   "birdnet": 0.6969696879386902
+  },
+  {
+   "species": "Phaneroptera nana",
+   "n": 40,
+   "perch": 0.7749999761581421,
+   "birdnet": 0.6499999761581421
+  },
+  {
+   "species": "Chorthippus vagans",
+   "n": 31,
+   "perch": 0.9032257795333862,
+   "birdnet": 0.774193525314331
+  },
+  {
+   "species": "Thyreonotus bidens",
+   "n": 12,
+   "perch": 0.25,
+   "birdnet": 0.0833333358168602
+  },
+  {
+   "species": "Euchorthippus declivus",
+   "n": 12,
+   "perch": 0.75,
+   "birdnet": 0.5833333134651184
+  },
+  {
+   "species": "Gryllus bimaculatus",
+   "n": 39,
+   "perch": 0.7948718070983887,
+   "birdnet": 0.6153846383094788
+  },
+  {
+   "species": "Antaxius spinibrachius",
+   "n": 10,
+   "perch": 0.8999999761581421,
+   "birdnet": 0.699999988079071
+  },
+  {
+   "species": "Gomphocerippus rufus",
+   "n": 20,
+   "perch": 0.75,
+   "birdnet": 0.550000011920929
+  },
+  {
+   "species": "Pteronemobius heydenii",
+   "n": 25,
+   "perch": 0.8799999952316284,
+   "birdnet": 0.6800000071525574
+  },
+  {
+   "species": "Stenobothrus stigmaticus",
+   "n": 5,
+   "perch": 0.6000000238418579,
+   "birdnet": 0.4000000059604645
+  },
+  {
+   "species": "Omocestus viridulus",
+   "n": 14,
+   "perch": 0.8571428656578064,
+   "birdnet": 0.6428571343421936
+  },
+  {
+   "species": "Chorthippus dorsatus",
+   "n": 36,
+   "perch": 0.6111111044883728,
+   "birdnet": 0.3888888955116272
+  },
+  {
+   "species": "Chorthippus apricarius",
+   "n": 4,
+   "perch": 1.0,
+   "birdnet": 0.75
+  },
+  {
+   "species": "Rhacocleis germanica",
+   "n": 4,
+   "perch": 0.5,
+   "birdnet": 0.25
+  },
+  {
+   "species": "Rhacocleis poneli",
+   "n": 4,
+   "perch": 0.5,
+   "birdnet": 0.25
+  },
+  {
+   "species": "Stauroderus scalaris",
+   "n": 4,
+   "perch": 0.75,
+   "birdnet": 0.5
+  },
+  {
+   "species": "Conocephalus conocephalus",
+   "n": 15,
+   "perch": 0.2666666805744171,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Bicolorana bicolor",
+   "n": 22,
+   "perch": 0.7272727489471436,
+   "birdnet": 0.4545454680919647
+  },
+  {
+   "species": "Metrioptera brachyptera",
+   "n": 11,
+   "perch": 0.5454545617103577,
+   "birdnet": 0.27272728085517883
+  },
+  {
+   "species": "Antaxius kraussii",
+   "n": 7,
+   "perch": 0.2857142984867096,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Platycleis intermedia",
+   "n": 31,
+   "perch": 0.6774193644523621,
+   "birdnet": 0.3870967626571655
+  },
+  {
+   "species": "Baetica ustulata",
+   "n": 10,
+   "perch": 1.0,
+   "birdnet": 0.699999988079071
+  },
+  {
+   "species": "Platycleis albopunctata",
+   "n": 26,
+   "perch": 0.692307710647583,
+   "birdnet": 0.38461539149284363
+  },
+  {
+   "species": "Chrysochraon dispar",
+   "n": 6,
+   "perch": 0.8333333134651184,
+   "birdnet": 0.5
+  },
+  {
+   "species": "Gryllodes sigillatus",
+   "n": 3,
+   "perch": 1.0,
+   "birdnet": 0.6666666865348816
+  },
+  {
+   "species": "Gryllus pennsylvanicus",
+   "n": 3,
+   "perch": 0.3333333432674408,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Conocephalus fuscus",
+   "n": 31,
+   "perch": 0.6774193644523621,
+   "birdnet": 0.32258063554763794
+  },
+  {
+   "species": "Pycnogaster jugicola",
+   "n": 39,
+   "perch": 0.7948718070983887,
+   "birdnet": 0.43589743971824646
+  },
+  {
+   "species": "Stenobothrus lineatus",
+   "n": 8,
+   "perch": 0.75,
+   "birdnet": 0.375
+  },
+  {
+   "species": "Ephippigerida areolaria",
+   "n": 7,
+   "perch": 1.0,
+   "birdnet": 0.5714285969734192
+  },
+  {
+   "species": "Chorthippus jacobsi",
+   "n": 4,
+   "perch": 1.0,
+   "birdnet": 0.5
+  },
+  {
+   "species": "Polysarcus denticauda",
+   "n": 9,
+   "perch": 0.7777777910232544,
+   "birdnet": 0.2222222238779068
+  },
+  {
+   "species": "Phaneroptera falcata",
+   "n": 5,
+   "perch": 0.800000011920929,
+   "birdnet": 0.20000000298023224
+  },
+  {
+   "species": "Roeseliana roeselii",
+   "n": 8,
+   "perch": 1.0,
+   "birdnet": 0.375
+  },
+  {
+   "species": "Eunemobius carolinus",
+   "n": 3,
+   "perch": 0.6666666865348816,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Tylopsis lilifolia",
+   "n": 3,
+   "perch": 0.6666666865348816,
+   "birdnet": 0.0
+  },
+  {
+   "species": "Platycleis affinis",
+   "n": 30,
+   "perch": 0.8666666746139526,
+   "birdnet": 0.03333333507180214
+  }
+ ]
+}
