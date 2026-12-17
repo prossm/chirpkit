@@ -1,0 +1,458 @@
+{
+ "rows": {
+  "train": 17598,
+  "val_scored": 7128,
+  "classes": 252,
+  "classes_perch_has": 248,
+  "classes_perch_lacks": [
+   "Ctenodecticus masferreri",
+   "Neoconocephalus bivocatus",
+   "Odontura calaritana",
+   "Platypleura kaempferi"
+  ],
+  "val_scored_covered": 7105
+ },
+ "models": {
+  "BirdNET MLP": {
+   "species": 0.8092031425364759,
+   "genus": 0.8518518518518519,
+   "family": 0.9590347923681257,
+   "order": 0.9835858585858586,
+   "backoff@0.5": {
+    "exact": 0.7066498316498316,
+    "coarser_but_right": 0.2086139169472503,
+    "no_answer": 0.0,
+    "wrong": 0.08473625140291807,
+    "coarser_levels": {
+     "order": 182,
+     "family": 1028,
+     "genus": 277
+    }
+   },
+   "at_max_wrong": {
+    "exact": 0.6583894500561167,
+    "coarser_but_right": 0.26557239057239057,
+    "no_answer": 0.026936026936026935,
+    "wrong": 0.04910213243546577,
+    "coarser_levels": {
+     "order": 378,
+     "family": 1209,
+     "genus": 306
+    },
+    "threshold": 0.64,
+    "reached": true
+   },
+   "top5": 0.929713785648346,
+   "single_models": [
+    0.7786195278167725,
+    0.773007869720459,
+    0.7781986594200134,
+    0.7822670936584473,
+    0.7812850475311279,
+    0.7780583500862122,
+    0.779321014881134
+   ],
+   "by_source": {
+    "insectset459": 0.7913351058959961,
+    "xenocanto": 0.8254351019859314
+   },
+   "eisentraut_and_rubratibialis": {
+    "Chorthippus eisentrauti": {
+     "val_rows": 51,
+     "correct": 49
+    },
+    "Chorthippus rubratibialis": {
+     "val_rows": 13,
+     "correct": 11
+    }
+   }
+  },
+  "Perch MLP": {
+   "species": 0.8930976430976431,
+   "genus": 0.9243827160493827,
+   "family": 0.9824635241301908,
+   "order": 0.9960718294051627,
+   "backoff@0.5": {
+    "exact": 0.816358024691358,
+    "coarser_but_right": 0.13271604938271606,
+    "no_answer": 0.0,
+    "wrong": 0.05092592592592592,
+    "coarser_levels": {
+     "family": 677,
+     "genus": 172,
+     "order": 97
+    }
+   },
+   "at_max_wrong": {
+    "exact": 0.8143939393939394,
+    "coarser_but_right": 0.13594276094276095,
+    "no_answer": 0.0008417508417508417,
+    "wrong": 0.04882154882154882,
+    "coarser_levels": {
+     "family": 692,
+     "genus": 171,
+     "order": 106
+    },
+    "threshold": 0.51,
+    "reached": true
+   },
+   "top5": 0.9696969985961914,
+   "single_models": [
+    0.8814533948898315,
+    0.8765432238578796,
+    0.8790684342384338,
+    0.8765432238578796,
+    0.8752805590629578,
+    0.880471408367157,
+    0.8772446513175964
+   ],
+   "by_source": {
+    "insectset459": 0.8765104413032532,
+    "xenocanto": 0.9081659913063049
+   },
+   "eisentraut_and_rubratibialis": {
+    "Chorthippus eisentrauti": {
+     "val_rows": 51,
+     "correct": 49
+    },
+    "Chorthippus rubratibialis": {
+     "val_rows": 13,
+     "correct": 12
+    }
+   }
+  },
+  "Perch linear probe": {
+   "species": 0.8793490460157127,
+   "genus": 0.9079685746352413,
+   "family": 0.9744668911335578,
+   "order": 0.9922839506172839,
+   "backoff@0.5": {
+    "exact": 0.750561167227834,
+    "coarser_but_right": 0.2006172839506173,
+    "no_answer": 0.0,
+    "wrong": 0.04882154882154882,
+    "coarser_levels": {
+     "family": 1006,
+     "genus": 264,
+     "order": 160
+    }
+   },
+   "at_max_wrong": {
+    "exact": 0.750561167227834,
+    "coarser_but_right": 0.2006172839506173,
+    "no_answer": 0.0,
+    "wrong": 0.04882154882154882,
+    "coarser_levels": {
+     "family": 1006,
+     "genus": 264,
+     "order": 160
+    },
+    "threshold": 0.5,
+    "reached": true
+   },
+   "top5": 0.9629629850387573,
+   "single_models": [
+    0.8793490529060364
+   ],
+   "by_source": {
+    "insectset459": 0.8676687479019165,
+    "xenocanto": 0.8899598121643066
+   },
+   "eisentraut_and_rubratibialis": {
+    "Chorthippus eisentrauti": {
+     "val_rows": 51,
+     "correct": 49
+    },
+    "Chorthippus rubratibialis": {
+     "val_rows": 13,
+     "correct": 10
+    }
+   }
+  },
+  "BirdNET + Perch MLP": {
+   "species": 0.8923961840628507,
+   "genus": 0.9208754208754208,
+   "family": 0.9806397306397306,
+   "order": 0.9960718294051627,
+   "backoff@0.5": {
+    "exact": 0.8138327721661055,
+    "coarser_but_right": 0.13538159371492706,
+    "no_answer": 0.0,
+    "wrong": 0.05078563411896745,
+    "coarser_levels": {
+     "family": 687,
+     "order": 126,
+     "genus": 152
+    }
+   },
+   "at_max_wrong": {
+    "exact": 0.811307519640853,
+    "coarser_but_right": 0.13804713804713806,
+    "no_answer": 0.0012626262626262627,
+    "wrong": 0.04938271604938271,
+    "coarser_levels": {
+     "family": 693,
+     "order": 136,
+     "genus": 155
+    },
+    "threshold": 0.51,
+    "reached": true
+   },
+   "top5": 0.9694163799285889,
+   "single_models": [
+    0.8723344802856445,
+    0.8748596906661987,
+    0.8698092103004456,
+    0.8741582632064819,
+    0.8764029145240784,
+    0.8752805590629578,
+    0.8790684342384338
+   ],
+   "by_source": {
+    "insectset459": 0.874152660369873,
+    "xenocanto": 0.9089692234992981
+   },
+   "eisentraut_and_rubratibialis": {
+    "Chorthippus eisentrauti": {
+     "val_rows": 51,
+     "correct": 49
+    },
+    "Chorthippus rubratibialis": {
+     "val_rows": 13,
+     "correct": 12
+    }
+   }
+  },
+  "Perch out of box (closed set, covered classes)": {
+   "species": 0.8001407459535539,
+   "genus": 0.8485573539760732,
+   "family": 0.9551020408163265,
+   "order": 0.9885995777621394,
+   "backoff@0.5": {
+    "exact": 0.6533427163969036,
+    "coarser_but_right": 0.27107670654468685,
+    "no_answer": 0.0,
+    "wrong": 0.07558057705840956,
+    "coarser_levels": {
+     "family": 1393,
+     "genus": 427,
+     "order": 106
+    }
+   },
+   "at_max_wrong": {
+    "exact": 0.6092892329345532,
+    "coarser_but_right": 0.33638282899366645,
+    "no_answer": 0.006474313863476425,
+    "wrong": 0.04785362420830401,
+    "coarser_levels": {
+     "family": 1636,
+     "genus": 467,
+     "order": 287
+    },
+    "threshold": 0.59,
+    "reached": true
+   },
+   "closed_set_species": 0.8001407384872437,
+   "open_set_species": 0.7541168191414497,
+   "open_set_top1_not_an_insect": 0.0844475721323012,
+   "most_common_non_insect_answers": [
+    [
+     "Strix aluco",
+     148
+    ],
+    [
+     "Bubo virginianus",
+     27
+    ],
+    [
+     "Domestic_sounds_and_home_sounds",
+     16
+    ],
+    [
+     "Cardinalis cardinalis",
+     16
+    ],
+    [
+     "Emberiza hortulana",
+     16
+    ],
+    [
+     "Sylvia atricapilla",
+     13
+    ],
+    [
+     "Turdus merula",
+     13
+    ],
+    [
+     "Passer domesticus",
+     12
+    ]
+   ],
+   "max_over_windows": {
+    "closed_set_species": 0.8149190545082092,
+    "open_set_species": 0.7507389162561576,
+    "open_set_top1_not_an_insect": 0.09584799437016185,
+    "most_common_non_insect_answers": [
+     [
+      "Strix aluco",
+      31
+     ],
+     [
+      "Sylvia atricapilla",
+      26
+     ],
+     [
+      "Emberiza hortulana",
+      20
+     ],
+     [
+      "Bubo virginianus",
+      14
+     ],
+     [
+      "Turdus merula",
+      13
+     ],
+     [
+      "Cardinalis cardinalis",
+      13
+     ],
+     [
+      "Turdus migratorius",
+      13
+     ],
+     [
+      "Fringilla coelebs",
+      12
+     ]
+    ]
+   }
+  }
+ },
+ "perch_loses_most": [
+  {
+   "species": "Amblycorypha oblongifolia",
+   "val": 9,
+   "birdnet": 0.8888888955116272,
+   "perch": 0.6666666865348816
+  },
+  {
+   "species": "Odontura calaritana",
+   "val": 5,
+   "birdnet": 0.6000000238418579,
+   "perch": 0.4000000059604645
+  },
+  {
+   "species": "Vichetia oblongicollis",
+   "val": 13,
+   "birdnet": 0.8461538553237915,
+   "perch": 0.692307710647583
+  },
+  {
+   "species": "Tamasa tristigma",
+   "val": 17,
+   "birdnet": 0.8235294222831726,
+   "perch": 0.7058823704719543
+  },
+  {
+   "species": "Polysarcus scutatus",
+   "val": 11,
+   "birdnet": 0.9090909361839294,
+   "perch": 0.8181818127632141
+  },
+  {
+   "species": "Poecilimon zimmeri",
+   "val": 22,
+   "birdnet": 0.8181818127632141,
+   "perch": 0.7272727489471436
+  },
+  {
+   "species": "Amedegnatiana vicheti",
+   "val": 12,
+   "birdnet": 0.9166666865348816,
+   "perch": 0.8333333134651184
+  },
+  {
+   "species": "Rhacocleis poneli",
+   "val": 12,
+   "birdnet": 0.6666666865348816,
+   "perch": 0.5833333134651184
+  },
+  {
+   "species": "Pholidoptera aptera",
+   "val": 12,
+   "birdnet": 1.0,
+   "perch": 0.9166666865348816
+  },
+  {
+   "species": "Eupholidoptera garganica",
+   "val": 13,
+   "birdnet": 0.6153846383094788,
+   "perch": 0.5384615659713745
+  }
+ ],
+ "perch_gains_most": [
+  {
+   "species": "Odontura aspericauda",
+   "val": 11,
+   "birdnet": 0.1818181872367859,
+   "perch": 0.7272727489471436
+  },
+  {
+   "species": "Antaxius chopardi",
+   "val": 13,
+   "birdnet": 0.38461539149284363,
+   "perch": 0.9230769276618958
+  },
+  {
+   "species": "Odontura macphersoni",
+   "val": 10,
+   "birdnet": 0.10000000149011612,
+   "perch": 0.6000000238418579
+  },
+  {
+   "species": "Palapsalta circumdata",
+   "val": 10,
+   "birdnet": 0.30000001192092896,
+   "perch": 0.800000011920929
+  },
+  {
+   "species": "Platycleis affinis",
+   "val": 10,
+   "birdnet": 0.4000000059604645,
+   "perch": 0.8999999761581421
+  },
+  {
+   "species": "Bicolorana bicolor",
+   "val": 15,
+   "birdnet": 0.46666666865348816,
+   "perch": 0.9333333373069763
+  },
+  {
+   "species": "Poecilimon propinquus",
+   "val": 12,
+   "birdnet": 0.5,
+   "perch": 0.9166666865348816
+  },
+  {
+   "species": "Neoconocephalus retusus",
+   "val": 10,
+   "birdnet": 0.30000001192092896,
+   "perch": 0.699999988079071
+  },
+  {
+   "species": "Antaxius kraussii",
+   "val": 13,
+   "birdnet": 0.4615384638309479,
+   "perch": 0.8461538553237915
+  },
+  {
+   "species": "Eunemobius carolinus",
+   "val": 12,
+   "birdnet": 0.5833333134651184,
+   "perch": 0.9166666865348816
+  }
+ ],
+ "seconds": 695
+}

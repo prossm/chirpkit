@@ -1,0 +1,11 @@
+{
+ "model": "Perch 2.0, matijama/perch-v2-pytorch",
+ "code": "70830fb6770a72f582689cbf0fd9174f319ccbed",
+ "device": "mps",
+ "embedding_dim": 1536,
+ "recordings": 25140,
+ "hours": 3.7280142539077334,
+ "windowing": "5 s at 32 kHz, no overlap, final window under 1 s dropped, short ones zero-padded",
+ "rows": "same order as data/manifests/combined_manifest.csv",
+ "failed": {}
+}
