@@ -1,0 +1,21 @@
+{
+ "recordings": 300,
+ "answered": 300,
+ "top1_agree": 300,
+ "top1_agreement": 1.0,
+ "correct_vs_truth": {
+  "reference": 267,
+  "got": 267
+ },
+ "seconds_per_clip": {
+  "median": 1.43384560400591,
+  "p90": 7.770200895502058,
+  "max": 27.955476666989853
+ },
+ "disagreements": [],
+ "target": "https://staging.soundcurious.com",
+ "errors": [],
+ "note": "seconds include upload and network",
+ "reference_capped_at_seconds": 120,
+ "recordings_longer_than_cap": 23
+}
