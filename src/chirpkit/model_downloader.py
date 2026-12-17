@@ -77,6 +77,16 @@ class ModelDownloader:
                 'label_encoder.joblib'
             ]
         },
+        'chirpkit-perch-ensemble': {
+            'url': 'https://github.com/prossm/chirpkit/releases/download/v0.3.0/chirpkit-perch-ensemble.zip',
+            'description': 'ChirpKit 7-model ensemble on Perch 2.0 embeddings (model 7.0, 252 species)',
+            'files': ['ensemble_info.json', 'classes.json'] + [f'ensemble_model_{i}.pth' for i in range(1, 8)],
+        },
+        'perch-v2': {
+            'url': 'https://github.com/prossm/chirpkit/releases/download/v0.3.0/perch-v2-encoder.zip',
+            'description': 'Perch 2.0 encoder (Google, Apache 2.0) in PyTorch format, embeddings only',
+            'files': ['encoder.safetensors', 'labels.csv', 'LICENSE', 'NOTICE'],
+        },
         'birdnet': {
             'url': 'https://github.com/prossm/chirpkit/releases/download/v0.2.0/birdnet-models.zip',
             'size_mb': 25,
@@ -139,6 +149,10 @@ class ModelDownloader:
             birdnet_dir = model_dir / "birdnet"
             tflite_model = birdnet_dir / "BirdNET_GLOBAL_6K_V2.4_Model_FP16.tflite"
             return tflite_model.exists()
+        elif model_name == 'chirpkit-perch-ensemble':
+            return (model_dir / "trained" / "chirpkit-perch-ensemble" / "ensemble_info.json").exists()
+        elif model_name == 'perch-v2':
+            return (model_dir / "perch-v2" / "encoder.safetensors").exists()
 
         return False
 
@@ -163,6 +177,10 @@ class ModelDownloader:
             return model_dir / "trained" / "chirpkit-ensemble"
         elif model_name == 'birdnet':
             return model_dir / "birdnet"
+        elif model_name == 'chirpkit-perch-ensemble':
+            return model_dir / "trained" / "chirpkit-perch-ensemble"
+        elif model_name == 'perch-v2':
+            return model_dir / "perch-v2"
 
         raise ValueError(f"Unknown model: {model_name}")
 
@@ -417,7 +435,8 @@ class ModelDownloader:
     @staticmethod
     def download_all_models(force=False, cache_dir=None):
         """
-        Download all required models.
+        Download the models the chosen backbone needs: BirdNET and its ensemble by default,
+        or the Perch encoder and ensemble when CHIRPKIT_BACKBONE=perch.
 
         Args:
             force: Re-download even if models exist
@@ -441,7 +460,10 @@ class ModelDownloader:
             os.environ['CHIRPKIT_MODEL_DIR'] = '/models/chirpkit'
             ModelDownloader.download_all_models()
         """
-        for model_name in ModelDownloader.MODELS:
+        import os
+        perch = os.environ.get("CHIRPKIT_BACKBONE", "").lower() == "perch"
+        wanted = ('chirpkit-perch-ensemble', 'perch-v2') if perch else ('chirpkit-ensemble', 'birdnet')
+        for model_name in wanted:  # only the models the chosen backbone needs
             try:
                 ModelDownloader.download_model(model_name, force=force, cache_dir=cache_dir)
             except Exception as e:

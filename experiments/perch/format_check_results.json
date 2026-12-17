@@ -1,0 +1,397 @@
+{
+ "summary": {
+  "clips": 48,
+  "same_answer_as_full_original": {
+   "direct": 36,
+   "soundcurious": 36
+  },
+  "decode_failures": 0
+ },
+ "note": "8 s phone-style clips (make_phone_clips.sh) of 6 validation recordings; 'original_answer' is the full original file. AMR 3GP untested: no encoder on this Mac. A real 2 s iPhone clip decoded both ways (answers at 4% confidence, below SoundCurious's 10% insect threshold).",
+ "rows": [
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "android_aac.3gp",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Barbitistes yersini",
+   "via_soundcurious": "Metaplastes ornatus"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "android_chrome.webm",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "flac.flac",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "ios_native.caf",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "mp3.mp3",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "ogg.ogg",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC850379_La_Greca's_Slender_Bush-cricket_Italy",
+   "format": "wav_stereo44k.wav",
+   "truth": "Tessellana lagrecai",
+   "original_answer": "Tessellana lagrecai",
+   "direct": "Tessellana lagrecai",
+   "via_soundcurious": "Tessellana lagrecai"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "android_aac.3gp",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "android_chrome.webm",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "flac.flac",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "ios_native.caf",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "mp3.mp3",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "ogg.ogg",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC969284_Corsican_Bush-cricket_France",
+   "format": "wav_stereo44k.wav",
+   "truth": "Rhacocleis corsicana",
+   "original_answer": "Rhacocleis corsicana",
+   "direct": "Rhacocleis corsicana",
+   "via_soundcurious": "Rhacocleis corsicana"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "android_aac.3gp",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Eupholidoptera latens",
+   "via_soundcurious": "Pterophylla camellifolia"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "android_chrome.webm",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "flac.flac",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "ios_native.caf",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "mp3.mp3",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "ogg.ogg",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "XC966756_Southern_Saw-tailed_Bush-cricket_France",
+   "format": "wav_stereo44k.wav",
+   "truth": "Barbitistes fischeri",
+   "original_answer": "Barbitistes fischeri",
+   "direct": "Barbitistes fischeri",
+   "via_soundcurious": "Barbitistes fischeri"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "android_aac.3gp",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Pseudochorthippus parallelus",
+   "via_soundcurious": "Chorthippus biguttulus"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "android_chrome.webm",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "flac.flac",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "ios_native.caf",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "mp3.mp3",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "ogg.ogg",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Bicolorana_bicolor_XC907669",
+   "format": "wav_stereo44k.wav",
+   "truth": "Bicolorana bicolor",
+   "original_answer": "Bicolorana bicolor",
+   "direct": "Bicolorana bicolor",
+   "via_soundcurious": "Bicolorana bicolor"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "android_aac.3gp",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "android_chrome.webm",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "flac.flac",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "ios_native.caf",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "mp3.mp3",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "ogg.ogg",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Oecanthus_pellucens_XC858050",
+   "format": "wav_stereo44k.wav",
+   "truth": "Oecanthus pellucens",
+   "original_answer": "Oecanthus pellucens",
+   "direct": "Oecanthus pellucens",
+   "via_soundcurious": "Oecanthus pellucens"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "android_aac.3gp",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Chorthippus apricarius",
+   "via_soundcurious": "Chorthippus apricarius"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "android_chrome.webm",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "flac.flac",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "ios_native.caf",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "ios_voice_memo.m4a",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "mp3.mp3",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "ogg.ogg",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  },
+  {
+   "file": "Chorthippus_apricarius_XC823581",
+   "format": "wav_stereo44k.wav",
+   "truth": "Chorthippus apricarius",
+   "original_answer": "Chorthippus vagans",
+   "direct": "Sepiana sepium",
+   "via_soundcurious": "Sepiana sepium"
+  }
+ ]
+}

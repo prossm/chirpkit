@@ -1,0 +1,41 @@
+{
+ "model_version": "7.0",
+ "backbone": "perch-v2",
+ "embedding_dim": 1536,
+ "n_classes": 252,
+ "num_models": 7,
+ "seeds": [
+  42,
+  123,
+  456,
+  789,
+  2024,
+  3141,
+  5678
+ ],
+ "hidden_dims": [
+  512,
+  256,
+  128
+ ],
+ "dropout": 0.4,
+ "combine": "mean of log-softmax over models (geometric mean of probabilities)",
+ "individual_accuracies": [
+  88.14533948898315,
+  87.65432238578796,
+  87.90684342384338,
+  87.65432238578796,
+  87.52805590629578,
+  88.0471408367157,
+  87.72446513175964
+ ],
+ "ensemble_accuracy": 89.30976390838623,
+ "scored_on": "7128 validation recordings not also in training (experiments/labels/overlap.py)",
+ "labels": "corrected labels, experiments/labels/class_list.json",
+ "perch": {
+  "port": "matijama/perch-v2-pytorch",
+  "commit": "70830fb6770a72f582689cbf0fd9174f319ccbed",
+  "precision": "fp32",
+  "window": "5 s at 32 kHz, mean of window embeddings"
+ }
+}

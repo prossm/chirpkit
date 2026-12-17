@@ -2,89 +2,47 @@
 
 The open-source machine learning engine that powers [SoundCurious](https://soundcurious.com).
 
-A comprehensive Python system for identifying **231 insect species** from audio recordings using deep learning. Features a 7-model ensemble trained on BirdNET embeddings, achieving **79.7% accuracy** with Test-Time Augmentation.
+ChirpKit identifies **252 insect species** (crickets, katydids, grasshoppers, and cicadas) from audio recordings. Model 7.0 is a 7-model ensemble of small neural networks on embeddings from Google's [Perch 2.0](https://arxiv.org/abs/2508.04665) bioacoustics model.
 
-**Current Model:** v6.0 Ensemble (October 2024)
-- **Accuracy:** 79.7% on 231 species (79.6% without TTA)
-- **Architecture:** 7 DeepMLP models trained on BirdNET embeddings
-- **Training:** 7 minutes on Kaggle GPU
-- **Species:** All 231 species have ≥30 samples for reliable training
+**Current model:** 7.0 (December 2026), Perch 2.0 backbone, 252 species
+- **Species accuracy:** 89.3% (7-model ensemble); a single model averages 87.8%
+- **Top-5 accuracy:** 97.0%. Genus accuracy: 92.4%. Family accuracy: 98.2%
+- **Cautious answers:** answering at genus or family level when unsure, with wrong answers kept at or under 5%, it names the exact species for 81.4% of recordings
+- See [MODEL_CARD.md](MODEL_CARD.md) for how these were measured and their caveats
 
-## 🆕 v6.0 Ensemble: 79.7% Accuracy Achieved! 🎉
+**How it was measured:** on 7,128 validation recordings, after removing the 412 validation recordings that are also in the training set (the same xeno-canto recording, or identical audio, in both InsectSet459 and xeno-canto). Every model was scored on the corrected species labels described below.
 
-ChirpKit v6.0 uses a powerful ensemble approach with BirdNET transfer learning:
+### Corrected labels (December 2026)
 
-```bash
-# Use the pre-trained ensemble (recommended)
-python simple_ui.py
-```
+Earlier models were trained with a hand-written table that gave many xeno-canto English names the wrong scientific name. Checking xeno-canto's own recording pages showed that **4,256 of 25,140 recordings (17%) had the wrong species**. The labels were corrected recording by recording, without re-recording or re-splitting anything ([experiments/labels/](experiments/labels/), [data/manifests/label_corrections.csv](data/manifests/label_corrections.csv)).
 
-**Performance Journey:**
-- v4.0 CNN-LSTM (255 species): 37% accuracy, 12 hours training
-- v5.0 BirdNET Single (231 species): 77% accuracy, 2 minutes training
-- v5.1 BirdNET 5-Ensemble (231 species): 79.4% accuracy, 5 minutes training
-- **v6.0 BirdNET 7-Ensemble + TTA (231 species): 79.7% accuracy, 7 minutes training** ✅
+| Model | Backbone | Classes | Species accuracy, corrected labels |
+|---|---|---|---|
+| 6.0 (previous) | BirdNET | 231 labels | 65.8% read literally; 76.0% crediting each old label with its majority species |
+| 6.0 recipe, retrained on corrected labels | BirdNET | 252 | 80.9% |
+| **7.0 (current)** | **Perch 2.0** | **252** | **89.3%** |
 
-**Key Features:**
-- ⚡ **Extremely fast training** (7 min vs 12 hours)
-- 📈 **Production-ready accuracy** (79.7%)
-- 🎯 **Robust predictions** (7-model ensemble with TTA)
-- 💾 **Compact models** (19MB total for all 7 models)
-- 🔄 **Flexible deployment** (single model, ensemble, or ensemble+TTA)
+Model 6.0 was reported as 79.7% accurate, but that was measured against the same wrong labels it was trained on, and included validation recordings that were also in training. Old answers can be mapped to the new species with [data/manifests/old_to_new_labels.csv](data/manifests/old_to_new_labels.csv); 24 of the 231 old labels were a mix of species, so old answers for those are ambiguous.
 
-See **[KAGGLE_WORKFLOW.md](KAGGLE_WORKFLOW.md)** for training guide and **v6.0 Ensemble** section below for usage.
+### Caveats
+- Perch 2.0 was trained on xeno-canto and iNaturalist, so it may have heard some of these validation recordings. A test on recordings uploaded after Perch's training is a planned follow-up.
+- Early stopping used the validation set, as for every earlier ChirpKit model, so all figures are slightly optimistic.
+- 21 species have fewer than 30 recordings; they are their own classes, and the ensemble gets about half of their validation recordings right. Two species with no training recordings (*Gryllus vocalis*, *Natula pallidula*) are not in the class list.
 
-## ✨ Key Features
+### Backbones
+- **Perch 2.0 (model 7.0, recommended):** `pip install "chirpkit[perch]"` and set `CHIRPKIT_BACKBONE=perch`. Needs no TensorFlow or BirdNET.
+- **BirdNET (model 6.0, previous):** the default when `CHIRPKIT_BACKBONE` is unset, for existing deployments. Its labels are the uncorrected ones above.
 
-- **🎯 231 High-Quality Species**: Trained on carefully curated datasets with minimum 30 samples per species
-- **🧠 v6.0 Ensemble**: 7 DeepMLP models with Test-Time Augmentation for robust predictions
-- **🚀 BirdNET Transfer Learning**: Leverages pre-trained embeddings from millions of animal sounds
-- **🎤 Real-time Recording**: Web UI supports both live audio recording and file uploads
-- **📊 Smart Confidence Display**: Context-aware confidence ratings with visual star system
-- **🔍 Species Browser**: Searchable modal with all 231 supported species
-- **📖 Wikipedia Integration**: Automatic fetching of species info, images, and descriptions
-- **⚡ Fast Training**: 7 minutes on free Kaggle GPU vs 12 hours for CNN-LSTM from scratch
+### Attribution and licences
+- **Perch 2.0:** Copyright Google LLC, Apache License 2.0. ChirpKit uses the PyTorch conversion [perch-v2-pytorch](https://github.com/matijama/perch-v2-pytorch) (Apache 2.0). Their licence and NOTICE are in [third_party/perch-v2/](third_party/perch-v2/) and ship with the model files.
+- **BirdNET** (model 6.0 only): its model weights are licensed for non-commercial use.
+- **Training data:** InsectSet459 (CC BY 4.0) and xeno-canto recordings (per-recording Creative Commons licences, some non-commercial).
 
-## 📊 Dataset Information
+## 📊 Dataset
 
-ChirpKit uses high-quality insect audio datasets with aggressive quality filtering:
-
-### Current Training Dataset (255 Species, 29,723 Samples)
-The current model uses carefully filtered datasets with minimum 30 samples per species:
-
-- **InsectSet459**: 149 species retained (16,594 samples after filtering) - 111GB raw
-- **Xeno-canto**: 130 species retained (13,129 samples after filtering) - 574GB raw
-- **SINA**: ❌ Excluded (203 species had <30 samples each, insufficient for deep learning)
-- **Combined Total**: 255 unique species, 29,723 samples
-  - Train: 20,806 samples (70%)
-  - Validation: 8,917 samples (30%)
-- **Quality Guarantee**: Every species has ≥30 total samples (min 21 train + 9 validation)
-
-**Why 30 samples minimum?** Research shows deep learning models require 20-50 examples per class for basic generalization. With <30 samples, models severely overfit. See `SUPPORTING_RESEARCH.md` for scientific justification.
-
-### Optional Dataset
-- **InsectSound1000**: 12 European species (165,982 samples, subsampled to 1,000 for balance) - ~99GB
-  - *Note: Not used in current pre-trained models to avoid European geographical bias*
-  - *Available for custom training if desired regional focus*
-
-### Available Optional Dataset
-- **InsectSound1000**: European species (not used due to geographic bias concerns)
-  - Contains 1000 species but heavily biased toward European fauna
-  - Can be included in custom training if regional focus is desired
-
-### Species Distribution
-- **By Sample Count:**
-  - 30-50 samples: ~140 species (55%)
-  - 51-100 samples: ~60 species (24%)
-  - 101-200 samples: ~35 species (14%)
-  - 200+ samples: ~20 species (8%)
-- **Median:** 52 samples per species
-- **Geographic Coverage:** Global (North America, Europe, Asia, Africa, South America)
-
-### Storage Requirements
-- **Raw datasets**: ~685GB (InsectSet459 + Xeno-canto)
-- **Preprocessed features**: ~8GB (256 mel bins, high resolution)
-- **Combined splits**: ~6.1GB (ready for training)
+- **25,140 recordings** from InsectSet459 (15,873) and xeno-canto (Orthoptera, 15,975 downloaded; species with at least 30 recordings kept), split 70/30 into 17,598 training and 7,542 validation recordings, stratified by the original labels. The split is unchanged since model 6.0 and is saved in [data/manifests/combined_manifest.csv](data/manifests/combined_manifest.csv).
+- **252 species** after label correction. 233 have at least 30 recordings; 21 have fewer.
+- Raw audio is about 390 hours (~685 GB as downloaded) and is not in this repository.
 
 ## 🚀 Quick Start
 
@@ -115,7 +73,7 @@ pip install "git+https://github.com/prossm/chirpkit.git#egg=chirpkit[tensorflow-
 **Models are downloaded on-demand** (~44MB total):
 - ✅ v6.0 Ensemble models (7 × 2.7MB = 19MB)
 - ✅ BirdNET embedding extractor (25MB TFLite model)
-- ✅ Label encoder for 231 species
+- ✅ Label encoder for 231 labels (model 6.0)
 - 📂 **Default location:** `~/.chirpkit/models/`
 - 🐳 **Custom location:** Use `model_root` parameter or `CHIRPKIT_ROOT_DIR` environment variable
 - 🔧 **Auto-download:** Disabled by default - enable with `auto_download=True` or use existing models
@@ -298,7 +256,7 @@ python -m chirpkit.model_downloader list
 python -m chirpkit.model_downloader download
 ```
 
-### Option 1: Use v6.0 Ensemble Model (Recommended)
+### Option 1: Use the Web Interface
 
 ```bash
 # Launch the web interface with v6.0 ensemble
@@ -310,9 +268,9 @@ The UI will automatically load the v6.0 ensemble from `models/trained/chirpkit-e
 Access the web UI at `http://localhost:7860` to:
 - 🎤 Record insect sounds directly in your browser
 - 📁 Upload audio files (.wav, .mp3, .m4a, .flac)
-- 🔍 Browse all 231 supported species
+- 🔍 Browse the supported species
 - 📖 View species information and Wikipedia photos
-- 🎯 Get predictions from 7-model ensemble with 79.7% accuracy
+- 🎯 Get predictions from the 7-model ensemble
 
 ### Option 2: Train v6.0 Ensemble (Fast & Accurate)
 
@@ -346,7 +304,7 @@ python -c "from scripts.extract_embeddings_for_kaggle import create_kaggle_packa
 **Expected results:**
 - Individual models: 76-77% accuracy
 - Ensemble: 79.6% accuracy
-- Ensemble + TTA: 79.7% accuracy
+- Ensemble + TTA: 79.7% accuracy (model 6.0, measured on the old, uncorrected labels)
 
 See [KAGGLE_WORKFLOW.md](KAGGLE_WORKFLOW.md) for detailed step-by-step instructions.
 
@@ -396,35 +354,31 @@ python scripts/download_xenocanto.py --start-page 68
 
 ## 🎯 Model Performance
 
-### v6.0 Ensemble (231 Species) - **Current Production Model** ✅
-- **Validation Accuracy**: 79.7% with TTA, 79.6% without TTA
-- **Architecture**: 7 DeepMLP models (1024 → 512 → 256 → 128 → 231)
-- **Training**: BirdNET embeddings + ensemble + test-time augmentation
-- **Training Time**: 7 minutes on Kaggle GPU P100 (free!)
-- **Inference Speed**:
-  - Single model: ~10ms (77% accuracy)
-  - 7-model ensemble: ~35ms (79.6% accuracy)
-  - Ensemble + TTA: ~70ms (79.7% accuracy)
-- **Model Size**: 2.7MB per model, 19MB total
-- **Random Baseline**: 0.43% (1/231)
-- **Improvement**: 185× better than random
+### Model 7.0: Perch 2.0 ensemble (252 species), current
+Scored on 7,128 validation recordings not also in training, against the corrected labels. Full results: [experiments/perch/comparison_results.json](experiments/perch/comparison_results.json).
 
-### Performance Evolution
-| Version | Species | Accuracy | Training Time | Method |
-|---------|---------|----------|---------------|--------|
-| v4.0 | 255 | 37% | 12 hours | CNN-LSTM from scratch |
-| v5.0 | 231 | 77.0% | 2 minutes | BirdNET single model |
-| v5.1 | 231 | 79.4% | 5 minutes | BirdNET 5-model ensemble |
-| **v6.0** | **231** | **79.7%** | **7 minutes** | **BirdNET 7-model ensemble + TTA** |
+| Model | Species | Top 5 | Genus | Family | Exact species, wrong ≤ 5% |
+|---|---|---|---|---|---|
+| **Perch 2.0, 7-model ensemble (7.0)** | **89.3%** | **97.0%** | **92.4%** | **98.2%** | **81.4%** |
+| Perch 2.0, single linear layer | 87.9% | 96.3% | 90.8% | 97.4% | 75.1% |
+| BirdNET, 7-model ensemble, corrected labels | 80.9% | 93.0% | 85.2% | 95.9% | 65.8% |
+| Perch 2.0 alone, no training (248 species it knows) | 80.0% | | 84.9% | 95.5% | 60.9% |
 
-### Deployment Options (v6.0)
-| Mode | Accuracy | Inference Time | Use Case |
-|------|----------|----------------|----------|
-| Single | 77.6% | ~10ms | Real-time mobile apps |
-| Ensemble | 79.6% | ~35ms | Production API |
-| Ensemble + TTA | 79.7% | ~70ms | Maximum accuracy |
+- Architecture: 7 networks, 1,536 → 512 → 256 → 128 → 252, on the mean Perch embedding of 5-second windows at 32 kHz. Models are combined by averaging log-probabilities.
+- Model files: 7 × about 3.9 MB, plus the 41 MB Perch encoder (FP32).
+- Old model 6.0 answers, read against corrected labels: 65.8% (see [Corrected labels](#corrected-labels-december-2026)).
 
-### Confidence Interpretation (231 species):
+### Model 6.0: BirdNET ensemble (231 labels), previous
+Model 6.0 was reported at 79.7% (79.6% without test-time augmentation), measured against its own uncorrected labels, with validation recordings that are also in training included. Against corrected labels it scores 65.8%. The figures below are its original, uncorrected history.
+
+| Version | Labels | Reported accuracy (uncorrected labels) | Method |
+|---------|---------|----------|--------|
+| v4.0 | 255 | 37% | CNN-LSTM from scratch |
+| v5.0 | 231 | 77.0% | BirdNET single model |
+| v5.1 | 231 | 79.4% | BirdNET 5-model ensemble |
+| v6.0 | 231 | 79.7% | BirdNET 7-model ensemble + TTA |
+
+### Confidence Interpretation (model 6.0, 231 labels):
 - **⭐⭐⭐ Very High** (>10%): Highly reliable identification
 - **⭐⭐☆ High** (5-10%): Good confidence, likely correct
 - **⭐☆☆ Moderate** (2-5%): Reasonable guess, consider alternatives
@@ -438,14 +392,14 @@ python scripts/download_xenocanto.py --start-page 68
 - **Recording Tips**: Built-in guidance for optimal audio capture
 
 ### Species Identification
-- **v6.0 Ensemble**: Uses 7-model ensemble with 79.7% accuracy
+- **7-model ensemble**: Perch 2.0 (model 7.0) or BirdNET (model 6.0) backbone
 - **Real-time Processing**: Get results in ~1 second
 - **Rich Results**: Shows common name, scientific name, confidence, and model info
 - **Wikipedia Integration**: Automatic species photos and descriptions
 - **Top 5 Predictions**: See alternative identifications with confidence scores
 
 ### Species Browser
-- **Complete Catalog**: Browse all 231 high-quality species
+- **Complete Catalog**: Browse every supported species
 - **Fast Search**: Real-time filtering by scientific name
 - **Mobile Friendly**: Touch-optimized interface
 

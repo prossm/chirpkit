@@ -42,6 +42,14 @@ setup(
         'uvicorn>=0.15.0',
     ],
     extras_require={
+        # Perch 2.0 backbone (model 7.0): CHIRPKIT_BACKBONE=perch. Needs no TensorFlow or BirdNET.
+        'perch': [
+            'perch-v2-pytorch @ git+https://github.com/matijama/perch-v2-pytorch.git@70830fb6770a72f582689cbf0fd9174f319ccbed',
+            'safetensors>=0.4.0',
+            'soxr>=0.3.0',
+            'soundfile>=0.12.0',
+            'torch>=2.1.0',
+        ],
         # TensorFlow variants for different platforms
         'tensorflow': [
             'tensorflow>=2.12.0,<3.0.0',

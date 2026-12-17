@@ -24,15 +24,17 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from perchv2_pytorch import PerchV2, load_audio
-from pilot_perch import WIN, frame
+from perchv2_pytorch import PerchV2
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from chirpkit.perch.audio import frame, load as load_32k  # noqa: E402  (the same code inference uses)
 
 RAW = Path("data/raw")
 
 
 def load(path):
     try:
-        w = frame(load_audio(RAW / path))
+        w = frame(load_32k(RAW / path))
         return w if torch.isfinite(w).all() else "non-finite audio"
     except Exception as e:
         return repr(e)

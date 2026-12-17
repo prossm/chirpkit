@@ -1,0 +1,10 @@
+ChirpKit
+
+ChirpKit model 7.0 uses Perch 2.0 (Perch v2), a bioacoustics model by Google LLC, released under
+the Apache License 2.0 (google/bird-vocalization-classifier). ChirpKit loads it through
+perch-v2-pytorch (https://github.com/matijama/perch-v2-pytorch, Apache License 2.0), a format
+conversion of Google's weights. Their LICENSE and NOTICE files are in third_party/perch-v2/ and are
+included with the Perch model files ChirpKit distributes. The weights are not modified.
+
+  Bart van Merriënboer, Vincent Dumoulin, Jenny Hamer, Lauren Harrell, Andrea Burns, Tom Denton.
+  "Perch 2.0: The Bittern Lesson for Bioacoustics." arXiv:2508.04665, 2025.

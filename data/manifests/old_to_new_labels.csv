@@ -1,0 +1,273 @@
+old_label,new_label,share_of_old_recordings,recordings,status
+Acheta domesticus,Acheta domesticus,0.699,128,split; old answers ambiguous
+Acheta domesticus,Gryllodes sigillatus,0.301,55,split; old answers ambiguous
+Albarracin Mountain Bush-cricket,Antaxius kraussii,1.000,44,renamed
+Aleeta curvicosta,Aleeta curvicosta,1.000,259,unchanged
+Allonemobius fasciatus,Allonemobius fasciatus,1.000,31,unchanged
+Alpine Saddle-backed Bush-cricket,Ephippiger terrestris,1.000,47,renamed
+Amblycorypha oblongifolia,Amblycorypha oblongifolia,1.000,30,unchanged
+Arunta perulata,Arunta perulata,1.000,58,unchanged
+Atrapsalta collina,Atrapsalta collina,1.000,30,unchanged
+Atrapsalta corticina,Atrapsalta corticina,1.000,166,unchanged
+Atrapsalta encaustica,Atrapsalta encaustica,1.000,50,unchanged
+Balkan Ornate Bush-cricket,Metaplastes ornatus,1.000,163,renamed
+Balkan Saw Bush-cricket,Barbitistes yersini,1.000,105,renamed
+Barbitistes alpinus,Barbitistes obtusus,1.000,80,renamed
+Barbitistes constrictus,Eupholidoptera schmidti,1.000,631,renamed
+Barbitistes fischeri,Pholidoptera fallax,0.882,75,split; old answers ambiguous
+Barbitistes fischeri,Barbitistes fischeri,0.118,10,split; old answers ambiguous
+Barbitistes obtusus,Antaxius difformis,0.895,68,split; old answers ambiguous
+Barbitistes obtusus,Barbitistes obtusus,0.105,8,split; old answers ambiguous
+Barbitistes serricauda,Barbitistes ocskayi,0.354,232,split; old answers ambiguous
+Barbitistes serricauda,Barbitistes fischeri,0.246,161,split; old answers ambiguous
+Barbitistes serricauda,Barbitistes serricauda,0.224,147,split; old answers ambiguous
+Barbitistes serricauda,Polysarcus denticauda,0.176,115,split; old answers ambiguous
+Barbitistes vicetinus,Barbitistes vicetinus,1.000,32,unchanged
+Basque Bush-cricket,Zeuneriana abbreviata,1.000,87,renamed
+Bei-Bienko's Bush-cricket,Yersinella beybienkoi,1.000,57,renamed
+Bellied Bright Bush-cricket,Poecilimon thoracicus,1.000,39,renamed
+Bicolorana bicolor,Bicolorana bicolor,1.000,50,unchanged
+Blackwinged Saw Bush-cricket,Ancistrura nigrovittata,1.000,119,renamed
+Blunt Plump Bush-cricket,Isophya obtusa,1.000,57,renamed
+Bronze Glandular Bush-cricket,Bradyporus dasypus,1.000,35,renamed
+Calabrian Green Bush-cricket,Tettigonia silana,1.000,34,renamed
+Chopard's Bright Bush-cricket,Poecilimon chopardi,1.000,59,renamed
+Chopard's Mountain Bush-cricket,Antaxius chopardi,1.000,44,renamed
+Chorthippus apricarius,Chorthippus apricarius,1.000,34,unchanged
+Chorthippus biguttulus,Chorthippus biguttulus,1.000,201,unchanged
+Chorthippus brunneus,Chorthippus brunneus,1.000,123,unchanged
+Chorthippus dorsatus,Chorthippus dorsatus,1.000,34,unchanged
+Chorthippus eisentrauti,Chorthippus eisentrauti,1.000,36,unchanged
+Chorthippus italicus,Chorthippus rubratibialis,1.000,33,renamed
+Chorthippus mollis,Chorthippus mollis,0.862,106,split; old answers ambiguous
+Chorthippus mollis,Chorthippus pullus,0.130,16,split; old answers ambiguous
+Chorthippus mollis,Chorthippus miramae,0.008,1,split; old answers ambiguous
+Chorthippus scalaris,Omocestus antigai,1.000,87,renamed
+Chorthippus vagans,Chorthippus jacobsi,0.684,117,split; old answers ambiguous
+Chorthippus vagans,Chorthippus vagans,0.316,54,split; old answers ambiguous
+Chrysochraon dispar,Chrysochraon dispar,1.000,31,unchanged
+Cicada barbara,Cicada barbara,1.000,190,unchanged
+Cicada orni,Cicada orni,1.000,436,unchanged
+Clinopsalta autumna,Clinopsalta autumna,1.000,48,unchanged
+Common Green grasshopper,Omocestus viridulus,1.000,36,renamed
+Conocephalus fuscus,Conocephalus fuscus,1.000,136,unchanged
+Cordoba Bush-cricket,Pterolepis cordubensis,1.000,31,renamed
+Corsican Bush-cricket,Rhacocleis corsicana,1.000,52,renamed
+Corsican grasshopper,Chorthippus corsicus,1.000,39,renamed
+Cryptotympana atrata,Cryptotympana atrata,1.000,58,unchanged
+Cryptotympana facialis,Cryptotympana facialis,1.000,30,unchanged
+Cryptotympana takasagona,Cryptotympana takasagona,1.000,36,unchanged
+Cyclochila australasiae,Cyclochila australasiae,1.000,176,unchanged
+Cystosoma saundersii,Cystosoma saundersii,1.000,124,unchanged
+Dark-palped Toothed grasshopper,Stenobothrus grammicus,1.000,31,renamed
+Decticus albifrons,Decticus albifrons,0.866,110,split; old answers ambiguous
+Decticus albifrons,Decticus loudoni,0.134,17,split; old answers ambiguous
+Decticus verrucivorus,Decticus verrucivorus,0.536,90,split; old answers ambiguous
+Decticus verrucivorus,Ctenodecticus thymi,0.304,51,split; old answers ambiguous
+Decticus verrucivorus,Ctenodecticus granatensis,0.083,14,split; old answers ambiguous
+Decticus verrucivorus,Ctenodecticus masferreri,0.042,7,split; old answers ambiguous
+Decticus verrucivorus,Ctenodecticus lusitanicus,0.036,6,split; old answers ambiguous
+Domogled Meadow Bush-cricket,Broughtonia domogledi,1.000,32,renamed
+Ducetia japonica,Ducetia japonica,1.000,65,unchanged
+Durmitor Bright Bush-cricket,Poecilimon pseudornatus,1.000,46,renamed
+Durmitor Plump Bush-cricket,Isophya clara,1.000,31,renamed
+Ebner's Bright Bush-cricket,Poecilimon ebneri,1.000,53,renamed
+Eisentraut's Bow-winged grasshopper,Chorthippus eisentrauti,0.953,181,split; old answers ambiguous
+Eisentraut's Bow-winged grasshopper,Chorthippus rubratibialis,0.047,9,split; old answers ambiguous
+Elegant Bright Bush-cricket,Poecilimon elegans,1.000,50,renamed
+Elegant Saddle Bush-cricket,Uromenus elegans,1.000,31,renamed
+Ephippiger catalanus,Sorapagus catalaunicus,1.000,114,renamed
+Ephippiger corsicus,Corsteropleurus chopardi,1.000,33,renamed
+Ephippiger diurnus,Ephippiger diurnus,1.000,50,unchanged
+Ephippiger hispanicus,Ephippigerida areolaria,1.000,35,renamed
+Ephippiger ramburi,Callicrania ramburii,1.000,43,renamed
+Euchorthippus declivus,Chorthippus saulcyi,0.831,108,split; old answers ambiguous
+Euchorthippus declivus,Euchorthippus declivus,0.169,22,split; old answers ambiguous
+Eumodicogryllus bordigalensis,Eumodicogryllus bordigalensis,1.000,119,unchanged
+Eunemobius carolinus,Eunemobius carolinus,1.000,40,unchanged
+Eupholidoptera schmidti,Eupholidoptera schmidti,1.000,38,unchanged
+Exposed Saddle Bush-cricket,Synephippius obvius,1.000,58,renamed
+Fat-bellied Saddle Bush-cricket,Pycnogaster jugicola,1.000,50,renamed
+Field grasshopper,Chorthippus brunneus,1.000,43,renamed
+Fuss' Bright Bush-cricket,Poecilimon fussii,1.000,40,renamed
+Galanga labeculata,Galanga labeculata,1.000,237,unchanged
+Gampsocleis glabra,Gampsocleis glabra,1.000,101,unchanged
+Gargano Marbled Bush-cricket,Eupholidoptera garganica,1.000,43,renamed
+Ghiliani's Alpine Bush-cricket,Anonconotus ghilianii,1.000,30,renamed
+Graptopsaltria nigrofuscata,Graptopsaltria nigrofuscata,1.000,49,unchanged
+Greek Marbled Bush-cricket,Eupholidoptera megastyla,1.000,50,renamed
+Gryllomorpha dalmatina,Gryllus bimaculatus,0.781,171,split; old answers ambiguous
+Gryllomorpha dalmatina,Melanogryllus desertus,0.210,46,split; old answers ambiguous
+Gryllomorpha dalmatina,Gryllodes sigillatus,0.009,2,split; old answers ambiguous
+Gryllotalpa africana,Gryllotalpa africana,1.000,74,unchanged
+Gryllotalpa gryllotalpa,Gryllotalpa gryllotalpa,1.000,212,unchanged
+Gryllotalpa vineae,Gryllotalpa vineae,1.000,112,unchanged
+Gryllus bimaculatus,Gryllus bimaculatus,1.000,108,unchanged
+Gryllus campestris,Gryllus campestris,1.000,735,unchanged
+Gryllus pennsylvanicus,Gryllus pennsylvanicus,1.000,116,unchanged
+Gryllus species,Teleogryllus oceanicus,0.634,26,split; old answers ambiguous
+Gryllus species,Gryllus veletis,0.171,7,split; old answers ambiguous
+Gryllus species,Teleogryllus commodus,0.073,3,split; old answers ambiguous
+Gryllus species,Gryllus multipulsator,0.049,2,split; old answers ambiguous
+Gryllus species,Gryllus rubens,0.024,1,split; old answers ambiguous
+Gryllus species,Gryllus firmus,0.024,1,split; old answers ambiguous
+Gryllus species,Gryllus vocalis,0.024,1,split; old answers ambiguous; not in the 252-class list
+Gryllus veletis,Gryllus veletis,1.000,42,unchanged
+Haemopsalta rubea,Haemopsalta rubea,1.000,74,unchanged
+Hapithus saltator,Hapithus saltator,1.000,39,unchanged
+Henicopsaltria eydouxii,Henicopsaltria eydouxii,1.000,116,unchanged
+Hidden Marbled Bush-cricket,Eupholidoptera latens,1.000,100,renamed
+Hyalessa maculaticollis,Hyalessa maculaticollis,1.000,63,unchanged
+Iberian Straw grasshopper,Euchorthippus chopardi,1.000,34,renamed
+Iberian Striped Bush-cricket,Odontura aspericauda,1.000,36,renamed
+Iberian grasshopper,Omocestus bolivari,1.000,42,renamed
+Idi Marbled Bush-cricket,Eupholidoptera forcipata,1.000,35,renamed
+Italian Ornate Bush-cricket,Metaplastes pulchripennis,1.000,55,renamed
+Large Marsh grasshopper,Stethophyma grossum,1.000,51,renamed
+Large Speckled Bush-cricket,Isophya pyrenaea,1.000,64,renamed
+Leptophyes punctatissima,Leptophyes punctatissima,1.000,80,unchanged
+Lesbos Bush-cricket,Rhacocleis distinguenda,1.000,33,renamed
+Lesser Mottled grasshopper,Stenobothrus stigmaticus,1.000,46,renamed
+Long-tailed Speckled Bush-cricket,Leptophyes laticauda,1.000,47,renamed
+Lost Bright Bush-cricket,Poecilimon amissus,1.000,39,renamed
+Lyristes plebejus,Lyristes plebejus,1.000,51,unchanged
+Macedonian Bright Bush-cricket,Poecilimon hoelzeli,0.545,54,split; old answers ambiguous
+Macedonian Bright Bush-cricket,Poecilimon macedonicus,0.455,45,split; old answers ambiguous
+Macpherson's Striped Bush-cricket,Odontura macphersoni,1.000,35,renamed
+Magicicada cassini,Magicicada cassini,1.000,159,unchanged
+Magicicada septendecim,Magicicada septendecim,1.000,116,unchanged
+Magicicada septendecula,Magicicada septendecula,1.000,53,unchanged
+Magicicada tredecassini,Magicicada tredecassini,1.000,52,unchanged
+Magicicada tredecim,Magicicada tredecim,1.000,40,unchanged
+Master Plump Bush-cricket,Isophya hospodar,1.000,41,renamed
+Meadow grasshopper,Pseudochorthippus parallelus,1.000,41,renamed
+Mecopoda elongata,Homoeoxipha lycoides,0.630,34,split; old answers ambiguous
+Mecopoda elongata,Mecopoda elongata,0.333,18,split; old answers ambiguous
+Mecopoda elongata,Loxoblemmus equestris,0.019,1,split; old answers ambiguous
+Mecopoda elongata,Natula pallidula,0.019,1,split; old answers ambiguous; not in the 252-class list
+Mediterranean Bush-cricket,Rhacocleis germanica,1.000,123,renamed
+Megatibicen pronotalis,Megatibicen pronotalis,1.000,39,unchanged
+Meimuna opalifera,Meimuna opalifera,1.000,106,unchanged
+Metrioptera brachyptera,Metrioptera brachyptera,1.000,135,unchanged
+Metrioptera saussuriana,Metrioptera saussuriana,1.000,55,unchanged
+Microcentrum rhombifolium,Microcentrum rhombifolium,0.972,104,split; old answers ambiguous
+Microcentrum rhombifolium,Microcentrum retinerve,0.028,3,split; old answers ambiguous
+Mieg's Saddle Bush-cricket,Neocallicrania miegii,1.000,31,renamed
+More-modest Plump Bush-cricket,Isophya modestior,1.000,126,renamed
+Myopsalta mackinlayi,Myopsalta mackinlayi,1.000,30,unchanged
+Nemobius sylvestris,Nemobius sylvestris,1.000,111,unchanged
+Neocicada hieroglyphica,Neocicada hieroglyphica,1.000,94,unchanged
+Neoconocephalus ensiger,Neoconocephalus ensiger,1.000,68,unchanged
+Neoconocephalus nebrascensis,Neoconocephalus nebrascensis,1.000,50,unchanged
+Neoconocephalus retusus,Neoconocephalus retusus,1.000,33,unchanged
+Neocurtilla hexadactyla,Neocurtilla hexadactyla,1.000,63,unchanged
+Neotibicen canicularis,Neotibicen canicularis,1.000,130,unchanged
+Neotibicen davisi,Neotibicen davisi,1.000,32,unchanged
+Neotibicen linnei,Neotibicen linnei,1.000,74,unchanged
+Neotibicen lyricen,Neotibicen lyricen,1.000,106,unchanged
+Neotibicen pruinosus,Neotibicen pruinosus,1.000,196,unchanged
+Neotibicen robinsonianus,Neotibicen robinsonianus,1.000,176,unchanged
+Neotibicen superbus,Neotibicen superbus,1.000,90,unchanged
+Neotibicen tibicen,Neotibicen tibicen,1.000,172,unchanged
+Obese Bright Bush-cricket,Poecilimon obesus,1.000,33,renamed
+Oblong Meadow Bush-cricket,Vichetia oblongicollis,1.000,43,renamed
+Oecanthus dulcisonans,Oecanthus dulcisonans,1.000,76,unchanged
+Oecanthus fultoni,Oecanthus fultoni,1.000,67,unchanged
+Oecanthus nigricornis,Oecanthus nigricornis,0.972,35,split; old answers ambiguous
+Oecanthus nigricornis,Oecanthus rufescens,0.028,1,split; old answers ambiguous
+Oecanthus pellucens,Oecanthus pellucens,0.977,347,split; old answers ambiguous
+Oecanthus pellucens,Oecanthus latipennis,0.023,8,split; old answers ambiguous
+Oecanthus rileyi,Oecanthus rileyi,1.000,39,unchanged
+Omocestus rufipes,Omocestus rufipes,1.000,106,unchanged
+Omocestus viridulus,Omocestus viridulus,1.000,52,unchanged
+Orbelicos Bright Bush-cricket,Poecilimon orbelicus,1.000,33,renamed
+Orchelimum nigripes,Orchelimum nigripes,1.000,50,unchanged
+Ornate Bright Bush-cricket,Poecilimon ornatus,1.000,169,renamed
+Ornithacris cavroisi,Conocephalus conocephalus,1.000,50,renamed
+Palapsalta circumdata,Palapsalta circumdata,1.000,33,unchanged
+Paros Bright Bush-cricket,Poecilimon paros,1.000,37,renamed
+Pauropsalta mneme,Pauropsalta mneme,1.000,58,unchanged
+Pelopponesian Bright Bush-cricket,Poecilimon artedentatus,1.000,88,renamed
+Phaneroptera falcata,Phaneroptera falcata,1.000,122,unchanged
+Phaneroptera nana,Phaneroptera nana,1.000,87,unchanged
+Pholidoptera aptera,Pholidoptera aptera,1.000,39,unchanged
+Pholidoptera griseoaptera,Pholidoptera griseoaptera,1.000,229,unchanged
+Platycleis affinis,Platycleis affinis,1.000,32,unchanged
+Platycleis albopunctata,Platycleis albopunctata,1.000,83,unchanged
+Platycleis intermedia,Platycleis intermedia,1.000,42,unchanged
+Platypedia minor,Platypedia minor,1.000,34,unchanged
+Platypleura kaempferi,Platypleura kaempferi,1.000,56,unchanged
+Poecilimon affinis,Poecilimon affinis,1.000,52,unchanged
+Poecilimon hamatus,Poecilimon hamatus,1.000,67,unchanged
+Poecilimon jonicus,Poecilimon jonicus,1.000,34,unchanged
+Poecilimon nobilis,Poecilimon nobilis,1.000,84,unchanged
+Poecilimon zimmeri,Isophya lemnotica,0.967,550,split; old answers ambiguous
+Poecilimon zimmeri,Poecilimon zimmeri,0.033,19,split; old answers ambiguous
+Pomponia yayeyamana,Pomponia yayeyamana,1.000,56,unchanged
+Ponel's Bush-cricket,Rhacocleis poneli,1.000,40,renamed
+Popplepsalta aeroides,Popplepsalta aeroides,1.000,47,unchanged
+Popplepsalta notialis,Popplepsalta notialis,1.000,159,unchanged
+Psaltoda claripennis,Psaltoda claripennis,1.000,38,unchanged
+Psaltoda harrisii,Psaltoda harrisii,1.000,96,unchanged
+Psaltoda moerens,Psaltoda moerens,1.000,82,unchanged
+Psaltoda plaga,Psaltoda plaga,1.000,314,unchanged
+Pseudochorthippus parallelus,Pseudochorthippus parallelus,0.519,136,split; old answers ambiguous
+Pseudochorthippus parallelus,Euchorthippus declivus,0.286,75,split; old answers ambiguous
+Pseudochorthippus parallelus,Conocephalus dorsalis,0.195,51,split; old answers ambiguous
+Pseudogryllus exiguus,Natula averni,1.000,58,renamed
+Pteronemobius heydenii,Pteronemobius heydenii,0.511,67,split; old answers ambiguous
+Pteronemobius heydenii,Pteronemobius lineolatus,0.489,64,split; old answers ambiguous
+Pterophylla camellifolia,Pterophylla camellifolia,1.000,538,unchanged
+Pyrenean Bush-cricket,Antaxius hispanicus,1.000,71,renamed
+Pyrenean Meadow Bush-cricket,Metrioptera buyssoni,1.000,41,renamed
+Quesada gigas,Quesada gigas,1.000,63,unchanged
+Raymond's Bush-cricket,Yersinella raymondii,1.000,198,renamed
+Roeseliana roeselii,Roeseliana roeselii,1.000,175,unchanged
+Roesel’s Bush-cricket,Roeseliana roeselii,1.000,35,renamed
+Rough Saddle Bush-cricket,Uromenus rugosicollis,1.000,163,renamed
+Rufous grasshopper,Gomphocerippus rufus,1.000,80,renamed
+Ruspolia nitidula,Ruspolia nitidula,0.919,237,split; old answers ambiguous
+Ruspolia nitidula,Neoconocephalus triops,0.074,19,split; old answers ambiguous
+Ruspolia nitidula,Neoconocephalus bivocatus,0.004,1,split; old answers ambiguous
+Ruspolia nitidula,Neoconocephalus retusus,0.004,1,split; old answers ambiguous
+Saga ephippigera,Phaneroptera sparsa,1.000,321,renamed
+Saga hellenica,Saga hellenica,1.000,724,unchanged
+Saint-Paul's Bright Bush-cricket,Poecilimon sanctipauli,1.000,156,renamed
+Sardinian Green Bush-cricket,Tettigonia longispina,1.000,30,renamed
+Sepiana sepium,Sepiana sepium,1.000,182,unchanged
+Short-tailed Bull Bush-cricket,Polysarcus scutatus,1.000,38,renamed
+Sierra Nevadan Saddle Bush-cricket,Baetica ustulata,1.000,52,renamed
+Similar Bright Bush-cricket,Poecilimon propinquus,1.000,40,renamed
+Spanish Green Bush-cricket,Tettigonia hispanica,1.000,31,renamed
+Spiny-legged Bush-cricket,Antaxius spinibrachius,1.000,107,renamed
+Splendid Bush-cricket,Andreiniimon nuptialis,1.000,48,renamed
+Stauroderus scalaris,Stauroderus scalaris,1.000,42,unchanged
+Stenobothrus lineatus,Stenobothrus lineatus,1.000,34,unchanged
+Svercus palmetorum,Svercus palmetorum,1.000,36,unchanged
+Tamasa tristigma,Tamasa tristigma,1.000,56,unchanged
+Telmapsalta hackeri,Telmapsalta hackeri,1.000,65,unchanged
+Tessellana lagrecai,Tessellana lagrecai,1.000,446,unchanged
+Tettigettalna argentata,Tettigettalna argentata,1.000,140,unchanged
+Tettigettalna josei,Tettigettalna josei,1.000,56,unchanged
+Tettigonia cantans,Tettigonia cantans,1.000,425,unchanged
+Tettigonia viridissima,Tettigonia viridissima,0.627,989,split; old answers ambiguous
+Tettigonia viridissima,Phaneroptera nana,0.373,589,split; old answers ambiguous
+Thessalian Bright Bush-cricket,Poecilimon thessalicus,1.000,30,renamed
+Thopha saccata,Thopha saccata,1.000,62,unchanged
+Transionian Bright Bush-cricket,Poecilimon laevissimus,1.000,41,renamed
+Two-toothed Bush-cricket,Thyreonotus bidens,1.000,32,renamed
+Tylopsis lilifolia,Tylopsis lilifolia,0.908,158,split; old answers ambiguous
+Tylopsis lilifolia,Odontura calaritana,0.092,16,split; old answers ambiguous
+Uromenus rugosicollis,Uromenus rugosicollis,1.000,32,unchanged
+Velarifictorus micado,Velarifictorus micado,0.959,71,split; old answers ambiguous
+Velarifictorus micado,Gryllus campestris,0.041,3,split; old answers ambiguous
+Vichet's Bush-cricket,Amedegnatiana vicheti,1.000,39,renamed
+Werner's Bright Bush-cricket,Poecilimon werneri,1.000,63,renamed
+Wing-buzzing grasshopper,Stenobothrus rubicundulus,1.000,51,renamed
+Yellow-striped Saddle Bush-cricket,Steropleurus flavovittatus,1.000,33,renamed
+Yoyetta celis,Yoyetta celis,1.000,490,unchanged
+Yoyetta cumberlandi,Yoyetta cumberlandi,1.000,40,unchanged
+Yoyetta repetens,Yoyetta repetens,1.000,192,unchanged
+Zapatero's Saddle Bush-cricket,Albarracinia zapaterii,1.000,66,renamed
+Zimmer's Bright Bush-cricket,Poecilimon zimmeri,1.000,74,renamed
+Zwick's Bright Bush-cricket,Poecilimon zwicki,1.000,81,renamed

@@ -24,21 +24,9 @@ import numpy as np
 import torch
 from perchv2_pytorch import PerchV2, load_audio
 
-SR, WIN = 32000, 160000
-
-
-def frame(audio: torch.Tensor) -> torch.Tensor:
-    chunks = []
-    for i in range(0, len(audio), WIN):
-        c = audio[i:i + WIN]
-        if len(c) >= SR or (not chunks and i == 0):
-            chunks.append(torch.nn.functional.pad(c, (0, WIN - len(c))))
-    return torch.stack(chunks)
-
-
-def n_windows(seconds: float) -> int:
-    full, rest = divmod(seconds, 5.0)
-    return max(1, int(full) + (rest >= 1.0))
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from chirpkit.perch.audio import SAMPLE_RATE as SR, WINDOW_SAMPLES as WIN, frame, n_windows  # noqa: E402,F401
 
 
 @torch.inference_mode()

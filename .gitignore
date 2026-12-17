@@ -67,3 +67,7 @@ experiments/hyperbolic/xc_page_cache.json
 # Perch 2.0 embeddings (regeneratable with experiments/perch/extract_perch.py)
 data/embeddings/combined_perch/
 experiments/labels/val_probs.pt
+
+# Perch ensemble weights ship as a release asset, not in git
+models/trained/chirpkit-perch-ensemble/*.pth
+models/perch-v2/

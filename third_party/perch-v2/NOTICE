@@ -1,0 +1,27 @@
+perch-v2-pytorch
+
+This project is an unofficial PyTorch reimplementation of the Perch v2 (Perch 2.0) bioacoustics
+model. It is not affiliated with or endorsed by Google.
+
+The model weights distributed with this project (on the Hugging Face Hub and in the GitHub
+releases) are a format conversion of the weights released by Google under the Apache License 2.0:
+
+    Perch v2, google/bird-vocalization-classifier/tensorFlow2/perch_v2 (version 2)
+    https://www.kaggle.com/models/google/bird-vocalization-classifier
+    Copyright Google LLC
+
+The conversion changes only the storage format and tensor layout (convolution kernels HWIO -> OIHW,
+dense kernels transposed); the values are unchanged. The class list (labels.csv) comes from the same
+release.
+
+The architecture was reconstructed from that release and from:
+
+    Bart van Merriënboer, Vincent Dumoulin, Jenny Hamer, Lauren Harrell, Andrea Burns, Tom Denton.
+    "Perch 2.0: The Bittern Lesson for Bioacoustics." arXiv:2508.04665, 2025.
+
+Example recording
+-----------------
+assets/example.wav is the first 10 seconds of a recording of Bombina bombina by Philipp Pavelka,
+iNaturalist observation 120383066 (https://www.inaturalist.org/observations/120383066),
+(c) Philipp Pavelka, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+The file was trimmed; it is otherwise unchanged. It is not covered by the Apache License of the code.

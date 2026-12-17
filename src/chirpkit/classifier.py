@@ -36,6 +36,7 @@ class InsectClassifier:
         auto_download: bool = False,
         validate_compatibility: bool = True,
         device: Optional[str] = None,
+        backbone: Optional[str] = None,
         **kwargs
     ):
         """
@@ -49,6 +50,9 @@ class InsectClassifier:
             auto_download: Whether to auto-download missing models (default: False)
             validate_compatibility: Whether to validate model compatibility (default: True)
             device: Device to use ('cpu', 'cuda', 'mps', or None for auto-detection)
+            backbone: 'birdnet' (model 6.0, 231 labels) or 'perch' (model 7.0, 252 species).
+                Default: the CHIRPKIT_BACKBONE environment variable, else 'birdnet'.
+                With 'perch', neither BirdNET nor TensorFlow is loaded.
             **kwargs: Additional configuration options
 
         Environment Variables:
@@ -57,11 +61,20 @@ class InsectClassifier:
             CHIRPKIT_ENSEMBLE_DIR: Path to ensemble directory
             CHIRPKIT_MODEL_DIR: Legacy - model root directory
             CHIRPKIT_HOME: Legacy - ChirpKit home directory
+            CHIRPKIT_BACKBONE: 'birdnet' or 'perch' (set it before importing chirpkit, so the
+                package does not import TensorFlow at startup)
+            CHIRPKIT_PERCH_ENSEMBLE_DIR: Path to the Perch ensemble directory
+            CHIRPKIT_PERCH_WEIGHTS: Path to the Perch encoder directory (perch-v2)
 
         Configuration File Support:
             ~/.chirpkit/config.yaml or ~/.chirpkit/config.json
             ./chirpkit.config.yaml or ./chirpkit.config.json
         """
+        import os
+        self.backbone = (backbone or os.environ.get("CHIRPKIT_BACKBONE") or "birdnet").lower()
+        if self.backbone not in ("birdnet", "perch"):
+            raise ValueError(f"backbone must be 'birdnet' or 'perch', got {self.backbone!r}")
+
         # Import configuration system
         from .config import ConfigurationManager, ModelDiscovery, ModelValidator
 
@@ -85,7 +98,11 @@ class InsectClassifier:
         self.config = config_manager.resolve_configuration()
 
         # Resolve model paths from configuration
-        self.model_path, self.birdnet_path = self._resolve_model_paths()
+        if self.backbone == "perch":
+            self.model_path, self.perch_weights = self._resolve_perch_paths(ensemble_path)
+            self.birdnet_path = None
+        else:
+            self.model_path, self.birdnet_path = self._resolve_model_paths()
 
         self.mode = self.config.mode
         self.is_initialized = False
@@ -94,6 +111,7 @@ class InsectClassifier:
         # Will be set during initialization
         self.ensemble_classifier = None
         self.birdnet_extractor = None
+        self.embedding_extractor = None
         self.species_labels = []
         self.label_encoder = None
         self.n_classes = 231  # Model ensemble classes
@@ -105,6 +123,24 @@ class InsectClassifier:
         self.cache_file = Path("species_cache.json")
         self.enable_enrichment = True
         
+    def _resolve_perch_paths(self, ensemble_path: Optional[str]) -> Tuple[str, str]:
+        """Perch ensemble and encoder directories: argument, environment, repo, then cache."""
+        import os
+        from .model_downloader import get_default_cache_dir
+
+        def pick(explicit, env, dev, cached):
+            for p in (explicit, os.environ.get(env)):
+                if p:
+                    return str(Path(p).expanduser())
+            return str(dev) if dev.exists() else str(cached)
+
+        cache = get_default_cache_dir()
+        ens = pick(ensemble_path, "CHIRPKIT_PERCH_ENSEMBLE_DIR", Path("models/trained/chirpkit-perch-ensemble"),
+                   cache / "trained" / "chirpkit-perch-ensemble")
+        enc = pick(None, "CHIRPKIT_PERCH_WEIGHTS", Path("models/perch-v2"), cache / "perch-v2")
+        logger.info(f"Perch backbone: ensemble {ens}, encoder {enc}")
+        return ens, enc
+
     def _resolve_model_paths(self) -> Tuple[str, Optional[str]]:
         """
         Resolve model paths from configuration
@@ -193,7 +229,8 @@ class InsectClassifier:
         if self.is_initialized:
             return
 
-        logger.info(f"🚀 Initializing ChirpKit v{__version__} (Model v{__model_version__})...")
+        model_version = "7.0" if self.backbone == "perch" else __model_version__
+        logger.info(f"🚀 Initializing ChirpKit v{__version__} (Model v{model_version}, {self.backbone} backbone)...")
 
         self.torch = DependencyManager.get_torch()
         if self.torch is None:
@@ -217,7 +254,9 @@ class InsectClassifier:
         logger.info(f"✅ ChirpKit initialized ({self.n_classes} species, {self.mode} mode)")
 
     async def _load_ensemble(self):
-        """Load ensemble classifier and BirdNET extractor"""
+        """Load ensemble classifier and its embedding extractor (BirdNET or Perch)"""
+        if self.backbone == "perch":
+            return await self._load_perch()
         try:
             # Import models and transfer_learning from chirpkit package
             from .models.chirpkit_ensemble import ChirpKitEnsembleClassifier
@@ -254,8 +293,34 @@ class InsectClassifier:
             traceback.print_exc()
             return False
 
+    async def _load_perch(self):
+        """Load the Perch encoder and the 252-species ensemble (no BirdNET, no TensorFlow)."""
+        try:
+            from .perch.extractor import PerchEmbeddingExtractor
+            from .perch.ensemble import PerchEnsembleClassifier
+
+            device = str(self.device)
+            logger.info("📦 Loading Perch 2.0 encoder (FP32)...")
+            self.birdnet_extractor = None
+            self.embedding_extractor = PerchEmbeddingExtractor(self.perch_weights, device=device)
+            self.ensemble_classifier = PerchEnsembleClassifier(self.model_path, device=device)
+            self.ensemble_classifier.load_models()
+            self.n_classes = self.ensemble_classifier.n_classes
+            self.species_labels = [c["label"] for c in self.ensemble_classifier.classes]
+            self.mode = "ensemble"
+            logger.info(f"✅ Perch ensemble loaded: {self.n_classes} species, "
+                        f"{len(self.ensemble_classifier.models)} models")
+            return True
+        except Exception as e:
+            logger.error(f"❌ Failed to load the Perch backbone: {e}")
+            import traceback
+            traceback.print_exc()
+            return False
+
     def _get_device(self, torch):
-        """Determine the best available device"""
+        """The configured device (argument or CHIRPKIT_DEVICE), else the best available one"""
+        if getattr(self.config, "device", None):
+            return torch.device(self.config.device)
         if torch.cuda.is_available():
             return torch.device('cuda')
         elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
@@ -278,9 +343,10 @@ class InsectClassifier:
             await self.initialize()
 
         try:
-            # Extract BirdNET embedding
-            logger.info(f"🔍 Extracting embeddings from {audio_path}")
-            embedding = self.birdnet_extractor.extract_embeddings_from_audio(
+            # Extract the backbone embedding (BirdNET or Perch)
+            logger.info(f"🔍 Extracting {self.backbone} embeddings from {audio_path}")
+            extractor = self.embedding_extractor if self.backbone == "perch" else self.birdnet_extractor
+            embedding = extractor.extract_embeddings_from_audio(
                 audio_path,
                 aggregate='mean'
             )
@@ -308,13 +374,15 @@ class InsectClassifier:
                         'common_name': p.get('common_name', p['scientific_name']),
                         'description': p.get('description', ''),
                         'image_url': p.get('image_url', ''),
-                        'wikipedia_url': p.get('wikipedia_url', '')
+                        'wikipedia_url': p.get('wikipedia_url', ''),
+                        **({'genus': p['genus'], 'family': p['family']} if 'genus' in p else {})
                     }
                     for p in result['predictions']
                 ],
                 'model_info': {
                     'package_version': __version__,
-                    'model_version': __model_version__,
+                    'model_version': result.get('model_version') or __model_version__,
+                    'backbone': self.backbone,
                     'mode': result['mode'],
                     'num_models': result['num_models'],
                     'tta_rounds': result.get('tta_rounds', 0),
