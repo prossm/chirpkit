@@ -1,0 +1,58 @@
+[
+ {
+  "path": "xenocanto/audio/XC850379_La_Greca's_Slender_Bush-cricket_Italy.mp3",
+  "truth": "Tessellana lagrecai",
+  "species": "Tessellana lagrecai",
+  "confidence": 0.9571,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "insectset459/Train/Quesada_gigas_IN51814008_115859.wav",
+  "truth": "Quesada gigas",
+  "species": "Quesada gigas",
+  "confidence": 0.9209,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "insectset459/Train/Neotibicen_linnei_IN132219852_526209.mp3",
+  "truth": "Neotibicen linnei",
+  "species": "Neotibicen linnei",
+  "confidence": 0.974,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC852689_Schmidt's_Marbled_Bush-cricket_Albania.mp3",
+  "truth": "Eupholidoptera schmidti",
+  "species": "Barbitistes constrictus",
+  "confidence": 0.9304,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC968396_Sickle-bearing_Bush-cricket_France.mp3",
+  "truth": "Phaneroptera falcata",
+  "species": "Phaneroptera falcata",
+  "confidence": 0.6702,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "insectset459/Train/Pterophylla_camellifolia_IN179270113_796179.mp3",
+  "truth": "Pterophylla camellifolia",
+  "species": "Pterophylla camellifolia",
+  "confidence": 0.9612,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "insectset459/Train/Cicada_orni_IN168983112_748428.mp3",
+  "truth": "Cicada orni",
+  "species": "Cicada orni",
+  "confidence": 0.947,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ },
+ {
+  "path": "xenocanto/audio/XC850074_Wing-buzzing_Grasshopper_Albania.mp3",
+  "truth": "Stenobothrus rubicundulus",
+  "species": "Wing-buzzing grasshopper",
+  "confidence": 0.7387,
+  "model_label": "BirdNET 7-ensemble + TTA (model v6.0)"
+ }
+]

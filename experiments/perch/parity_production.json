@@ -1,0 +1,35 @@
+{
+ "recordings": 300,
+ "answered": 299,
+ "top1_agree": 299,
+ "top1_agreement": 0.9966666666666667,
+ "correct_vs_truth": {
+  "reference": 267,
+  "got": 266
+ },
+ "seconds_per_clip": {
+  "median": 1.3490657920046942,
+  "p90": 7.864839908594147,
+  "max": 28.93729041700135
+ },
+ "disagreements": [
+  {
+   "path": "insectset459/Train/Yoyetta_celis_IN18720557_27738.mp3",
+   "truth": "Yoyetta celis",
+   "reference": "Yoyetta celis",
+   "reference_conf": 0.308,
+   "got": null,
+   "got_conf": null
+  }
+ ],
+ "target": "https://www.soundcurious.com",
+ "errors": [
+  {
+   "path": "insectset459/Train/Yoyetta_celis_IN18720557_27738.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x124ee05d0>, 'Connection to www.soundcurious.com timed out. (connect timeout=300)'))"
+  }
+ ],
+ "note": "seconds include upload and network",
+ "reference_capped_at_seconds": 120,
+ "recordings_longer_than_cap": 23
+}
