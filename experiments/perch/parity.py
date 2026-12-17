@@ -45,6 +45,32 @@ def sample(n=300):
     return out
 
 
+CAP = 120  # SoundCurious analyses only the first MAX_ANALYSIS_SECONDS (default 120) of an upload
+
+
+def capped_reference(items, top, conf):
+    """For recordings longer than CAP, the reference is the released model on their first CAP
+    seconds, decoded the way SoundCurious does (soundfile, first CAP seconds)."""
+    import soundfile as sf
+    import tempfile
+    import chirpkit
+    clf = chirpkit.InsectClassifier(backbone="perch", device="cpu")
+    clf.enable_enrichment = False
+    assert clf.load_model()
+    n = 0
+    for i, it in enumerate(items):
+        with sf.SoundFile(str(RAW / it["path"])) as f:
+            if f.frames / f.samplerate <= CAP + 0.01:
+                continue
+            a, sr = f.read(frames=int(CAP * f.samplerate), dtype="float32"), f.samplerate
+        tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+        sf.write(tmp, a, sr)
+        r = clf.predict(tmp)
+        top[i], conf[i] = r["species"], r["confidence"]
+        n += 1
+    return n
+
+
 def reference(items):
     import torch
     from chirpkit.perch.ensemble import PerchEnsembleClassifier
@@ -124,7 +150,12 @@ def main():
     a = ap.parse_args()
     items = sample()
     emb, ref_top, ref_conf = reference(items)
+    n_capped = 0
+    if a.target == "api":  # the app analyses only the first CAP seconds of long uploads
+        n_capped = capped_reference(items, ref_top, ref_conf)
     res = run_local(items, emb, ref_top, ref_conf) if a.target == "local" else run_api(items, ref_top, ref_conf, a.url)
+    res["reference_capped_at_seconds"] = CAP if a.target == "api" else None
+    res["recordings_longer_than_cap"] = n_capped
     out = HERE / (a.out or f"parity_{a.target}.json")
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in res.items() if k not in ("disagreements", "errors")}, indent=1))

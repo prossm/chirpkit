@@ -27,6 +27,9 @@ import joblib
 from .._version import __version__, __model_version__
 
 
+# Model 6.0 only, and off by default. Known problems (December 2026 label audit): the
+# "Chorthippus scalaris" label is really Omocestus antigai recordings, and "Poecilimon
+# zimmeri" is mostly Isophya lemnotica, so those two merges are wrong.
 # Labels that are another label's species under a second name, mapped to the label
 # that is kept. Found by experiments/hyperbolic/build_taxonomy.py (GBIF plus the
 # scientific names xeno-canto lists for each recording). Merging them at prediction
@@ -90,7 +93,7 @@ class ChirpKitEnsembleClassifier:
         tta_noise_std: float = 0.01,
         device: Optional[torch.device] = None,
         auto_download: bool = False,
-        merge_duplicate_labels: bool = True
+        merge_duplicate_labels: bool = False
     ):
         """
         Initialize ensemble classifier
@@ -103,7 +106,9 @@ class ChirpKitEnsembleClassifier:
             device: torch device (auto-detected if None)
             auto_download: Whether to auto-download missing models (default: False)
             merge_duplicate_labels: Combine labels that name the same species
-                (see LABEL_ALIASES) into one prediction (default: True)
+                (see LABEL_ALIASES) into one prediction (default: False, so model 6.0
+                answers exactly as released; two of the aliases were later found to be
+                wrong, see experiments/labels/. Model 7.0 has corrected labels instead.)
         """
         self.merge_duplicate_labels = merge_duplicate_labels
         self.model_dir = Path(model_dir)

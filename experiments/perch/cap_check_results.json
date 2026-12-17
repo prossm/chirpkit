@@ -1,0 +1,19 @@
+{
+ "recordings_over_60s": 1245,
+ "accuracy_full_recording": 0.8682730923694779,
+ "cap_60s": {
+  "accuracy": 0.8610441767068273,
+  "recordings_actually_cut": 1245,
+  "answer_changed_vs_full": 70
+ },
+ "cap_120s": {
+  "accuracy": 0.8650602409638555,
+  "recordings_actually_cut": 575,
+  "answer_changed_vs_full": 23
+ },
+ "cap_180s": {
+  "accuracy": 0.8650602409638555,
+  "recordings_actually_cut": 342,
+  "answer_changed_vs_full": 20
+ }
+}
