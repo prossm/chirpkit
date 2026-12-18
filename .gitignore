@@ -71,3 +71,5 @@ experiments/labels/val_probs.pt
 # Perch ensemble weights ship as a release asset, not in git
 models/trained/chirpkit-perch-ensemble/*.pth
 models/perch-v2/
+data/embeddings/xc2026/
+experiments/split/group_meta.json

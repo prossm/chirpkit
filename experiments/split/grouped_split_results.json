@@ -1,0 +1,217 @@
+{
+ "site_joined": "no",
+ "recordist_from": {
+  "xeno-canto": 15470,
+  "iNaturalist": 9624,
+  "InsectSet459 contributor column": 35,
+  "unknown": 11
+ },
+ "recordings": 25138,
+ "people": 2274,
+ "groups": 2271,
+ "largest_groups": [
+  5328,
+  3807,
+  1623,
+  1478,
+  1015,
+  848,
+  751,
+  427,
+  397,
+  245
+ ],
+ "largest_group_share": 0.2119500358023709,
+ "train": 19219,
+ "val": 5919,
+ "val_share": 0.23546025936828704,
+ "species_with_validation": 186,
+ "species_without_validation": 66,
+ "species_without_validation_recordings": 4168,
+ "species_val_share_quartiles": [
+  0.23351063829787233,
+  0.3013618326118326,
+  0.33950704225352113
+ ],
+ "species_without_validation_list": [
+  "Ancistrura nigrovittata",
+  "Andreiniimon nuptialis",
+  "Barbitistes ocskayi",
+  "Bradyporus dasypus",
+  "Broughtonia domogledi",
+  "Chorthippus eisentrauti",
+  "Chorthippus miramae",
+  "Chorthippus pullus",
+  "Ctenodecticus granatensis",
+  "Ctenodecticus lusitanicus",
+  "Ctenodecticus thymi",
+  "Decticus loudoni",
+  "Eupholidoptera forcipata",
+  "Eupholidoptera garganica",
+  "Eupholidoptera latens",
+  "Eupholidoptera megastyla",
+  "Gryllus firmus",
+  "Gryllus multipulsator",
+  "Gryllus rubens",
+  "Isophya clara",
+  "Isophya hospodar",
+  "Isophya lemnotica",
+  "Isophya obtusa",
+  "Loxoblemmus equestris",
+  "Metaplastes ornatus",
+  "Microcentrum retinerve",
+  "Neocallicrania miegii",
+  "Neoconocephalus bivocatus",
+  "Neoconocephalus triops",
+  "Odontura aspericauda",
+  "Oecanthus latipennis",
+  "Oecanthus rufescens",
+  "Omocestus antigai",
+  "Omocestus bolivari",
+  "Poecilimon affinis",
+  "Poecilimon artedentatus",
+  "Poecilimon chopardi",
+  "Poecilimon ebneri",
+  "Poecilimon elegans",
+  "Poecilimon fussii",
+  "Poecilimon hamatus",
+  "Poecilimon hoelzeli",
+  "Poecilimon jonicus",
+  "Poecilimon laevissimus",
+  "Poecilimon macedonicus",
+  "Poecilimon nobilis",
+  "Poecilimon obesus",
+  "Poecilimon orbelicus",
+  "Poecilimon paros",
+  "Poecilimon propinquus",
+  "Poecilimon pseudornatus",
+  "Poecilimon sanctipauli",
+  "Poecilimon thessalicus",
+  "Poecilimon thoracicus",
+  "Poecilimon werneri",
+  "Poecilimon zimmeri",
+  "Poecilimon zwicki",
+  "Rhacocleis distinguenda",
+  "Stenobothrus rubicundulus",
+  "Steropleurus flavovittatus",
+  "Synephippius obvius",
+  "Tessellana lagrecai",
+  "Tettigonia longispina",
+  "Tettigonia silana",
+  "Uromenus elegans",
+  "Vichetia oblongicollis"
+ ],
+ "current_models_on_old_validation": {
+  "Perch 7.0": {
+   "all (old validation, not in training)": {
+    "n": 7128,
+    "species": 0.8930976430976431,
+    "species_count": 244
+   },
+   "new recordist": {
+    "n": 484,
+    "species": 0.9276859504132231,
+    "species_count": 75
+   },
+   "recordist in training, other species": {
+    "n": 632,
+    "species": 0.8291139240506329,
+    "species_count": 133
+   },
+   "same recordist and species": {
+    "n": 6011,
+    "species": 0.897022126102146,
+    "species_count": 244
+   },
+   "unknown recordist": {
+    "n": 1,
+    "species": 1.0,
+    "species_count": 1
+   },
+   "group has nothing in old training": {
+    "n": 483,
+    "species": 0.927536231884058,
+    "species_count": 75
+   },
+   "in the new grouped validation and nothing in old training": {
+    "n": 58,
+    "species": 0.9137931034482759,
+    "species_count": 20
+   }
+  },
+  "BirdNET retrained (corrected labels)": {
+   "all (old validation, not in training)": {
+    "n": 7128,
+    "species": 0.8092031425364759,
+    "species_count": 244
+   },
+   "new recordist": {
+    "n": 484,
+    "species": 0.8822314049586777,
+    "species_count": 75
+   },
+   "recordist in training, other species": {
+    "n": 632,
+    "species": 0.7151898734177216,
+    "species_count": 133
+   },
+   "same recordist and species": {
+    "n": 6011,
+    "species": 0.8131758442854766,
+    "species_count": 244
+   },
+   "unknown recordist": {
+    "n": 1,
+    "species": 1.0,
+    "species_count": 1
+   },
+   "group has nothing in old training": {
+    "n": 483,
+    "species": 0.8819875776397516,
+    "species_count": 75
+   },
+   "in the new grouped validation and nothing in old training": {
+    "n": 58,
+    "species": 0.8620689655172413,
+    "species_count": 20
+   }
+  },
+  "BirdNET 6.0, generous": {
+   "all (old validation, not in training)": {
+    "n": 7128,
+    "species": 0.7605218855218855,
+    "species_count": 244
+   },
+   "new recordist": {
+    "n": 484,
+    "species": 0.8636363636363636,
+    "species_count": 75
+   },
+   "recordist in training, other species": {
+    "n": 632,
+    "species": 0.7231012658227848,
+    "species_count": 133
+   },
+   "same recordist and species": {
+    "n": 6011,
+    "species": 0.7561137913824655,
+    "species_count": 244
+   },
+   "unknown recordist": {
+    "n": 1,
+    "species": 1.0,
+    "species_count": 1
+   },
+   "group has nothing in old training": {
+    "n": 483,
+    "species": 0.8633540372670807,
+    "species_count": 75
+   },
+   "in the new grouped validation and nothing in old training": {
+    "n": 58,
+    "species": 0.7931034482758621,
+    "species_count": 20
+   }
+  }
+ }
+}
