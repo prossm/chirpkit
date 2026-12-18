@@ -144,7 +144,7 @@ def prepare(i, rows, groups, noise, nmeta, tmpdir):
 
 @torch.inference_mode()
 def embed(model, w, device, batch):
-    return torch.cat([model(w[j:j + batch].to(device))["embedding"].float().cpu()
+    return torch.cat([model.embed(w[j:j + batch].to(device))[2].float().cpu()
                       for j in range(0, len(w), batch)]).numpy().astype(np.float16)
 
 
@@ -182,7 +182,7 @@ def main():
     shards = [list(range(s, min(s + a.shard, len(rows)))) for s in range(0, len(rows), a.shard)]
     todo = [k for k in range(len(shards)) if not (sdir / f"{k:04d}.npz").exists()]
     say(f"{len(rows)} recordings, {len(shards)} shards, {len(todo)} to do; {a.device}")
-    model = PerchV2.from_pretrained(device=a.device)
+    model = PerchV2.from_pretrained(device=a.device, embeddings_only=True)  # no 14,795-class head: far less GPU memory
     t0, done, wins = time.time(), 0, 0
     left = sum(len(shards[k]) for k in todo)
     with ThreadPoolExecutor(a.workers) as pool:
@@ -205,6 +205,9 @@ def main():
                 if err:
                     errs[rows[i]["path"]] = err
                 wins += len(eo) + len(ea)
+                # MPS keeps freed buffers cached; without this the process grew to a 12 GB footprint
+                if a.device == "mps" and (len(eo) > 64 or len(specs) % 25 == 0):
+                    torch.mps.empty_cache()
             tmp = sdir / f"{k:04d}.tmp"
             with tmp.open("wb") as fh:
                 np.savez(fh, rows=np.array(idx), orig=np.concatenate(WO), orig_offsets=np.array(no),

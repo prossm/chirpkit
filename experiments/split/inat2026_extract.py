@@ -24,7 +24,7 @@ RAW, OUT = ROOT / "data/raw/inat2026", ROOT / "data/embeddings/inat2026"
 OUT.mkdir(parents=True, exist_ok=True)
 rows = list(csv.DictReader(open(RAW / "manifest.csv")))
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
-model = PerchV2.from_pretrained(device=dev)
+model = PerchV2.from_pretrained(device=dev, embeddings_only=True)
 W, off, failed = [], [0], {}
 with torch.inference_mode():
     for k, r in enumerate(rows):
@@ -33,12 +33,14 @@ with torch.inference_mode():
             w = frame(load(f))
             if not torch.isfinite(w).all():
                 raise ValueError("non-finite audio")
-            e = torch.cat([model(w[j:j + 16].to(dev))["embedding"].float().cpu() for j in range(0, len(w), 16)])
+            e = torch.cat([model.embed(w[j:j + 16].to(dev))[2].float().cpu() for j in range(0, len(w), 16)])
             W.append(e.numpy().astype(np.float16))
         except Exception as ex:
             failed[r["obs_id"]] = ("missing file" if not f.exists() else repr(ex))[:300]
             W.append(np.zeros((0, 1536), np.float16))
         off.append(off[-1] + len(W[-1]))
+        if dev == "mps" and (len(W[-1]) > 64 or k % 25 == 0):
+            torch.mps.empty_cache()  # MPS caches freed buffers; keep the footprint small
         if k % 500 == 0:
             print(f"{k}/{len(rows)}", flush=True)
 np.save(OUT / "perch_windows.npy", np.concatenate(W))
