@@ -1,0 +1,31 @@
+xc_id,link,label,perch_answer,confidence,second,second_conf,prob_of_label,same_genus,quality,length,country,recordist,recordist_has_this_species_in_training
+1169944,https://xeno-canto.org/1169944,Gryllus campestris,Gryllus bimaculatus,0.995,Eumodicogryllus bordigalensis,0.0,0.0001,True,B,1:37,Italy,Cedric Mroczko,yes
+1169940,https://xeno-canto.org/1169940,Gryllus campestris,Gryllus bimaculatus,0.994,Acheta domesticus,0.0,0.0002,True,C,1:06,Italy,Cedric Mroczko,yes
+1154335,https://xeno-canto.org/1154335,Conocephalus fuscus,Pteronemobius heydenii,0.988,Tettigonia cantans,0.001,0.0002,False,C,0:17,Italy,Filippo Maria Buzzetti,no
+1154336,https://xeno-canto.org/1154336,Conocephalus fuscus,Pteronemobius heydenii,0.981,Natula averni,0.002,0.0001,False,C,0:37,Italy,Filippo Maria Buzzetti,no
+1095495,https://xeno-canto.org/1095495,Euchorthippus chopardi,Euchorthippus declivus,0.966,Euchorthippus chopardi,0.012,0.0116,True,A,0:21,Spain,Julien Barataud,no
+1095682,https://xeno-canto.org/1095682,Isophya pyrenaea,Tettigonia viridissima,0.955,Tettigonia longispina,0.001,0.0002,False,B,0:02,France,Julien Barataud,yes
+1186109,https://xeno-canto.org/1186109,Neoconocephalus retusus,Ruspolia nitidula,0.942,Neoconocephalus retusus,0.004,0.0035,False,A,0:18,United States,Molly Jacobson,yes
+1138271,https://xeno-canto.org/1138271,Gryllus bimaculatus,Gryllus campestris,0.93,Gryllus veletis,0.003,0.0021,True,A,0:52,Spain,Esperanza Poveda,yes
+1163622,https://xeno-canto.org/1163622,Leptophyes laticauda,Nemobius sylvestris,0.927,Pteronemobius lineolatus,0.007,0.0001,False,C,2:45,Italy,Cedric Mroczko,yes
+1161975,https://xeno-canto.org/1161975,Gryllus campestris,Tettigonia viridissima,0.912,Gryllus campestris,0.003,0.0032,False,A,0:32,Spain,Marta Granadina,yes
+1172597,https://xeno-canto.org/1172597,Chorthippus rubratibialis,Chorthippus biguttulus,0.912,Gomphocerippus rufus,0.026,0.0092,True,B,0:05,Italy,Cedric Mroczko,yes
+1186683,https://xeno-canto.org/1186683,Chorthippus rubratibialis,Gomphocerippus rufus,0.909,Conocephalus fuscus,0.018,0.0021,False,A,0:55,Italy,CESARE_BRIZIO,no
+1166786,https://xeno-canto.org/1166786,Leptophyes laticauda,Leptophyes punctatissima,0.908,Pholidoptera griseoaptera,0.013,0.0025,True,D,1:19,Italy,Cedric Mroczko,yes
+1186682,https://xeno-canto.org/1186682,Chorthippus rubratibialis,Gomphocerippus rufus,0.891,Chorthippus apricarius,0.015,0.0013,False,A,0:31,Italy,CESARE_BRIZIO,no
+1155731,https://xeno-canto.org/1155731,Stenobothrus stigmaticus,Omocestus antigai,0.885,Antaxius hispanicus,0.014,0.0124,False,C,0:02,Spain,Cedric Mroczko,yes
+1095676,https://xeno-canto.org/1095676,Ephippiger diurnus,Ephippiger terrestris,0.875,Ephippiger diurnus,0.049,0.0493,True,B,0:07,France,Julien Barataud,no
+1095683,https://xeno-canto.org/1095683,Isophya pyrenaea,Tettigonia viridissima,0.863,Phaneroptera nana,0.008,0.0017,False,B,0:02,France,Julien Barataud,yes
+1095494,https://xeno-canto.org/1095494,Euchorthippus chopardi,Euchorthippus declivus,0.859,Euchorthippus chopardi,0.108,0.1075,True,B,0:17,Spain,Julien Barataud,no
+1163547,https://xeno-canto.org/1163547,Gryllus campestris,Eumodicogryllus bordigalensis,0.856,Gryllus bimaculatus,0.012,0.0034,False,B,1:41,Italy,Cedric Mroczko,yes
+1174132,https://xeno-canto.org/1174132,Stauroderus scalaris,Chorthippus mollis,0.856,Chorthippus brunneus,0.007,0.0016,False,A,0:10,Italy,Filippo Maria Buzzetti,no
+1186727,https://xeno-canto.org/1186727,Chorthippus brunneus,Euchorthippus declivus,0.847,Euchorthippus chopardi,0.012,0.0068,False,A,1:13,Spain,Jacobo Ramil Millarengo,no
+1154781,https://xeno-canto.org/1154781,Pycnogaster jugicola,Ruspolia nitidula,0.836,Pycnogaster jugicola,0.042,0.0423,False,C,0:29,Spain,Cedric Mroczko,yes
+1095648,https://xeno-canto.org/1095648,Tettigonia longispina,Tettigonia viridissima,0.829,Gampsocleis glabra,0.019,0.0139,True,A,0:38,Italy,Julien Barataud,no
+1163588,https://xeno-canto.org/1163588,Euchorthippus declivus,Chorthippus brunneus,0.828,Euchorthippus declivus,0.041,0.0414,False,C,0:01,Italy,Cedric Mroczko,yes
+1095312,https://xeno-canto.org/1095312,Oecanthus pellucens,Eumodicogryllus bordigalensis,0.817,Gryllus bimaculatus,0.04,0.0056,False,C,0:15,Spain,Julien Barataud,no
+1164649,https://xeno-canto.org/1164649,Oecanthus pellucens,Gryllotalpa vineae,0.806,Oecanthus pellucens,0.028,0.0285,False,B,1:45,Italy,Cedric Mroczko,yes
+1141976,https://xeno-canto.org/1141976,Melanogryllus desertus,Gryllus campestris,0.801,Melanogryllus desertus,0.018,0.0182,False,C,0:47,Kazakhstan,Cedric Mroczko,yes
+1149339,https://xeno-canto.org/1149339,Conocephalus conocephalus,Eupholidoptera schmidti,0.788,Eupholidoptera garganica,0.025,0.0014,False,A,1:19,Italy,CESARE_BRIZIO,yes
+1104808,https://xeno-canto.org/1104808,Natula averni,Hapithus saltator,0.784,Natula averni,0.043,0.0429,False,B,1:22,Italy,CESARE_BRIZIO,yes
+1161535,https://xeno-canto.org/1161535,Chorthippus biguttulus,Chorthippus eisentrauti,0.782,Chorthippus rubratibialis,0.061,0.0061,True,C,0:12,Spain,Cedric Mroczko,yes

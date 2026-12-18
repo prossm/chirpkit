@@ -73,3 +73,5 @@ models/trained/chirpkit-perch-ensemble/*.pth
 models/perch-v2/
 data/embeddings/xc2026/
 experiments/split/group_meta.json
+data/embeddings/perch_windows/
+models/trained/chirpkit-perch-grouped/

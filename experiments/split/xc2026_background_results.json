@@ -1,0 +1,24 @@
+{
+ "found": 1434,
+ "scored_on": "1,285 recordings whose recordist is in training",
+ "Perch 7.0": {
+  "background species listed": {
+   "n": 580,
+   "species_accuracy": 0.7741379141807556
+  },
+  "none listed": {
+   "n": 705,
+   "species_accuracy": 0.7319148778915405
+  }
+ },
+ "BirdNET retrained (corrected labels)": {
+  "background species listed": {
+   "n": 580,
+   "species_accuracy": 0.6258620619773865
+  },
+  "none listed": {
+   "n": 705,
+   "species_accuracy": 0.6184397339820862
+  }
+ }
+}
