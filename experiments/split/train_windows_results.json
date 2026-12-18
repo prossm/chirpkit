@@ -1,0 +1,361 @@
+{
+ "recipe": "7.0 network, constant LR 1e-3 (no halving), early stopping on the held-out fold",
+ "comparison": "every arm at the first 3 seeds per fold; ensemble and single-model averages",
+ "winner_rule": "highest out-of-fold whole-recording accuracy of the 3-seed ensemble; if two arms are within 0.5 points, the one with the higher single-window accuracy",
+ "arms": {
+  "A": {
+   "seeds_per_fold": 3,
+   "recordings": 14202,
+   "species": 192,
+   "windows": 95205,
+   "recording_accuracy": 0.8052387237548828,
+   "recording_single_model_average": 0.7886447906494141,
+   "recording_single_models": [
+    0.7878468036651611,
+    0.7888325452804565,
+    0.7892550230026245
+   ],
+   "single_window_accuracy": 0.6928942799568176,
+   "single_window_single_model_average": 0.669478158156077,
+   "single_window_single_models": [
+    0.6644924283027649,
+    0.6701223850250244,
+    0.6738196611404419
+   ],
+   "per_species_average": 0.6783362225512256,
+   "by_source": {
+    "xenocanto": 0.6408684253692627,
+    "insectset459": 0.8677942752838135
+   },
+   "median_best_epoch": 39.0
+  },
+  "B": {
+   "seeds_per_fold": 3,
+   "recordings": 14202,
+   "species": 192,
+   "windows": 95205,
+   "recording_accuracy": 0.8010139465332031,
+   "recording_single_model_average": 0.7884335517883301,
+   "recording_single_models": [
+    0.7893958687782288,
+    0.7855231761932373,
+    0.7903816103935242
+   ],
+   "single_window_accuracy": 0.6973057985305786,
+   "single_window_single_model_average": 0.6778250336647034,
+   "single_window_single_models": [
+    0.674596905708313,
+    0.6750800609588623,
+    0.6837981343269348
+   ],
+   "per_species_average": 0.6588025979921425,
+   "by_source": {
+    "xenocanto": 0.6303958892822266,
+    "insectset459": 0.8659473061561584
+   },
+   "median_best_epoch": 43.0
+  },
+  "C": {
+   "seeds_per_fold": 3,
+   "recordings": 14202,
+   "species": 192,
+   "windows": 95205,
+   "recording_accuracy": 0.7876355648040771,
+   "recording_single_model_average": 0.7703609863917033,
+   "recording_single_models": [
+    0.7680608630180359,
+    0.7709477543830872,
+    0.7720743417739868
+   ],
+   "single_window_accuracy": 0.6845439076423645,
+   "single_window_single_model_average": 0.6635365684827169,
+   "single_window_single_models": [
+    0.6614358425140381,
+    0.6658998727798462,
+    0.6632739901542664
+   ],
+   "per_species_average": 0.6355409011739185,
+   "by_source": {
+    "xenocanto": 0.6183907985687256,
+    "insectset459": 0.8520462512969971
+   },
+   "median_best_epoch": 38.0
+  }
+ },
+ "winner": "B",
+ "winner_at_7_seeds": {
+  "seeds_per_fold": 7,
+  "recordings": 14202,
+  "species": 192,
+  "windows": 95205,
+  "recording_accuracy": 0.8067173361778259,
+  "recording_single_model_average": 0.7890035595212664,
+  "recording_single_models": [
+   0.7893958687782288,
+   0.7855231761932373,
+   0.7903816103935242,
+   0.7884805202484131,
+   0.7903816103935242,
+   0.788902997970581,
+   0.7899591326713562
+  ],
+  "single_window_accuracy": 0.7040596604347229,
+  "single_window_single_model_average": 0.6790174501282829,
+  "single_window_single_models": [
+   0.674596905708313,
+   0.6750800609588623,
+   0.6837981343269348,
+   0.6810356378555298,
+   0.6789349317550659,
+   0.6817498803138733,
+   0.6779265999794006
+  ],
+  "per_species_average": 0.6688049255861636,
+  "by_source": {
+   "xenocanto": 0.6393358707427979,
+   "insectset459": 0.8704189658164978
+  }
+ },
+ "calibration": {
+  "max_wrong": 0.03,
+  "cutoffs": {
+   "recording": {
+    "temperature": 0.8,
+    "backoff": 0.89,
+    "top1": 0.94
+   },
+   "window": {
+    "temperature": 0.9,
+    "backoff": 0.89,
+    "top1": 0.95
+   }
+  },
+  "oof_recording": {
+   "backoff": {
+    "exact": 0.6159695817490495,
+    "coarser_but_right": 0.3060836501901141,
+    "no_answer": 0.049288832558794536,
+    "wrong": 0.028657935502041966,
+    "coarser_levels": {
+     "family": 2345,
+     "order": 1271,
+     "genus": 731
+    }
+   },
+   "top1": {
+    "answered": 0.572877049446106,
+    "wrong_among_answered": 0.028392329812049866
+   },
+   "calibration": {
+    "mean_confidence": 0.8234255313873291,
+    "accuracy": 0.8067173361778259,
+    "ece": 0.023016184737747726
+   }
+  },
+  "oof_window": {
+   "backoff": {
+    "exact": 0.4643978782626963,
+    "coarser_but_right": 0.4287274828002731,
+    "no_answer": 0.07842025103723543,
+    "wrong": 0.02845438789979518,
+    "coarser_levels": {
+     "order": 16637,
+     "family": 19141,
+     "genus": 5039
+    }
+   },
+   "top1": {
+    "answered": 0.37858304381370544,
+    "wrong_among_answered": 0.02813306264579296
+   },
+   "calibration": {
+    "mean_confidence": 0.7199320793151855,
+    "accuracy": 0.7040596604347229,
+    "ece": 0.019118073439415184
+   }
+  }
+ },
+ "check_on_1285": {
+  "recordings": 1285,
+  "windows": 18813,
+  "note": "2026, recordist in training; the 149 are held back",
+  "new (winning arm)": {
+   "recording_accuracy": 0.7478598952293396,
+   "recording_at_cutoffs": {
+    "cutoffs": [
+     0.89,
+     0.94
+    ],
+    "backoff": {
+     "exact": 0.5291828793774319,
+     "coarser_but_right": 0.42412451361867703,
+     "no_answer": 0.008560311284046693,
+     "wrong": 0.03813229571984436,
+     "coarser_levels": {
+      "order": 201,
+      "genus": 77,
+      "family": 267
+     }
+    },
+    "top1": {
+     "answered": 0.4785992205142975,
+     "wrong_among_answered": 0.030894309282302856
+    },
+    "calibration": {
+     "mean_confidence": 0.7759536504745483,
+     "accuracy": 0.7478598952293396,
+     "ece": 0.04188804961505558
+    }
+   },
+   "single_window_accuracy": 0.6759687662124634,
+   "window_at_cutoffs": {
+    "cutoffs": [
+     0.89,
+     0.95
+    ],
+    "backoff": {
+     "exact": 0.41051400627225854,
+     "coarser_but_right": 0.5242119810769149,
+     "no_answer": 0.03146760218997502,
+     "wrong": 0.03380641046085154,
+     "coarser_levels": {
+      "family": 3860,
+      "order": 5233,
+      "genus": 769
+     }
+    },
+    "top1": {
+     "answered": 0.3161112070083618,
+     "wrong_among_answered": 0.031612578779459
+    }
+   }
+  },
+  "grouped (mean embeddings)": {
+   "recording_accuracy": 0.7587548494338989,
+   "recording_at_cutoffs": {
+    "cutoffs": [
+     0.81,
+     0.88
+    ],
+    "backoff": {
+     "exact": 0.6124513618677043,
+     "coarser_but_right": 0.311284046692607,
+     "no_answer": 0.005447470817120622,
+     "wrong": 0.07081712062256809,
+     "coarser_levels": {
+      "family": 216,
+      "order": 134,
+      "genus": 50
+     }
+    },
+    "top1": {
+     "answered": 0.6163424253463745,
+     "wrong_among_answered": 0.0694444477558136
+    },
+    "calibration": {
+     "mean_confidence": 0.8072279095649719,
+     "accuracy": 0.7587548494338989,
+     "ece": 0.06301601084185234
+    }
+   },
+   "single_window_accuracy": 0.6714506149291992,
+   "window_at_cutoffs": {
+    "cutoffs": [
+     0.81,
+     0.88
+    ],
+    "backoff": {
+     "exact": 0.520119066602881,
+     "coarser_but_right": 0.3729867644713762,
+     "no_answer": 0.013129219156965927,
+     "wrong": 0.0937649497687769,
+     "coarser_levels": {
+      "family": 3193,
+      "order": 3249,
+      "genus": 575
+     }
+    },
+    "top1": {
+     "answered": 0.5390421748161316,
+     "wrong_among_answered": 0.10442756861448288
+    }
+   }
+  },
+  "Perch 7.0": {
+   "recording_accuracy": 0.7509727478027344,
+   "recording_at_cutoffs": {
+    "cutoffs": [
+     0.51,
+     0.42
+    ],
+    "backoff": {
+     "exact": 0.6428015564202335,
+     "coarser_but_right": 0.2731517509727626,
+     "no_answer": 0.0,
+     "wrong": 0.0840466926070039,
+     "coarser_levels": {
+      "order": 75,
+      "family": 239,
+      "genus": 37
+     }
+    },
+    "top1": {
+     "answered": 0.7571984529495239,
+     "wrong_among_answered": 0.11819116026163101
+    },
+    "calibration": {
+     "mean_confidence": 0.6843114495277405,
+     "accuracy": 0.7509727478027344,
+     "ece": 0.06666134329156437
+    }
+   },
+   "single_window_accuracy": 0.6700153946876526,
+   "window_at_cutoffs": {
+    "cutoffs": [
+     0.51,
+     0.42
+    ],
+    "backoff": {
+     "exact": 0.5322383458246956,
+     "coarser_but_right": 0.3534789773029288,
+     "no_answer": 0.0001063094668580237,
+     "wrong": 0.11417636740551747,
+     "coarser_levels": {
+      "family": 4095,
+      "order": 2078,
+      "genus": 477
+     }
+    },
+    "top1": {
+     "answered": 0.6643810272216797,
+     "wrong_among_answered": 0.15233218669891357
+    }
+   }
+  },
+  "new vs grouped (mean embeddings)": {
+   "new_right_other_wrong": 29,
+   "other_right_new_wrong": 43,
+   "exact_mcnemar_p": 0.12491820036864003
+  },
+  "new vs Perch 7.0": {
+   "new_right_other_wrong": 41,
+   "other_right_new_wrong": 45,
+   "exact_mcnemar_p": 0.7465343822890573
+  }
+ },
+ "final": {
+  "arm": "B",
+  "seeds": [
+   42,
+   123,
+   456,
+   789,
+   2024,
+   3141,
+   5678
+  ],
+  "epochs": 40,
+  "lr": "constant 1e-3"
+ },
+ "minutes": 84.59899606704712
+}
