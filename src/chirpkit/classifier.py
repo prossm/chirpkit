@@ -229,7 +229,7 @@ class InsectClassifier:
         if self.is_initialized:
             return
 
-        model_version = "7.0" if self.backbone == "perch" else __model_version__
+        model_version = "7.x" if self.backbone == "perch" else __model_version__
         logger.info(f"🚀 Initializing ChirpKit v{__version__} (Model v{model_version}, {self.backbone} backbone)...")
 
         self.torch = DependencyManager.get_torch()
@@ -387,7 +387,9 @@ class InsectClassifier:
                     'num_models': result['num_models'],
                     'tta_rounds': result.get('tta_rounds', 0),
                     'total_species': self.n_classes
-                }
+                },
+                # Perch 7.1 on: the calibrated species cut-off and whether the top answer clears it
+                **({'calibration': result['calibration']} if result.get('calibration') else {})
             }
 
         except Exception as e:
