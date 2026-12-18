@@ -1,0 +1,39 @@
+{
+ "recordings": 300,
+ "answered": 300,
+ "top1_agree": 300,
+ "top1_agreement": 1.0,
+ "correct_vs_truth": {
+  "reference": 295,
+  "got": 295
+ },
+ "seconds_per_clip": {
+  "median": 1.470781749987509,
+  "p90": 7.691095945896821,
+  "max": 24.469304875005037
+ },
+ "disagreements": [],
+ "target": "https://staging.soundcurious.com",
+ "errors": [],
+ "note": "seconds include upload and network",
+ "label": {
+  "species_cutoff": 0.94,
+  "agree": 299,
+  "named_reference": 252,
+  "named_app": 251,
+  "confidence_abs_diff": {
+   "median": 5.397200584411621e-05,
+   "max": 0.00785750150680542
+  },
+  "label_disagreements": [
+   {
+    "path": "xenocanto/audio/XC886927_Noble_Bright_Bush-cricket_Greece.mp3",
+    "reference_conf": 0.9401,
+    "got_conf": 0.9392403364181519,
+    "got_named": false
+   }
+  ]
+ },
+ "reference_capped_at_seconds": 120,
+ "recordings_longer_than_cap": 23
+}

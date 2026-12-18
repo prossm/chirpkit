@@ -11,6 +11,10 @@ drawn with seed 42 and saved to parity_sample.csv so every target uses the same 
 
     CHIRPKIT_BACKBONE=perch python experiments/perch/parity.py local
     python experiments/perch/parity.py api --url https://<staging host> --out parity_staging.json
+
+--ensemble picks the reference ensemble directory (default models/trained/chirpkit-perch-ensemble,
+model 7.0). For a calibrated ensemble (7.1 on), the check also compares the app's label (species
+named vs "Likely") with the reference's: top score at or above the species cut-off.
 """
 import argparse
 import csv
@@ -26,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 RAW = ROOT / "data/raw"
+ENSEMBLE = ROOT / "models/trained/chirpkit-perch-ensemble"
 
 
 def sample(n=300):
@@ -74,7 +79,7 @@ def capped_reference(items, top, conf):
 def reference(items):
     import torch
     from chirpkit.perch.ensemble import PerchEnsembleClassifier
-    ens = PerchEnsembleClassifier(ROOT / "models/trained/chirpkit-perch-ensemble")
+    ens = PerchEnsembleClassifier(ENSEMBLE)
     ens.load_models()
     X = np.load(ROOT / "data/embeddings/combined_perch/X_val_embeddings.npy", mmap_mode="r")
     emb = np.stack([np.asarray(X[int(r["row"])]) for r in items])
@@ -122,7 +127,7 @@ def run_local(items, ref_emb, ref_top, ref_conf):
 
 def run_api(items, ref_top, ref_conf, url):
     import requests
-    got_top, got_conf, seconds, errors = [], [], [], []
+    got_top, got_conf, seconds, errors, got_named = [], [], [], [], []
     for it in items:
         p = RAW / it["path"]
         t = time.perf_counter()
@@ -133,13 +138,26 @@ def run_api(items, ref_top, ref_conf, url):
             c = r.json()["insect"]["classification"]
             got_top.append(c.get("species"))
             got_conf.append(c.get("confidence"))
+            got_named.append(c.get("species_confident"))
         except Exception as e:
             got_top.append(None)
             got_conf.append(None)
+            got_named.append(None)
             errors.append({"path": it["path"], "error": str(e)[:300]})
         seconds.append(time.perf_counter() - t)
-    return summarise(items, ref_top, ref_conf, got_top, got_conf, seconds,
-                     {"target": url, "errors": errors, "note": "seconds include upload and network"})
+    extra = {"target": url, "errors": errors, "note": "seconds include upload and network"}
+    cut = json.loads((ENSEMBLE / "ensemble_info.json").read_text()).get("calibration", {}).get("recording", {}).get("top1")
+    if cut is not None:
+        ref_named = [c >= cut for c in ref_conf]
+        same = [g == r_ for g, r_ in zip(got_named, ref_named)]
+        dc = [abs(g - r_) for g, r_ in zip(got_conf, ref_conf) if g is not None]
+        extra["label"] = {"species_cutoff": cut, "agree": int(sum(same)), "named_reference": int(sum(ref_named)),
+                          "named_app": int(sum(bool(g) for g in got_named)),
+                          "confidence_abs_diff": {"median": float(np.median(dc)), "max": float(np.max(dc))},
+                          "label_disagreements": [{"path": it["path"], "reference_conf": round(rc, 4), "got_conf": gc,
+                                                   "got_named": g} for it, rc, gc, g, ok in
+                                                  zip(items, ref_conf, got_conf, got_named, same) if not ok]}
+    return summarise(items, ref_top, ref_conf, got_top, got_conf, seconds, extra)
 
 
 def main():
@@ -147,7 +165,11 @@ def main():
     ap.add_argument("target", choices=["local", "api"])
     ap.add_argument("--url")
     ap.add_argument("--out")
+    ap.add_argument("--ensemble", default=str(ROOT / "models/trained/chirpkit-perch-ensemble"))
     a = ap.parse_args()
+    global ENSEMBLE
+    ENSEMBLE = Path(a.ensemble).resolve()
+    os.environ["CHIRPKIT_PERCH_ENSEMBLE_DIR"] = str(ENSEMBLE)  # the capped reference uses the same model
     items = sample()
     emb, ref_top, ref_conf = reference(items)
     n_capped = 0
