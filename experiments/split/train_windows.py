@@ -8,16 +8,20 @@ label smoothing 0.1) with ONE change: no learning-rate halving. The LR stays at 
 on the held-out fold (patience 20, at most 200 epochs) picks the epoch, and the final model trains
 for the median of those epochs at the same constant LR, so it matches its cross-validation.
 
-Arms (each epoch draws a fresh example per recording):
-  A  control: mean of all original windows (the 7.0 input), constant LR           3 seeds per fold
-  B  crops:   original windows, random crop                                        3 seeds per fold
-  C  crops + augmented: the crop comes from the augmented copy with probability 0.5 7 seeds per fold
+Arms (each epoch draws a fresh example per recording), compared at the first 3 seeds per fold each,
+as ensembles and as single-model averages, so ensemble size does not decide the winner:
+  A  control: mean of all original windows (the 7.0 input), constant LR
+  B  crops:   original windows, random crop
+  C  crops + augmented: the crop comes from the augmented copy with probability 0.5
+Winner: highest out-of-fold whole-recording accuracy (3-seed ensemble); within 0.5 points, the higher
+single-window accuracy. The winner then gets seeds 4 to 7 per fold for calibration, and the final
+7-seed model is trained from it.
   Crop: a contiguous run of windows; length 1 (a single 5-second window) with probability 1/3,
   2 to 6 windows with probability 1/3, otherwise up to 24 windows (2 minutes, the analysis cap);
   the input is the mean of the run.
 Evaluation on each held-out fold, original audio only:
   recording: mean of all windows (as 7.0 is scored), and single window: every window scored alone.
-Final model: arm C, 7 seeds, all recordings. Calibration on its out-of-fold predictions: a
+Final model: the winning arm, 7 seeds, all recordings. Calibration on its 7-seed out-of-fold predictions: a
 temperature, then cut-offs for at most 3% wrong (matched back-off and top-1), for whole recordings
 and for single windows. Checked on the 1,285 2026 recordings whose recordist is in training, next
 to the grouped model and Perch 7.0; the 149 new-recordist recordings are not scored.
@@ -168,66 +172,107 @@ def ens(ps):
     return torch.stack([p.clamp_min(1e-12).log() for p in ps]).mean(0).softmax(1)
 
 
-ARMS = {"A": 3, "B": 3, "C": 7}
+ARMS = ["A", "B", "C"]
+NCMP, NFINAL = 3, 7  # arms are compared at 3 seeds each; the winner is topped up to 7
 if QUICK:
-    ARMS, EPOCHS = {"A": 1, "B": 1, "C": 1}, 3
-res = {"recipe": "7.0 network, constant LR 1e-3 (no halving), early stopping on the held-out fold", "arms": {}}
-oof = {a: torch.zeros(n, len(classes)) for a in ARMS}
-oofw = {a: ([], []) for a in ARMS}
+    NCMP, NFINAL, EPOCHS = 1, 2, 3
+res = {"recipe": "7.0 network, constant LR 1e-3 (no halving), early stopping on the held-out fold",
+       "comparison": f"every arm at the first {NCMP} seeds per fold; ensemble and single-model averages",
+       "winner_rule": "highest out-of-fold whole-recording accuracy of the 3-seed ensemble; if two arms are "
+                      "within 0.5 points, the one with the higher single-window accuracy", "arms": {}}
+nets = defaultdict(dict)  # nets[arm][(fold, seed)]
 runs = defaultdict(list)
+folds = {}
 for f in range(K):
     tr = np.where(use & (fold != f) & (fold >= -1))[0]
     ho = np.where(use & (fold == f))[0]
     if len(ho) == 0:
         continue
-    for arm, ns in ARMS.items():
-        nets = []
-        for s in SEEDS[:ns]:
+    folds[f] = (tr, ho)
+    for arm in ARMS:
+        for s in SEEDS[:NCMP]:
             net, info = train(arm, s, tr, ho, epochs=EPOCHS)
-            nets.append(net)
+            nets[arm][(f, s)] = net
             runs[arm].append({"fold": f, "seed": s, **info})
             say(f"fold {f} arm {arm} seed {s}: best epoch {info['best_epoch']}, held-out {info['best_acc']:.1%}")
-        oof[arm][ho] = ens([leaf_probs(net, MEAN_O[ho]) for net in nets])
-        pw = [window_probs(net, ho) for net in nets]
-        oofw[arm][0].append(ens([p for p, _ in pw]))
-        oofw[arm][1].append(pw[0][1])
 
 m = torch.from_numpy((fold >= 0) & scored & use)
-for arm in ARMS:
-    po, yo = oof[arm][m], y[m]
-    pred = po.argmax(1)
+
+
+def evaluate(arm, seeds):
+    """Out-of-fold scores for an arm: the ensemble of `seeds`, and each seed's model alone."""
+    oof = torch.zeros(n, len(classes))
+    single = {s: torch.zeros(n, dtype=torch.long) for s in seeds}
+    win_ens, win_single, win_y = [], {s: [] for s in seeds}, []
+    for f, (tr, ho) in folds.items():
+        ps = [leaf_probs(nets[arm][(f, s)], MEAN_O[ho]) for s in seeds]
+        oof[ho] = ens(ps)
+        for s, p in zip(seeds, ps):
+            single[s][ho] = p.argmax(1)
+        pw = [window_probs(nets[arm][(f, s)], ho) for s in seeds]
+        win_ens.append(ens([p for p, _ in pw]))
+        for s, (p, _) in zip(seeds, pw):
+            win_single[s].append(p.argmax(1))
+        win_y.append(pw[0][1])
+    yo, pred = y[m], oof[m].argmax(1)
+    pw, yw = torch.cat(win_ens), torch.cat(win_y)
     per = defaultdict(list)
     for a_, b_ in zip(pred.tolist(), yo.tolist()):
         per[b_].append(a_ == b_)
-    pw, yw = torch.cat(oofw[arm][0]), torch.cat(oofw[arm][1])
-    res["arms"][arm] = {
-        "seeds_per_fold": ARMS[arm], "recordings": int(m.sum()), "species": len(per),
-        "recording_accuracy": float((pred == yo).float().mean()),
-        "per_species_average": float(np.mean([np.mean(v) for v in per.values()])),
-        "by_source": {s: float((oof[arm][m & torch.from_numpy(src == s)].argmax(1) == y[m & torch.from_numpy(src == s)]).float().mean())
-                      for s in ("xenocanto", "insectset459")},
-        "single_window_accuracy": float((pw.argmax(1) == yw).float().mean()), "windows": len(yw),
-        "median_best_epoch": float(np.median([r["best_epoch"] for r in runs[arm]])), "runs": runs[arm]}
-    r = res["arms"][arm]
-    say(f"arm {arm}: recording {r['recording_accuracy']:.1%} (xeno-canto {r['by_source']['xenocanto']:.1%}), "
-        f"single window {r['single_window_accuracy']:.1%}, per-species {r['per_species_average']:.1%}")
+    rec_single = [float((single[s][m] == yo).float().mean()) for s in seeds]
+    win_single_acc = [float((torch.cat(win_single[s]) == yw).float().mean()) for s in seeds]
+    return {"seeds_per_fold": len(seeds), "recordings": int(m.sum()), "species": len(per), "windows": len(yw),
+            "recording_accuracy": float((pred == yo).float().mean()),
+            "recording_single_model_average": float(np.mean(rec_single)), "recording_single_models": rec_single,
+            "single_window_accuracy": float((pw.argmax(1) == yw).float().mean()),
+            "single_window_single_model_average": float(np.mean(win_single_acc)), "single_window_single_models": win_single_acc,
+            "per_species_average": float(np.mean([np.mean(v) for v in per.values()])),
+            "by_source": {s_: float((oof[m & torch.from_numpy(src == s_)].argmax(1) == y[m & torch.from_numpy(src == s_)]).float().mean())
+                          for s_ in ("xenocanto", "insectset459")}}, oof, pw, yw
 
-# ---- final model: arm C on everything, constant LR, fixed epochs
-E = int(np.median([r["best_epoch"] for r in runs["C"]]))
+
+for arm in ARMS:
+    r, _, _, _ = evaluate(arm, SEEDS[:NCMP])
+    r["median_best_epoch"] = float(np.median([x["best_epoch"] for x in runs[arm]]))
+    res["arms"][arm] = r
+    say(f"arm {arm} ({NCMP} seeds): recording {r['recording_accuracy']:.1%} (single models {r['recording_single_model_average']:.1%}), "
+        f"single window {r['single_window_accuracy']:.1%} (single models {r['single_window_single_model_average']:.1%}), "
+        f"xeno-canto {r['by_source']['xenocanto']:.1%}, per-species {r['per_species_average']:.1%}")
+
+ranked = sorted(ARMS, key=lambda a_: -res["arms"][a_]["recording_accuracy"])
+WIN = ranked[0]
+if res["arms"][ranked[0]]["recording_accuracy"] - res["arms"][ranked[1]]["recording_accuracy"] < 0.005:
+    WIN = max(ranked[:2], key=lambda a_: res["arms"][a_]["single_window_accuracy"])
+res["winner"] = WIN
+say(f"winner: arm {WIN}; topping up to {NFINAL} seeds per fold for calibration")
+for f, (tr, ho) in folds.items():
+    for s in SEEDS[NCMP:NFINAL]:
+        net, info = train(WIN, s, tr, ho, epochs=EPOCHS)
+        nets[WIN][(f, s)] = net
+        runs[WIN].append({"fold": f, "seed": s, **info})
+        say(f"fold {f} arm {WIN} seed {s}: best epoch {info['best_epoch']}, held-out {info['best_acc']:.1%}")
+rw, oof_w, pw_w, yw_w = evaluate(WIN, SEEDS[:NFINAL])
+res["winner_at_7_seeds"] = rw
+say(f"arm {WIN} at {NFINAL} seeds: recording {rw['recording_accuracy']:.1%}, single window {rw['single_window_accuracy']:.1%}")
+
+# ---- final model: the winning arm on everything, constant LR, fixed epochs
+E = int(np.median([r["best_epoch"] for r in runs[WIN]]))
 allm = np.where(use & (fold >= -1))[0]
 OUT.mkdir(parents=True, exist_ok=True)
 finals = []
-for k, s in enumerate(SEEDS[:ARMS["C"]]):
-    net, _ = train("C", s, allm, epochs=E)
+for k, s in enumerate(SEEDS[:NFINAL]):
+    net, _ = train(WIN, s, allm, epochs=E)
     finals.append(net)
     state = {**{nm: v for nm, v in net.trunk.state_dict().items() if not nm.startswith("output.")},
              **{f"output.{nm}": v for nm, v in net.head.state_dict().items()}}
-    torch.save({"model_state_dict": state, "seed": s, "epochs": E, "lr": "constant 1e-3"}, OUT / f"ensemble_model_{k + 1}.pth")
-(OUT / "classes.json").write_text((ROOT / "models/trained/chirpkit-perch-ensemble/classes.json").read_text())
-say(f"final arm C: {len(finals)} seeds, {E} epochs at constant LR")
+    torch.save({"model_state_dict": state, "seed": s, "epochs": E, "lr": "constant 1e-3", "arm": WIN},
+               OUT / f"ensemble_model_{k + 1}.pth")
+(OUT / "classes.json").write_text(
+    (ROOT / "models/trained/chirpkit-perch-ensemble/classes.json").read_text())
+say(f"final arm {WIN}: {len(finals)} seeds, {E} epochs at constant LR")
 
 
-# ---- calibration on arm C out-of-fold predictions, cut-offs for at most 3% wrong
+# ---- calibration on the winning arm's 7-seed out-of-fold predictions, cut-offs for at most 3% wrong
 def temp(p, t):
     return (p.clamp_min(1e-12).log() / t).softmax(1)
 
@@ -274,8 +319,8 @@ def ece(p, yy, bins=15):
     return {"mean_confidence": float(c.mean()), "accuracy": float(right.mean()), "ece": e}
 
 
-po, yo = oof["C"][m], y[m]
-pw, yw = torch.cat(oofw["C"][0]), torch.cat(oofw["C"][1])
+po, yo = oof_w[m], y[m]
+pw, yw = pw_w, yw_w
 T, Tw = fit_temp(po, yo), fit_temp(pw, yw)
 cut = {"recording": {"temperature": T, "backoff": pick_backoff(temp(po, T), yo), "top1": pick_top1(temp(po, T), yo)},
        "window": {"temperature": Tw, "backoff": pick_backoff(temp(pw, Tw), yw), "top1": pick_top1(temp(pw, Tw), yw)}}
@@ -307,7 +352,7 @@ def load_ens(d):
 gi = json.loads((ROOT / "experiments/split/grouped_cv_results.json").read_text())
 c7 = json.loads((ROOT / "experiments/split/calibration_results.json").read_text())["Perch 7.0"]["validation"]
 models = {
-    "augmented + crops (new)": (lambda X: temp(ens([leaf_probs(nt, X) for nt in finals]), T),
+    "new (winning arm)": (lambda X: temp(ens([leaf_probs(nt, X) for nt in finals]), T),
                                 lambda X: temp(ens([leaf_probs(nt, X) for nt in finals]), Tw),
                                 (cut["recording"]["backoff"], cut["recording"]["top1"]), (cut["window"]["backoff"], cut["window"]["top1"])),
     "grouped (mean embeddings)": (lambda X, f=load_ens(ROOT / "models/trained/chirpkit-perch-grouped"): temp(f(X), gi["calibration"]["temperature"]),
@@ -338,15 +383,15 @@ def mcnemar(b, c):
     return 1.0 if nn_ == 0 else min(1.0, 2 * sum(comb(nn_, i) for i in range(k + 1)) / 2 ** nn_)
 
 
-new = preds["augmented + crops (new)"] == yt
+new = preds["new (winning arm)"] == yt
 for other in ("grouped (mean embeddings)", "Perch 7.0"):
     o = preds[other] == yt
     b, c = int((new & ~o).sum()), int((~new & o).sum())
     check[f"new vs {other}"] = {"new_right_other_wrong": b, "other_right_new_wrong": c, "exact_mcnemar_p": mcnemar(b, c)}
 res["check_on_1285"] = check
-res["final"] = {"arm": "C", "seeds": SEEDS[:ARMS["C"]], "epochs": E, "lr": "constant 1e-3"}
+res["final"] = {"arm": WIN, "seeds": SEEDS[:NFINAL], "epochs": E, "lr": "constant 1e-3"}
 (OUT / "ensemble_info.json").write_text(json.dumps({
-    "model_version": "7.2-augmented (experiment, not shipped)", "backbone": "perch-v2", "embedding_dim": 1536,
+    "model_version": f"7.2-arm{WIN} (experiment, not shipped)", "backbone": "perch-v2", "embedding_dim": 1536,
     "n_classes": len(classes), "num_models": len(finals), "hidden_dims": [512, 256, 128], "dropout": 0.4,
     "combine": "mean of log-softmax over models (geometric mean of probabilities)",
     "note": "the saved models give raw probabilities; apply the calibration temperature before the cut-offs",
