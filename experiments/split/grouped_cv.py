@@ -263,7 +263,10 @@ for name, p, b, t in (("grouped final, OOF cut-offs", p_new, tb, tt),
 a, b = p_new.argmax(1) == yt, p_old.argmax(1) == yt
 check["head_to_head"] = {"new_right_old_wrong": int((a & ~b).sum()), "old_right_new_wrong": int((~a & b).sum())}
 
-info = {"recipe": "7.0 (DeepMLP 1536-512-256-128-252), mean Perch embeddings, no augmentation",
+info = {"model_version": "7.1-grouped (experiment, not shipped)", "backbone": "perch-v2", "embedding_dim": 1536,
+        "n_classes": len(classes), "num_models": len(SEEDS), "hidden_dims": [512, 256, 128], "dropout": 0.4,
+        "combine": "mean of log-softmax over models (geometric mean of probabilities)",
+        "recipe": "7.0 (DeepMLP 1536-512-256-128-252), mean Perch embeddings, no augmentation",
         "final_epochs": E, "final_lr_halvings": miles, "temperature": T, "seeds": SEEDS,
         "thresholds": {"backoff_5pct_wrong": tb, "top1_95pct_right": tt}}
 (OUT / "ensemble_info.json").write_text(json.dumps(info, indent=1))

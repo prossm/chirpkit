@@ -1,0 +1,1512 @@
+{
+ "criteria": "sounds=true, quality_grade=research, created_d1=2026-01-01",
+ "species": {
+  "Acheta domesticus": {
+   "inat_taxon": "Acheta domesticus",
+   "taxon_id": 133220,
+   "observations": 45,
+   "not_in_training": 45
+  },
+  "Albarracinia zapaterii": {
+   "inat_taxon": "Albarracinia zapaterii",
+   "taxon_id": 945826,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Aleeta curvicosta": {
+   "inat_taxon": "Aleeta curvicosta",
+   "taxon_id": 338899,
+   "observations": 47,
+   "not_in_training": 47
+  },
+  "Allonemobius fasciatus": {
+   "inat_taxon": "Allonemobius fasciatus",
+   "taxon_id": 143387,
+   "observations": 12,
+   "not_in_training": 12
+  },
+  "Amblycorypha oblongifolia": {
+   "inat_taxon": "Amblycorypha oblongifolia",
+   "taxon_id": 213322,
+   "observations": 36,
+   "not_in_training": 36
+  },
+  "Amedegnatiana vicheti": {
+   "inat_taxon": "Amedegnatiana vicheti",
+   "taxon_id": 879834,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Ancistrura nigrovittata": {
+   "inat_taxon": "Ancistrura nigrovittata",
+   "taxon_id": 564010,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Andreiniimon nuptialis": {
+   "inat_taxon": "Andreiniimon nuptialis",
+   "taxon_id": 702252,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Anonconotus ghilianii": {
+   "inat_taxon": "Anonconotus ghilianii",
+   "taxon_id": 780338,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Antaxius chopardi": {
+   "inat_taxon": "Antaxius chopardi",
+   "taxon_id": 801330,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Antaxius difformis": {
+   "inat_taxon": "Antaxius difformis",
+   "taxon_id": 775352,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Antaxius hispanicus": {
+   "inat_taxon": "Antaxius hispanicus",
+   "taxon_id": 787793,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Antaxius kraussii": {
+   "inat_taxon": "Antaxius kraussii",
+   "taxon_id": 1157379,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Antaxius spinibrachius": {
+   "inat_taxon": "Antaxius spinibrachius",
+   "taxon_id": 604114,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Arunta perulata": {
+   "inat_taxon": "Arunta perulata",
+   "taxon_id": 208182,
+   "observations": 19,
+   "not_in_training": 19
+  },
+  "Atrapsalta collina": {
+   "inat_taxon": "Atrapsalta collina",
+   "taxon_id": 525676,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Atrapsalta corticina": {
+   "inat_taxon": "Atrapsalta corticina",
+   "taxon_id": 900533,
+   "observations": 24,
+   "not_in_training": 24
+  },
+  "Atrapsalta encaustica": {
+   "inat_taxon": "Atrapsalta encaustica",
+   "taxon_id": 525672,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Baetica ustulata": {
+   "inat_taxon": "Baetica ustulata",
+   "taxon_id": 95037,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Barbitistes fischeri": {
+   "inat_taxon": "Barbitistes fischeri",
+   "taxon_id": 473910,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Barbitistes obtusus": {
+   "inat_taxon": "Barbitistes obtusus",
+   "taxon_id": 116701,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Barbitistes ocskayi": {
+   "inat_taxon": "Barbitistes ocskayi",
+   "taxon_id": 447976,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Barbitistes serricauda": {
+   "inat_taxon": "Barbitistes serricauda",
+   "taxon_id": 473905,
+   "observations": 3,
+   "not_in_training": 3
+  },
+  "Barbitistes vicetinus": {
+   "inat_taxon": "Barbitistes vicetinus",
+   "taxon_id": 473912,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Barbitistes yersini": {
+   "inat_taxon": "Barbitistes yersini",
+   "taxon_id": 473909,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Bicolorana bicolor": {
+   "inat_taxon": "Bicolorana bicolor",
+   "taxon_id": 467020,
+   "observations": 15,
+   "not_in_training": 15
+  },
+  "Bradyporus dasypus": {
+   "inat_taxon": "Bradyporus dasypus",
+   "taxon_id": 475588,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Broughtonia domogledi": {
+   "inat_taxon": "Broughtonia domogledi",
+   "taxon_id": 558107,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Callicrania ramburii": {
+   "inat_taxon": "Callicrania ramburii",
+   "taxon_id": 768712,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Chorthippus apricarius": {
+   "inat_taxon": "Chorthippus apricarius",
+   "taxon_id": 496767,
+   "observations": 13,
+   "not_in_training": 13
+  },
+  "Chorthippus biguttulus": {
+   "inat_taxon": "Chorthippus biguttulus",
+   "taxon_id": 371315,
+   "observations": 68,
+   "not_in_training": 68
+  },
+  "Chorthippus brunneus": {
+   "inat_taxon": "Chorthippus brunneus",
+   "taxon_id": 127308,
+   "observations": 39,
+   "not_in_training": 39
+  },
+  "Chorthippus corsicus": {
+   "inat_taxon": "Chorthippus corsicus",
+   "taxon_id": 762490,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Chorthippus dorsatus": {
+   "inat_taxon": "Chorthippus dorsatus",
+   "taxon_id": 473189,
+   "observations": 13,
+   "not_in_training": 13
+  },
+  "Chorthippus eisentrauti": {
+   "inat_taxon": "Chorthippus eisentrauti",
+   "taxon_id": 472562,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Chorthippus jacobsi": {
+   "inat_taxon": "Chorthippus jacobsi",
+   "taxon_id": 541756,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Chorthippus miramae": {
+   "inat_taxon": "Chorthippus miramae",
+   "taxon_id": 764088,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Chorthippus mollis": {
+   "inat_taxon": "Chorthippus mollis",
+   "taxon_id": 473315,
+   "observations": 16,
+   "not_in_training": 16
+  },
+  "Chorthippus pullus": {
+   "inat_taxon": "Chorthippus pullus",
+   "taxon_id": 495457,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Chorthippus rubratibialis": {
+   "inat_taxon": "Chorthippus rubratibialis",
+   "taxon_id": 762483,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Chorthippus saulcyi": {
+   "inat_taxon": "Chorthippus saulcyi",
+   "taxon_id": 747539,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Chorthippus vagans": {
+   "inat_taxon": "Chorthippus vagans",
+   "taxon_id": 362312,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Chrysochraon dispar": {
+   "inat_taxon": "Chrysochraon dispar",
+   "taxon_id": 465461,
+   "observations": 23,
+   "not_in_training": 23
+  },
+  "Cicada barbara": {
+   "inat_taxon": "Cicada barbara",
+   "taxon_id": 362756,
+   "observations": 65,
+   "not_in_training": 65
+  },
+  "Cicada orni": {
+   "inat_taxon": "Cicada orni",
+   "taxon_id": 243961,
+   "observations": 761,
+   "not_in_training": 761
+  },
+  "Clinopsalta autumna": {
+   "inat_taxon": "Clinopsalta autumna",
+   "taxon_id": 560370,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Conocephalus conocephalus": {
+   "inat_taxon": "Conocephalus conocephalus",
+   "taxon_id": 433501,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Conocephalus dorsalis": {
+   "inat_taxon": "Conocephalus dorsalis",
+   "taxon_id": 335582,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Conocephalus fuscus": {
+   "inat_taxon": "Conocephalus fuscus",
+   "taxon_id": 466317,
+   "observations": 7,
+   "not_in_training": 7
+  },
+  "Corsteropleurus chopardi": {
+   "inat_taxon": "Corsteropleurus chopardi",
+   "taxon_id": 1425320,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Cryptotympana atrata": {
+   "inat_taxon": "Cryptotympana atrata",
+   "taxon_id": 319989,
+   "observations": 41,
+   "not_in_training": 41
+  },
+  "Cryptotympana facialis": {
+   "inat_taxon": "Cryptotympana facialis",
+   "taxon_id": 85409,
+   "observations": 25,
+   "not_in_training": 25
+  },
+  "Cryptotympana takasagona": {
+   "inat_taxon": "Cryptotympana takasagona",
+   "taxon_id": 710713,
+   "observations": 26,
+   "not_in_training": 26
+  },
+  "Ctenodecticus granatensis": {
+   "inat_taxon": "Ctenodecticus granatensis",
+   "taxon_id": 1578877,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Ctenodecticus lusitanicus": {
+   "inat_taxon": "Ctenodecticus lusitanicus",
+   "taxon_id": 520839,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Ctenodecticus masferreri": {
+   "inat_taxon": "Ctenodecticus masferreri",
+   "taxon_id": 1505220,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Ctenodecticus thymi": {
+   "inat_taxon": "Ctenodecticus thymi",
+   "taxon_id": 1578876,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Cyclochila australasiae": {
+   "inat_taxon": "Cyclochila australasiae",
+   "taxon_id": 205176,
+   "observations": 32,
+   "not_in_training": 32
+  },
+  "Cystosoma saundersii": {
+   "inat_taxon": "Cystosoma saundersii",
+   "taxon_id": 338901,
+   "observations": 37,
+   "not_in_training": 37
+  },
+  "Decticus albifrons": {
+   "inat_taxon": "Decticus albifrons",
+   "taxon_id": 127182,
+   "observations": 39,
+   "not_in_training": 39
+  },
+  "Decticus loudoni": {
+   "inat_taxon": "Decticus loudoni",
+   "taxon_id": 1097315,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Decticus verrucivorus": {
+   "inat_taxon": "Decticus verrucivorus",
+   "taxon_id": 147950,
+   "observations": 24,
+   "not_in_training": 24
+  },
+  "Ducetia japonica": {
+   "inat_taxon": "Ducetia japonica",
+   "taxon_id": 499194,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Ephippiger diurnus": {
+   "inat_taxon": "Ephippiger diurnus",
+   "taxon_id": 424371,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Ephippiger terrestris": {
+   "inat_taxon": "Ephippiger terrestris",
+   "taxon_id": 203146,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Ephippigerida areolaria": {
+   "inat_taxon": "Ephippigerida areolaria",
+   "taxon_id": 541091,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Euchorthippus chopardi": {
+   "inat_taxon": "Euchorthippus chopardi",
+   "taxon_id": 746416,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Euchorthippus declivus": {
+   "inat_taxon": "Euchorthippus declivus",
+   "taxon_id": 338535,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Eumodicogryllus bordigalensis": {
+   "inat_taxon": "Eumodicogryllus bordigalensis",
+   "taxon_id": 505000,
+   "observations": 135,
+   "not_in_training": 135
+  },
+  "Eunemobius carolinus": {
+   "inat_taxon": "Eunemobius carolinus",
+   "taxon_id": 146891,
+   "observations": 46,
+   "not_in_training": 46
+  },
+  "Eupholidoptera forcipata": {
+   "inat_taxon": "Eupholidoptera forcipata",
+   "taxon_id": 878326,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Eupholidoptera garganica": {
+   "inat_taxon": "Eupholidoptera garganica",
+   "taxon_id": 567703,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Eupholidoptera latens": {
+   "inat_taxon": "Eupholidoptera latens",
+   "taxon_id": 878330,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Eupholidoptera megastyla": {
+   "inat_taxon": "Eupholidoptera megastyla",
+   "taxon_id": 567701,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Eupholidoptera schmidti": {
+   "inat_taxon": "Eupholidoptera schmidti",
+   "taxon_id": 509455,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Galanga labeculata": {
+   "inat_taxon": "Galanga labeculata",
+   "taxon_id": 473989,
+   "observations": 23,
+   "not_in_training": 23
+  },
+  "Gampsocleis glabra": {
+   "inat_taxon": "Gampsocleis glabra",
+   "taxon_id": 433701,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Gomphocerippus rufus": {
+   "inat_taxon": "Gomphocerippus rufus",
+   "taxon_id": 117313,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Graptopsaltria nigrofuscata": {
+   "inat_taxon": "Graptopsaltria nigrofuscata",
+   "taxon_id": 325363,
+   "observations": 41,
+   "not_in_training": 41
+  },
+  "Gryllodes sigillatus": {
+   "inat_taxon": "Gryllodes sigillatus",
+   "taxon_id": 154340,
+   "observations": 35,
+   "not_in_training": 35
+  },
+  "Gryllotalpa africana": {
+   "inat_taxon": "Gryllotalpa africana",
+   "taxon_id": 354713,
+   "observations": 3,
+   "not_in_training": 3
+  },
+  "Gryllotalpa gryllotalpa": {
+   "inat_taxon": "Gryllotalpa gryllotalpa",
+   "taxon_id": 71219,
+   "observations": 53,
+   "not_in_training": 53
+  },
+  "Gryllotalpa vineae": {
+   "inat_taxon": "Gryllotalpa vineae",
+   "taxon_id": 503713,
+   "observations": 26,
+   "not_in_training": 26
+  },
+  "Gryllus bimaculatus": {
+   "inat_taxon": "Gryllus bimaculatus",
+   "taxon_id": 71247,
+   "observations": 57,
+   "not_in_training": 57
+  },
+  "Gryllus campestris": {
+   "inat_taxon": "Gryllus campestris",
+   "taxon_id": 71248,
+   "observations": 324,
+   "not_in_training": 324
+  },
+  "Gryllus firmus": {
+   "inat_taxon": "Gryllus firmus",
+   "taxon_id": 322925,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Gryllus multipulsator": {
+   "inat_taxon": "Gryllus multipulsator",
+   "taxon_id": 322924,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Gryllus pennsylvanicus": {
+   "inat_taxon": "Gryllus pennsylvanicus",
+   "taxon_id": 122193,
+   "observations": 54,
+   "not_in_training": 54
+  },
+  "Gryllus rubens": {
+   "inat_taxon": "Gryllus rubens",
+   "taxon_id": 322913,
+   "observations": 20,
+   "not_in_training": 20
+  },
+  "Gryllus veletis": {
+   "inat_taxon": "Gryllus veletis",
+   "taxon_id": 129135,
+   "observations": 20,
+   "not_in_training": 20
+  },
+  "Haemopsalta rubea": {
+   "inat_taxon": "Haemopsalta rubea",
+   "taxon_id": 560373,
+   "observations": 16,
+   "not_in_training": 16
+  },
+  "Hapithus saltator": {
+   "inat_taxon": "Hapithus saltator",
+   "taxon_id": 780312,
+   "observations": 156,
+   "not_in_training": 156
+  },
+  "Henicopsaltria eydouxii": {
+   "inat_taxon": "Henicopsaltria eydouxii",
+   "taxon_id": 208183,
+   "observations": 27,
+   "not_in_training": 27
+  },
+  "Homoeoxipha lycoides": {
+   "inat_taxon": "Homoeoxipha lycoides",
+   "taxon_id": 467657,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Hyalessa maculaticollis": {
+   "inat_taxon": "Hyalessa maculaticollis",
+   "taxon_id": 359390,
+   "observations": 110,
+   "not_in_training": 110
+  },
+  "Isophya clara": {
+   "inat_taxon": "Isophya clara",
+   "taxon_id": 433832,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Isophya hospodar": {
+   "inat_taxon": "Isophya hospodar",
+   "taxon_id": 879847,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Isophya lemnotica": {
+   "inat_taxon": "Isophya lemnotica",
+   "taxon_id": 188683,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Isophya modestior": {
+   "inat_taxon": "Isophya modestior",
+   "taxon_id": 555653,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Isophya obtusa": {
+   "inat_taxon": "Isophya obtusa",
+   "taxon_id": 433835,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Isophya pyrenaea": {
+   "inat_taxon": "Isophya pyrenaea",
+   "taxon_id": 737700,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Leptophyes laticauda": {
+   "inat_taxon": "Leptophyes laticauda",
+   "taxon_id": 468232,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Leptophyes punctatissima": {
+   "inat_taxon": "Leptophyes punctatissima",
+   "taxon_id": 131035,
+   "observations": 12,
+   "not_in_training": 12
+  },
+  "Loxoblemmus equestris": {
+   "inat_taxon": "Loxoblemmus equestris",
+   "taxon_id": 564678,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Lyristes plebejus": {
+   "inat_taxon": "Lyristes plebejus",
+   "taxon_id": 361905,
+   "observations": 98,
+   "not_in_training": 98
+  },
+  "Magicicada septendecim": {
+   "inat_taxon": "Magicicada septendecim",
+   "taxon_id": 105098,
+   "observations": 14,
+   "not_in_training": 14
+  },
+  "Magicicada septendecula": {
+   "inat_taxon": "Magicicada septendecula",
+   "taxon_id": 105099,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Magicicada tredecassini": {
+   "inat_taxon": "Magicicada tredecassini",
+   "taxon_id": 244334,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Magicicada tredecim": {
+   "inat_taxon": "Magicicada tredecim",
+   "taxon_id": 83853,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Mecopoda elongata": {
+   "inat_taxon": "Mecopoda elongata",
+   "taxon_id": 366231,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Megatibicen pronotalis": {
+   "inat_taxon": "Megatibicen pronotalis",
+   "taxon_id": 740041,
+   "observations": 27,
+   "not_in_training": 27
+  },
+  "Meimuna opalifera": {
+   "inat_taxon": "Sinfonia opalifera",
+   "taxon_id": 1650286,
+   "observations": 159,
+   "not_in_training": 159
+  },
+  "Melanogryllus desertus": {
+   "inat_taxon": "Melanogryllus desertus",
+   "taxon_id": 507377,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Metaplastes ornatus": {
+   "inat_taxon": "Metaplastes ornatus",
+   "taxon_id": 565132,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Metaplastes pulchripennis": {
+   "inat_taxon": "Metaplastes pulchripennis",
+   "taxon_id": 470604,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Metrioptera brachyptera": {
+   "inat_taxon": "Metrioptera brachyptera",
+   "taxon_id": 154672,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Metrioptera buyssoni": {
+   "inat_taxon": "Metrioptera buyssoni",
+   "taxon_id": 879851,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Metrioptera saussuriana": {
+   "inat_taxon": "Metrioptera saussuriana",
+   "taxon_id": 504179,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Microcentrum retinerve": {
+   "inat_taxon": "Microcentrum retinerve",
+   "taxon_id": 48122,
+   "observations": 34,
+   "not_in_training": 34
+  },
+  "Microcentrum rhombifolium": {
+   "inat_taxon": "Microcentrum rhombifolium",
+   "taxon_id": 84752,
+   "observations": 142,
+   "not_in_training": 142
+  },
+  "Myopsalta mackinlayi": {
+   "inat_taxon": "Myopsalta mackinlayi",
+   "taxon_id": 569702,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Natula averni": {
+   "inat_taxon": "Natula averni",
+   "taxon_id": 520845,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Nemobius sylvestris": {
+   "inat_taxon": "Nemobius sylvestris",
+   "taxon_id": 362296,
+   "observations": 43,
+   "not_in_training": 43
+  },
+  "Neocallicrania miegii": {
+   "inat_taxon": "Neocallicrania miegii",
+   "taxon_id": 559471,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Neocicada hieroglyphica": {
+   "inat_taxon": "Neocicada hieroglyphica",
+   "taxon_id": 244017,
+   "observations": 58,
+   "not_in_training": 58
+  },
+  "Neoconocephalus bivocatus": {
+   "inat_taxon": "Neoconocephalus bivocatus",
+   "taxon_id": 225597,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Neoconocephalus ensiger": {
+   "inat_taxon": "Neoconocephalus ensiger",
+   "taxon_id": 225598,
+   "observations": 65,
+   "not_in_training": 65
+  },
+  "Neoconocephalus nebrascensis": {
+   "inat_taxon": "Neoconocephalus nebrascensis",
+   "taxon_id": 225601,
+   "observations": 93,
+   "not_in_training": 93
+  },
+  "Neoconocephalus retusus": {
+   "inat_taxon": "Neoconocephalus retusus",
+   "taxon_id": 225602,
+   "observations": 22,
+   "not_in_training": 22
+  },
+  "Neoconocephalus triops": {
+   "inat_taxon": "Neoconocephalus triops",
+   "taxon_id": 225604,
+   "observations": 18,
+   "not_in_training": 18
+  },
+  "Neocurtilla hexadactyla": {
+   "inat_taxon": "Neocurtilla hexadactyla",
+   "taxon_id": 225607,
+   "observations": 115,
+   "not_in_training": 115
+  },
+  "Neotibicen canicularis": {
+   "inat_taxon": "Neotibicen canicularis",
+   "taxon_id": 469238,
+   "observations": 77,
+   "not_in_training": 77
+  },
+  "Neotibicen davisi": {
+   "inat_taxon": "Neotibicen davisi",
+   "taxon_id": 469243,
+   "observations": 11,
+   "not_in_training": 11
+  },
+  "Neotibicen linnei": {
+   "inat_taxon": "Neotibicen linnei",
+   "taxon_id": 469257,
+   "observations": 44,
+   "not_in_training": 44
+  },
+  "Neotibicen lyricen": {
+   "inat_taxon": "Neotibicen lyricen",
+   "taxon_id": 469259,
+   "observations": 51,
+   "not_in_training": 51
+  },
+  "Neotibicen pruinosus": {
+   "inat_taxon": "Neotibicen pruinosus",
+   "taxon_id": 469268,
+   "observations": 174,
+   "not_in_training": 174
+  },
+  "Neotibicen robinsonianus": {
+   "inat_taxon": "Neotibicen robinsonianus",
+   "taxon_id": 469274,
+   "observations": 158,
+   "not_in_training": 158
+  },
+  "Neotibicen superbus": {
+   "inat_taxon": "Neotibicen superbus",
+   "taxon_id": 469277,
+   "observations": 44,
+   "not_in_training": 44
+  },
+  "Neotibicen tibicen": {
+   "inat_taxon": "Neotibicen tibicen",
+   "taxon_id": 469282,
+   "observations": 122,
+   "not_in_training": 122
+  },
+  "Odontura aspericauda": {
+   "inat_taxon": "Odonturella aspericauda",
+   "taxon_id": 1684958,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Odontura calaritana": {
+   "inat_taxon": "Odontura calaritana",
+   "taxon_id": 893226,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Odontura macphersoni": {
+   "inat_taxon": "Odonturella macphersoni",
+   "taxon_id": 1684960,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Oecanthus dulcisonans": {
+   "inat_taxon": "Oecanthus dulcisonans",
+   "taxon_id": 553754,
+   "observations": 40,
+   "not_in_training": 40
+  },
+  "Oecanthus fultoni": {
+   "inat_taxon": "Oecanthus fultoni",
+   "taxon_id": 130356,
+   "observations": 78,
+   "not_in_training": 78
+  },
+  "Oecanthus latipennis": {
+   "inat_taxon": "Oecanthus latipennis",
+   "taxon_id": 129233,
+   "observations": 31,
+   "not_in_training": 31
+  },
+  "Oecanthus nigricornis": {
+   "inat_taxon": "Oecanthus nigricornis",
+   "taxon_id": 154605,
+   "observations": 6,
+   "not_in_training": 6
+  },
+  "Oecanthus pellucens": {
+   "inat_taxon": "Oecanthus pellucens",
+   "taxon_id": 332307,
+   "observations": 462,
+   "not_in_training": 462
+  },
+  "Oecanthus rileyi": {
+   "inat_taxon": "Oecanthus rileyi",
+   "taxon_id": 153455,
+   "observations": 36,
+   "not_in_training": 36
+  },
+  "Oecanthus rufescens": {
+   "inat_taxon": "Oecanthus rufescens",
+   "taxon_id": 633786,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Omocestus antigai": {
+   "inat_taxon": "Omocestus antigai",
+   "taxon_id": 764324,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Omocestus bolivari": {
+   "inat_taxon": "Omocestus bolivari",
+   "taxon_id": 764325,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Omocestus rufipes": {
+   "inat_taxon": "Omocestus rufipes",
+   "taxon_id": 362311,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Omocestus viridulus": {
+   "inat_taxon": "Omocestus viridulus",
+   "taxon_id": 132419,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Orchelimum nigripes": {
+   "inat_taxon": "Orchelimum nigripes",
+   "taxon_id": 143151,
+   "observations": 59,
+   "not_in_training": 59
+  },
+  "Palapsalta circumdata": {
+   "inat_taxon": "Palapsalta circumdata",
+   "taxon_id": 487743,
+   "observations": 9,
+   "not_in_training": 9
+  },
+  "Pauropsalta mneme": {
+   "inat_taxon": "Pauropsalta mneme",
+   "taxon_id": 424999,
+   "observations": 25,
+   "not_in_training": 25
+  },
+  "Phaneroptera falcata": {
+   "inat_taxon": "Phaneroptera falcata",
+   "taxon_id": 141737,
+   "observations": 7,
+   "not_in_training": 7
+  },
+  "Phaneroptera nana": {
+   "inat_taxon": "Phaneroptera nana",
+   "taxon_id": 132070,
+   "observations": 12,
+   "not_in_training": 12
+  },
+  "Phaneroptera sparsa": {
+   "inat_taxon": "Phaneroptera sparsa",
+   "taxon_id": 434250,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Pholidoptera aptera": {
+   "inat_taxon": "Pholidoptera aptera",
+   "taxon_id": 332407,
+   "observations": 20,
+   "not_in_training": 20
+  },
+  "Pholidoptera fallax": {
+   "inat_taxon": "Pholidoptera fallax",
+   "taxon_id": 448030,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Pholidoptera griseoaptera": {
+   "inat_taxon": "Pholidoptera griseoaptera",
+   "taxon_id": 55359,
+   "observations": 38,
+   "not_in_training": 38
+  },
+  "Platycleis affinis": {
+   "inat_taxon": "Platycleis affinis",
+   "taxon_id": 325322,
+   "observations": 3,
+   "not_in_training": 3
+  },
+  "Platycleis albopunctata": {
+   "inat_taxon": "Platycleis albopunctata",
+   "taxon_id": 362293,
+   "observations": 3,
+   "not_in_training": 3
+  },
+  "Platycleis intermedia": {
+   "inat_taxon": "Platycleis intermedia",
+   "taxon_id": 513856,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Platypedia minor": {
+   "inat_taxon": "Platypedia minor",
+   "taxon_id": 356418,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Platypleura kaempferi": {
+   "inat_taxon": "Planopleura kaempferi",
+   "taxon_id": 1594925,
+   "observations": 53,
+   "not_in_training": 53
+  },
+  "Poecilimon affinis": {
+   "inat_taxon": "Poecilimon affinis",
+   "taxon_id": 434260,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon amissus": {
+   "inat_taxon": "Poecilimon amissus",
+   "taxon_id": 434261,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon artedentatus": {
+   "inat_taxon": "Poecilimon artedentatus",
+   "taxon_id": 188712,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon chopardi": {
+   "inat_taxon": "Poecilimon chopardi",
+   "taxon_id": 1105585,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon ebneri": {
+   "inat_taxon": "Poecilimon ebneri",
+   "taxon_id": 434264,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon elegans": {
+   "inat_taxon": "Poecilimon elegans",
+   "taxon_id": 911723,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon fussii": {
+   "inat_taxon": "Poecilimon fussii",
+   "taxon_id": 776481,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon hamatus": {
+   "inat_taxon": "Poecilimon hamatus",
+   "taxon_id": 434268,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon hoelzeli": {
+   "inat_taxon": "Poecilimon hoelzeli",
+   "taxon_id": 188718,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon jonicus": {
+   "inat_taxon": "Poecilimon jonicus",
+   "taxon_id": 155414,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon laevissimus": {
+   "inat_taxon": "Poecilimon laevissimus",
+   "taxon_id": 603477,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon macedonicus": {
+   "inat_taxon": "Poecilimon macedonicus",
+   "taxon_id": 564005,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon nobilis": {
+   "inat_taxon": "Poecilimon nobilis",
+   "taxon_id": 434271,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon obesus": {
+   "inat_taxon": "Poecilimon obesus",
+   "taxon_id": 434272,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon orbelicus": {
+   "inat_taxon": "Poecilimon orbelicus",
+   "taxon_id": 1112271,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon ornatus": {
+   "inat_taxon": "Poecilimon ornatus",
+   "taxon_id": 511093,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon paros": {
+   "inat_taxon": "Poecilimon paros",
+   "taxon_id": 434273,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon propinquus": {
+   "inat_taxon": "Poecilimon propinquus",
+   "taxon_id": 782232,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon pseudornatus": {
+   "inat_taxon": "Poecilimon pseudornatus",
+   "taxon_id": 776483,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon sanctipauli": {
+   "inat_taxon": "Poecilimon sanctipauli",
+   "taxon_id": 434274,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon thessalicus": {
+   "inat_taxon": "Poecilimon thessalicus",
+   "taxon_id": 794235,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon thoracicus": {
+   "inat_taxon": "Poecilimon thoracicus",
+   "taxon_id": 461125,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon werneri": {
+   "inat_taxon": "Poecilimon werneri",
+   "taxon_id": 1149408,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon zimmeri": {
+   "inat_taxon": "Poecilimon zimmeri",
+   "taxon_id": 714502,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Poecilimon zwicki": {
+   "inat_taxon": "Poecilimon zwicki",
+   "taxon_id": 1155680,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Polysarcus denticauda": {
+   "inat_taxon": "Polysarcus denticauda",
+   "taxon_id": 470754,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Polysarcus scutatus": {
+   "inat_taxon": "Polysarcus scutatus",
+   "taxon_id": 434278,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Popplepsalta aeroides": {
+   "inat_taxon": "Popplepsalta aeroides",
+   "taxon_id": 525679,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Popplepsalta notialis": {
+   "inat_taxon": "Popplepsalta notialis",
+   "taxon_id": 525673,
+   "observations": 15,
+   "not_in_training": 15
+  },
+  "Psaltoda claripennis": {
+   "inat_taxon": "Psaltoda claripennis",
+   "taxon_id": 207999,
+   "observations": 9,
+   "not_in_training": 9
+  },
+  "Psaltoda harrisii": {
+   "inat_taxon": "Psaltoda harrisii",
+   "taxon_id": 208008,
+   "observations": 37,
+   "not_in_training": 37
+  },
+  "Psaltoda moerens": {
+   "inat_taxon": "Psaltoda moerens",
+   "taxon_id": 208010,
+   "observations": 42,
+   "not_in_training": 42
+  },
+  "Psaltoda plaga": {
+   "inat_taxon": "Psaltoda plaga",
+   "taxon_id": 208003,
+   "observations": 95,
+   "not_in_training": 95
+  },
+  "Pseudochorthippus parallelus": {
+   "inat_taxon": "Pseudochorthippus parallelus",
+   "taxon_id": 501625,
+   "observations": 37,
+   "not_in_training": 37
+  },
+  "Pterolepis cordubensis": {
+   "inat_taxon": "Pterolepis cordubensis",
+   "taxon_id": 1305838,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Pteronemobius heydenii": {
+   "inat_taxon": "Pteronemobius heydenii",
+   "taxon_id": 468533,
+   "observations": 51,
+   "not_in_training": 51
+  },
+  "Pteronemobius lineolatus": {
+   "inat_taxon": "Pteronemobius lineolatus",
+   "taxon_id": 466984,
+   "observations": 4,
+   "not_in_training": 4
+  },
+  "Pterophylla camellifolia": {
+   "inat_taxon": "Pterophylla camellifolia",
+   "taxon_id": 118951,
+   "observations": 970,
+   "not_in_training": 970
+  },
+  "Pycnogaster jugicola": {
+   "inat_taxon": "Pycnogaster jugicola",
+   "taxon_id": 131033,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Quesada gigas": {
+   "inat_taxon": "Quesada gigas",
+   "taxon_id": 244024,
+   "observations": 21,
+   "not_in_training": 21
+  },
+  "Rhacocleis corsicana": {
+   "inat_taxon": "Rhacocleis corsicana",
+   "taxon_id": 1560109,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Rhacocleis distinguenda": {
+   "inat_taxon": "Rhacocleis distinguenda",
+   "taxon_id": 878339,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Rhacocleis germanica": {
+   "inat_taxon": "Rhacocleis germanica",
+   "taxon_id": 503132,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Rhacocleis poneli": {
+   "inat_taxon": "Rhacocleis poneli",
+   "taxon_id": 570788,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Roeseliana roeselii": {
+   "inat_taxon": "Roeseliana roeselii",
+   "taxon_id": 458944,
+   "observations": 84,
+   "not_in_training": 84
+  },
+  "Ruspolia nitidula": {
+   "inat_taxon": "Ruspolia nitidula",
+   "taxon_id": 362292,
+   "observations": 41,
+   "not_in_training": 41
+  },
+  "Saga hellenica": {
+   "inat_taxon": "Saga hellenica",
+   "taxon_id": 464129,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Sepiana sepium": {
+   "inat_taxon": "Sepiana sepium",
+   "taxon_id": 780476,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Sorapagus catalaunicus": {
+   "inat_taxon": "Sorapagus catalaunicus",
+   "taxon_id": 746844,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Stauroderus scalaris": {
+   "inat_taxon": "Stauroderus scalaris",
+   "taxon_id": 116703,
+   "observations": 2,
+   "not_in_training": 2
+  },
+  "Stenobothrus grammicus": {
+   "inat_taxon": "Stenobothrus grammicus",
+   "taxon_id": 520870,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Stenobothrus lineatus": {
+   "inat_taxon": "Stenobothrus lineatus",
+   "taxon_id": 362307,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Stenobothrus rubicundulus": {
+   "inat_taxon": "Stenobothrus rubicundulus",
+   "taxon_id": 471387,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Stenobothrus stigmaticus": {
+   "inat_taxon": "Stenobothrus stigmaticus",
+   "taxon_id": 362309,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Steropleurus flavovittatus": {
+   "inat_taxon": "Steropleurus flavovittatus",
+   "taxon_id": 1578854,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Stethophyma grossum": {
+   "inat_taxon": "Stethophyma grossum",
+   "taxon_id": 57444,
+   "observations": 7,
+   "not_in_training": 7
+  },
+  "Svercus palmetorum": {
+   "inat_taxon": "Svercus palmetorum",
+   "taxon_id": 520869,
+   "observations": 14,
+   "not_in_training": 14
+  },
+  "Synephippius obvius": {
+   "inat_taxon": "Synephippius obvius",
+   "taxon_id": 1320224,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Tamasa tristigma": {
+   "inat_taxon": "Tamasa tristigma",
+   "taxon_id": 208193,
+   "observations": 25,
+   "not_in_training": 25
+  },
+  "Teleogryllus commodus": {
+   "inat_taxon": "Teleogryllus commodus",
+   "taxon_id": 397920,
+   "observations": 22,
+   "not_in_training": 22
+  },
+  "Teleogryllus oceanicus": {
+   "inat_taxon": "Teleogryllus oceanicus",
+   "taxon_id": 903834,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Telmapsalta hackeri": {
+   "inat_taxon": "Telmapsalta hackeri",
+   "taxon_id": 626859,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Tessellana lagrecai": {
+   "inat_taxon": "Tessellana lagrecai",
+   "taxon_id": 878343,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Tettigettalna argentata": {
+   "inat_taxon": "Tettigettalna argentata",
+   "taxon_id": 894951,
+   "observations": 41,
+   "not_in_training": 41
+  },
+  "Tettigettalna josei": {
+   "inat_taxon": "Tettigettalna josei",
+   "taxon_id": 894952,
+   "observations": 5,
+   "not_in_training": 5
+  },
+  "Tettigonia cantans": {
+   "inat_taxon": "Tettigonia cantans",
+   "taxon_id": 423693,
+   "observations": 117,
+   "not_in_training": 117
+  },
+  "Tettigonia hispanica": {
+   "inat_taxon": "Tettigonia hispanica",
+   "taxon_id": 1257904,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Tettigonia longispina": {
+   "inat_taxon": "Tettigonia longispina",
+   "taxon_id": 879829,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Tettigonia silana": {
+   "inat_taxon": "Tettigonia silana",
+   "taxon_id": 1191220,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Tettigonia viridissima": {
+   "inat_taxon": "Tettigonia viridissima",
+   "taxon_id": 133250,
+   "observations": 158,
+   "not_in_training": 158
+  },
+  "Thopha saccata": {
+   "inat_taxon": "Thopha saccata",
+   "taxon_id": 208179,
+   "observations": 9,
+   "not_in_training": 9
+  },
+  "Thyreonotus bidens": {
+   "inat_taxon": "Thyreonotus bidens",
+   "taxon_id": 466381,
+   "observations": 1,
+   "not_in_training": 1
+  },
+  "Tylopsis lilifolia": {
+   "inat_taxon": "Tylopsis lilifolia",
+   "taxon_id": 465258,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Uromenus elegans": {
+   "inat_taxon": "Uromenus elegans",
+   "taxon_id": 534465,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Uromenus rugosicollis": {
+   "inat_taxon": "Uromenus rugosicollis",
+   "taxon_id": 541105,
+   "observations": 23,
+   "not_in_training": 23
+  },
+  "Velarifictorus micado": {
+   "inat_taxon": "Velarifictorus micado",
+   "taxon_id": 146737,
+   "observations": 94,
+   "not_in_training": 94
+  },
+  "Vichetia oblongicollis": {
+   "inat_taxon": "Vichetia oblongicollis",
+   "taxon_id": 702259,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Yersinella beybienkoi": {
+   "inat_taxon": "Yersinella beybienkoi",
+   "taxon_id": 883998,
+   "observations": 0,
+   "not_in_training": 0
+  },
+  "Yersinella raymondii": {
+   "inat_taxon": "Yersinella raymondii",
+   "taxon_id": 465006,
+   "observations": 8,
+   "not_in_training": 8
+  },
+  "Yoyetta celis": {
+   "inat_taxon": "Yoyetta celis",
+   "taxon_id": 473975,
+   "observations": 74,
+   "not_in_training": 74
+  },
+  "Yoyetta cumberlandi": {
+   "inat_taxon": "Yoyetta cumberlandi",
+   "taxon_id": 473983,
+   "observations": 3,
+   "not_in_training": 3
+  },
+  "Yoyetta repetens": {
+   "inat_taxon": "Yoyetta repetens",
+   "taxon_id": 473977,
+   "observations": 16,
+   "not_in_training": 16
+  },
+  "Zeuneriana abbreviata": {
+   "inat_taxon": "Zeuneriana abbreviata",
+   "taxon_id": 505642,
+   "observations": 2,
+   "not_in_training": 2
+  }
+ },
+ "unresolved": [
+  "Magicicada cassini",
+  "Pomponia yayeyamana"
+ ],
+ "total_not_in_training": 7210,
+ "species_with_any": 158,
+ "species_with_5_or_more": 110
+}
