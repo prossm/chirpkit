@@ -1,0 +1,131 @@
+{
+ "recordings": 300,
+ "answered": 295,
+ "top1_agree": 295,
+ "top1_agreement": 0.9833333333333333,
+ "correct_vs_truth": {
+  "reference": 295,
+  "got": 291
+ },
+ "seconds_per_clip": {
+  "median": 1.387515833019279,
+  "p90": 7.04154825041187,
+  "max": 16.53638500001398
+ },
+ "disagreements": [
+  {
+   "path": "xenocanto/audio/XC854233_Hidden_Marbled_Bush-cricket_Greece.mp3",
+   "truth": "Eupholidoptera latens",
+   "reference": "Eupholidoptera latens",
+   "reference_conf": 0.988,
+   "got": null,
+   "got_conf": null
+  },
+  {
+   "path": "xenocanto/audio/XC854201_Southern_Saw-tailed_Bush-cricket_France.mp3",
+   "truth": "Barbitistes fischeri",
+   "reference": "Barbitistes fischeri",
+   "reference_conf": 0.732,
+   "got": null,
+   "got_conf": null
+  },
+  {
+   "path": "xenocanto/audio/XC907542_Great_Green_Bush-cricket_Greece.mp3",
+   "truth": "Tettigonia viridissima",
+   "reference": "Tettigonia viridissima",
+   "reference_conf": 0.979,
+   "got": null,
+   "got_conf": null
+  },
+  {
+   "path": "xenocanto/audio/XC865479_Eisentraut's_Bow-winged_Grasshopper_Switzerland.mp3",
+   "truth": "Chorthippus eisentrauti",
+   "reference": "Chorthippus eisentrauti",
+   "reference_conf": 0.874,
+   "got": null,
+   "got_conf": null
+  },
+  {
+   "path": "xenocanto/audio/XC853872_Exposed_Saddle_Bush-cricket_Spain.mp3",
+   "truth": "Synephippius obvius",
+   "reference": "Conocephalus fuscus",
+   "reference_conf": 0.2,
+   "got": null,
+   "got_conf": null
+  }
+ ],
+ "target": "https://www.soundcurious.com",
+ "errors": [
+  {
+   "path": "xenocanto/audio/XC854233_Hidden_Marbled_Bush-cricket_Greece.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))"
+  },
+  {
+   "path": "xenocanto/audio/XC854201_Southern_Saw-tailed_Bush-cricket_France.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))"
+  },
+  {
+   "path": "xenocanto/audio/XC907542_Great_Green_Bush-cricket_Greece.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))"
+  },
+  {
+   "path": "xenocanto/audio/XC865479_Eisentraut's_Bow-winged_Grasshopper_Switzerland.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))"
+  },
+  {
+   "path": "xenocanto/audio/XC853872_Exposed_Saddle_Bush-cricket_Spain.mp3",
+   "error": "HTTPSConnectionPool(host='www.soundcurious.com', port=443): Max retries exceeded with url: /api/classify (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2427)')))"
+  }
+ ],
+ "note": "seconds include upload and network",
+ "label": {
+  "species_cutoff": 0.94,
+  "agree": 294,
+  "named_reference": 252,
+  "named_app": 249,
+  "confidence_abs_diff": {
+   "median": 5.441904067993164e-05,
+   "max": 0.00785750150680542
+  },
+  "label_disagreements": [
+   {
+    "path": "xenocanto/audio/XC854233_Hidden_Marbled_Bush-cricket_Greece.mp3",
+    "reference_conf": 0.9878,
+    "got_conf": null,
+    "got_named": null
+   },
+   {
+    "path": "xenocanto/audio/XC854201_Southern_Saw-tailed_Bush-cricket_France.mp3",
+    "reference_conf": 0.7316,
+    "got_conf": null,
+    "got_named": null
+   },
+   {
+    "path": "xenocanto/audio/XC907542_Great_Green_Bush-cricket_Greece.mp3",
+    "reference_conf": 0.9795,
+    "got_conf": null,
+    "got_named": null
+   },
+   {
+    "path": "xenocanto/audio/XC865479_Eisentraut's_Bow-winged_Grasshopper_Switzerland.mp3",
+    "reference_conf": 0.8735,
+    "got_conf": null,
+    "got_named": null
+   },
+   {
+    "path": "xenocanto/audio/XC853872_Exposed_Saddle_Bush-cricket_Spain.mp3",
+    "reference_conf": 0.2002,
+    "got_conf": null,
+    "got_named": null
+   },
+   {
+    "path": "xenocanto/audio/XC886927_Noble_Bright_Bush-cricket_Greece.mp3",
+    "reference_conf": 0.9401,
+    "got_conf": 0.9392402172088623,
+    "got_named": false
+   }
+  ]
+ },
+ "reference_capped_at_seconds": 120,
+ "recordings_longer_than_cap": 23
+}
