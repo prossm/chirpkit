@@ -1,0 +1,321 @@
+{
+ "rule": "ship the crops model unless its whole-recording species accuracy on the balanced iNaturalist test set is more than 2 points below Perch 7.0's",
+ "sets": {
+  "xeno-canto 2026, new recordists (149)": {
+   "recordings": 149,
+   "windows": 1187,
+   "species": 53,
+   "crops (arm B, 3% cut-offs)": {
+    "recording_accuracy": 0.6979866027832031,
+    "per_species_accuracy": 0.6873615384101868,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.94
+     ],
+     "backoff": {
+      "exact": 0.4563758389261745,
+      "coarser_but_right": 0.46308724832214765,
+      "no_answer": 0.026845637583892617,
+      "wrong": 0.053691275167785234,
+      "coarser_levels": {
+       "order": 34,
+       "family": 23,
+       "genus": 12
+      }
+     },
+     "top1": {
+      "answered": 0.46979865431785583,
+      "wrong_among_answered": 0.10000000149011612
+     }
+    },
+    "single_window_accuracy": 0.5400168299674988,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.95
+     ],
+     "backoff": {
+      "exact": 0.35214827295703455,
+      "coarser_but_right": 0.5299073294018534,
+      "no_answer": 0.07919123841617523,
+      "wrong": 0.038753159224936815,
+      "coarser_levels": {
+       "family": 226,
+       "order": 366,
+       "genus": 37
+      }
+     },
+     "top1": {
+      "answered": 0.26537489891052246,
+      "wrong_among_answered": 0.05396825447678566
+     }
+    }
+   },
+   "Perch 7.0": {
+    "recording_accuracy": 0.6644295454025269,
+    "per_species_accuracy": 0.6383048892021179,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.5503355704697986,
+      "coarser_but_right": 0.3288590604026846,
+      "no_answer": 0.0,
+      "wrong": 0.12080536912751678,
+      "coarser_levels": {
+       "order": 14,
+       "family": 32,
+       "genus": 3
+      }
+     },
+     "top1": {
+      "answered": 0.7114093899726868,
+      "wrong_among_answered": 0.16981132328510284
+     }
+    },
+    "single_window_accuracy": 0.5223252177238464,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.42375737152485254,
+      "coarser_but_right": 0.44734625105307496,
+      "no_answer": 0.0008424599831508003,
+      "wrong": 0.12805391743892164,
+      "coarser_levels": {
+       "family": 413,
+       "order": 98,
+       "genus": 20
+      }
+     },
+     "top1": {
+      "answered": 0.5450716018676758,
+      "wrong_among_answered": 0.18238021433353424
+     }
+    }
+   },
+   "head_to_head": {
+    "crops_right_7.0_wrong": 8,
+    "7.0_right_crops_wrong": 3,
+    "exact_mcnemar_p": 0.2265625
+   }
+  },
+  "iNaturalist 2026 test, balanced (primary)": {
+   "recordings": 1794,
+   "windows": 7390,
+   "species": 135,
+   "crops (arm B, 3% cut-offs)": {
+    "recording_accuracy": 0.802118182182312,
+    "per_species_accuracy": 0.6859026551246643,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.94
+     ],
+     "backoff": {
+      "exact": 0.6226309921962095,
+      "coarser_but_right": 0.26811594202898553,
+      "no_answer": 0.06243032329988852,
+      "wrong": 0.046822742474916385,
+      "coarser_levels": {
+       "family": 235,
+       "order": 171,
+       "genus": 75
+      }
+     },
+     "top1": {
+      "answered": 0.5914158225059509,
+      "wrong_among_answered": 0.05372290313243866
+     }
+    },
+    "single_window_accuracy": 0.6772665977478027,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.95
+     ],
+     "backoff": {
+      "exact": 0.4472259810554804,
+      "coarser_but_right": 0.35115020297699595,
+      "no_answer": 0.16211096075778078,
+      "wrong": 0.039512855209742896,
+      "coarser_levels": {
+       "family": 1080,
+       "order": 1208,
+       "genus": 307
+      }
+     },
+     "top1": {
+      "answered": 0.3696887791156769,
+      "wrong_among_answered": 0.04941434785723686
+     }
+    }
+   },
+   "Perch 7.0": {
+    "recording_accuracy": 0.7965440154075623,
+    "per_species_accuracy": 0.6840280890464783,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.689520624303233,
+      "coarser_but_right": 0.21348940914158304,
+      "no_answer": 0.0016722408026755853,
+      "wrong": 0.09531772575250837,
+      "coarser_levels": {
+       "family": 237,
+       "order": 119,
+       "genus": 27
+      }
+     },
+     "top1": {
+      "answered": 0.804347813129425,
+      "wrong_among_answered": 0.10187110304832458
+     }
+    },
+    "single_window_accuracy": 0.66359943151474,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.5434370771312584,
+      "coarser_but_right": 0.3303112313937754,
+      "no_answer": 0.0037889039242219214,
+      "wrong": 0.12246278755074425,
+      "coarser_levels": {
+       "family": 1450,
+       "genus": 136,
+       "order": 855
+      }
+     },
+     "top1": {
+      "answered": 0.6562922596931458,
+      "wrong_among_answered": 0.13422679901123047
+     }
+    }
+   },
+   "head_to_head": {
+    "crops_right_7.0_wrong": 47,
+    "7.0_right_crops_wrong": 37,
+    "exact_mcnemar_p": 0.32613417119198296
+   }
+  },
+  "iNaturalist 2026 test, all (secondary)": {
+   "recordings": 3879,
+   "windows": 15386,
+   "species": 135,
+   "crops (arm B, 3% cut-offs)": {
+    "recording_accuracy": 0.8631090521812439,
+    "per_species_accuracy": 0.6799799799919128,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.94
+     ],
+     "backoff": {
+      "exact": 0.7246713070378964,
+      "coarser_but_right": 0.19051301881928331,
+      "no_answer": 0.05439546274813096,
+      "wrong": 0.030420211394689353,
+      "coarser_levels": {
+       "family": 356,
+       "order": 282,
+       "genus": 101
+      }
+     },
+     "top1": {
+      "answered": 0.6986336708068848,
+      "wrong_among_answered": 0.02878228761255741
+     }
+    },
+    "single_window_accuracy": 0.740868330001831,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.89,
+      0.95
+     ],
+     "backoff": {
+      "exact": 0.5592746652801248,
+      "coarser_but_right": 0.27096061354478096,
+      "no_answer": 0.13954244118029377,
+      "wrong": 0.03022227999480047,
+      "coarser_levels": {
+       "family": 1648,
+       "order": 2082,
+       "genus": 439
+      }
+     },
+     "top1": {
+      "answered": 0.47809696197509766,
+      "wrong_among_answered": 0.03221859782934189
+     }
+    }
+   },
+   "Perch 7.0": {
+    "recording_accuracy": 0.8592420816421509,
+    "per_species_accuracy": 0.6783525347709656,
+    "recording_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.7736530033513792,
+      "coarser_but_right": 0.1502964681618974,
+      "no_answer": 0.0015467904098994587,
+      "wrong": 0.07450373807682392,
+      "coarser_levels": {
+       "family": 363,
+       "order": 179,
+       "genus": 41
+      }
+     },
+     "top1": {
+      "answered": 0.8551173210144043,
+      "wrong_among_answered": 0.06753090023994446
+     }
+    },
+    "single_window_accuracy": 0.7322890758514404,
+    "window_at_cutoffs": {
+     "cutoffs": [
+      0.51,
+      0.42
+     ],
+     "backoff": {
+      "exact": 0.635122838944495,
+      "coarser_but_right": 0.2628363447289744,
+      "no_answer": 0.002859742623163915,
+      "wrong": 0.09918107370336669,
+      "coarser_levels": {
+       "family": 2337,
+       "genus": 202,
+       "order": 1505
+      }
+     },
+     "top1": {
+      "answered": 0.7231249213218689,
+      "wrong_among_answered": 0.09284558892250061
+     }
+    }
+   },
+   "head_to_head": {
+    "crops_right_7.0_wrong": 73,
+    "7.0_right_crops_wrong": 58,
+    "exact_mcnemar_p": 0.22111601916299536
+   }
+  }
+ },
+ "decision": {
+  "crops_minus_7.0_points": 0.56,
+  "ship": true
+ }
+}
