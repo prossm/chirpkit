@@ -76,3 +76,4 @@ experiments/split/group_meta.json
 data/embeddings/perch_windows/
 models/trained/chirpkit-perch-grouped/
 models/trained/chirpkit-perch-aug/
+experiments/split/inat2026_obs.json

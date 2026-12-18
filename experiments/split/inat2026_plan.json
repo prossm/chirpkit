@@ -1,0 +1,199 @@
+{
+ "observations": 7210,
+ "observers": 2812,
+ "observers_in_training": 399,
+ "observations_by_observers_in_training": 2378,
+ "observations_by_new_observers": 4832,
+ "new_observers": 2413,
+ "species": 158,
+ "species_with_new_observers": 136,
+ "sounds_per_observation": [
+  [
+   1,
+   6804
+  ],
+  [
+   2,
+   345
+  ],
+  [
+   3,
+   43
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "first_sound_licence": {
+  "cc-by-nc": 5022,
+  "cc-by": 797,
+  "none (all rights reserved)": 1072,
+  "cc-by-nc-sa": 74,
+  "cc-by-nc-nd": 62,
+  "cc-by-sa": 54,
+  "cc0": 127,
+  "cc-by-nd": 2
+ },
+ "first_sound_format": {
+  "m4a": 4703,
+  "mp3": 793,
+  "wav": 1694,
+  "mpga": 20
+ },
+ "by_family": {
+  "Cicadidae": 2844,
+  "Tettigoniidae": 2111,
+  "Gryllidae": 1641,
+  "Acrididae": 253,
+  "Gryllotalpidae": 197,
+  "Trigonidiidae": 164
+ },
+ "by_family_new_observers": {
+  "Cicadidae": 1834,
+  "Tettigoniidae": 1539,
+  "Gryllidae": 1062,
+  "Gryllotalpidae": 148,
+  "Acrididae": 146,
+  "Trigonidiidae": 103
+ },
+ "top_species": [
+  [
+   "Pterophylla camellifolia",
+   970
+  ],
+  [
+   "Cicada orni",
+   761
+  ],
+  [
+   "Oecanthus pellucens",
+   462
+  ],
+  [
+   "Gryllus campestris",
+   324
+  ],
+  [
+   "Neotibicen pruinosus",
+   174
+  ],
+  [
+   "Meimuna opalifera",
+   159
+  ],
+  [
+   "Neotibicen robinsonianus",
+   158
+  ],
+  [
+   "Tettigonia viridissima",
+   158
+  ],
+  [
+   "Hapithus saltator",
+   156
+  ],
+  [
+   "Microcentrum rhombifolium",
+   142
+  ],
+  [
+   "Eumodicogryllus bordigalensis",
+   135
+  ],
+  [
+   "Neotibicen tibicen",
+   122
+  ],
+  [
+   "Tettigonia cantans",
+   117
+  ],
+  [
+   "Neocurtilla hexadactyla",
+   115
+  ],
+  [
+   "Hyalessa maculaticollis",
+   110
+  ]
+ ],
+ "capped_sizes": {
+  "cap 10": 973,
+  "cap 20": 1637,
+  "cap 30": 2091,
+  "cap 50": 2614
+ },
+ "species_with_5plus_new_observer_obs": 95,
+ "taxon_differs": [
+  [
+   "Chorthippus brunneus",
+   "Chorthippus brunneus brunneus"
+  ],
+  [
+   "Chorthippus mollis",
+   "Chorthippus mollis ignifer"
+  ],
+  [
+   "Chorthippus mollis",
+   "Chorthippus mollis mollis"
+  ],
+  [
+   "Chrysochraon dispar",
+   "Chrysochraon dispar giganteus"
+  ],
+  [
+   "Cicada barbara",
+   "Cicada barbara barbara"
+  ],
+  [
+   "Cicada barbara",
+   "Cicada barbara lusitanica"
+  ],
+  [
+   "Ephippiger terrestris",
+   "Ephippiger terrestris bormansi"
+  ],
+  [
+   "Meimuna opalifera",
+   "Sinfonia opalifera"
+  ],
+  [
+   "Neotibicen davisi",
+   "Neotibicen davisi davisi"
+  ],
+  [
+   "Neotibicen lyricen",
+   "Neotibicen lyricen virescens"
+  ],
+  [
+   "Neotibicen pruinosus",
+   "Neotibicen pruinosus pruinosus"
+  ],
+  [
+   "Odontura aspericauda",
+   "Odonturella aspericauda"
+  ],
+  [
+   "Oecanthus pellucens",
+   "Oecanthus pellucens pellucens"
+  ],
+  [
+   "Omocestus antigai",
+   "Omocestus antigai antigai"
+  ],
+  [
+   "Omocestus antigai",
+   "Omocestus antigai bellmanni"
+  ],
+  [
+   "Platypleura kaempferi",
+   "Planopleura kaempferi"
+  ]
+ ]
+}
