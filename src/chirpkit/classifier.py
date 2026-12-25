@@ -24,6 +24,18 @@ from .utils import get_chirpkit_logger
 
 logger = get_chirpkit_logger(__name__)
 
+# English names keyed by scientific name, from iNaturalist, with gaps filled from xeno-canto.
+# Species without an established English name are left out.
+with open(Path(__file__).with_name('common_names.json'), encoding='utf-8') as _f:
+    COMMON_NAMES = json.load(_f)
+
+
+def get_common_name(species: str, default: Optional[str] = None) -> str:
+    """English name for a species, or default (the scientific name if not given)"""
+    name = species.replace('_', ' ')
+    return COMMON_NAMES.get(name) or default or name
+
+
 class InsectClassifier:
     """Neural network-based insect sound classifier using ensemble model"""
 
@@ -371,7 +383,7 @@ class InsectClassifier:
                         'species': p['species'],
                         'scientific_name': p['scientific_name'],
                         'confidence': p['confidence'],
-                        'common_name': p.get('common_name', p['scientific_name']),
+                        'common_name': get_common_name(p['species'], p.get('common_name')),
                         'description': p.get('description', ''),
                         'image_url': p.get('image_url', ''),
                         'wikipedia_url': p.get('wikipedia_url', ''),

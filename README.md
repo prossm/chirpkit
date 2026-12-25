@@ -37,6 +37,7 @@ Model 6.0 was reported as 79.7% accurate, but that was measured against the same
 - **Perch 2.0:** Copyright Google LLC, Apache License 2.0. ChirpKit uses the PyTorch conversion [perch-v2-pytorch](https://github.com/matijama/perch-v2-pytorch) (Apache 2.0). Their licence and NOTICE are in [third_party/perch-v2/](third_party/perch-v2/) and ship with the model files.
 - **BirdNET** (model 6.0 only): its model weights are licensed for non-commercial use.
 - **Training data:** InsectSet459 (CC BY 4.0) and xeno-canto recordings (per-recording Creative Commons licences, some non-commercial).
+- **English species names** (`src/chirpkit/common_names.json`): iNaturalist, with gaps filled from xeno-canto. Species without an established English name show their scientific name.
 
 ## 📊 Dataset
 
@@ -708,7 +709,9 @@ Contributions are welcome! Areas for improvement:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+ChirpKit's code is licensed under the MIT License. See [LICENSE](LICENSE).
+
+The MIT License doesn't cover third-party material, which keeps its own terms: Perch 2.0 (Apache License 2.0), BirdNET's model files (non-commercial use), and the training recordings. See [Attribution and licences](#attribution-and-licences).
 
 ## 📦 Repository Contents
 
