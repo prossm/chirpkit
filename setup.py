@@ -21,6 +21,8 @@ setup(
     package_dir={'': 'src'},
     # Models are downloaded on first use, not included in package
     include_package_data=False,
+    package_data={'chirpkit': ['common_names.json']},
+    license='MIT',
     install_requires=[
         # Core dependencies - compatible with modern ecosystem
         'numpy>=1.21.0',  # Remove upper bound for compatibility with modern projects
