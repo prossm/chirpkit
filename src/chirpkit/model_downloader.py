@@ -439,8 +439,8 @@ class ModelDownloader:
     @staticmethod
     def download_all_models(force=False, cache_dir=None):
         """
-        Download the models the chosen backbone needs: BirdNET and its ensemble by default,
-        or the Perch encoder and ensemble when CHIRPKIT_BACKBONE=perch.
+        Download the models the chosen backbone needs: the Perch encoder and its ensemble by
+        default, or BirdNET and its ensemble when CHIRPKIT_BACKBONE=birdnet.
 
         Args:
             force: Re-download even if models exist
@@ -465,7 +465,7 @@ class ModelDownloader:
             ModelDownloader.download_all_models()
         """
         import os
-        perch = os.environ.get("CHIRPKIT_BACKBONE", "").lower() == "perch"
+        perch = os.environ.get("CHIRPKIT_BACKBONE", "").lower() != "birdnet"
         wanted = ('chirpkit-perch-ensemble', 'perch-v2') if perch else ('chirpkit-ensemble', 'birdnet')
         for model_name in wanted:  # only the models the chosen backbone needs
             try:

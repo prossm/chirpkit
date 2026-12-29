@@ -224,9 +224,9 @@ def warn_about_missing_gpu():
         except Exception as e:
             logger.debug(f"Could not check PyTorch GPU: {e}")
 
-    # Check TensorFlow acceleration (used by BirdNET only; the Perch backbone never imports it)
+    # Check TensorFlow acceleration (used by the BirdNET backbone only)
     import os
-    tf = None if os.environ.get("CHIRPKIT_BACKBONE", "").lower() == "perch" else DependencyManager.get_tensorflow()
+    tf = DependencyManager.get_tensorflow() if os.environ.get("CHIRPKIT_BACKBONE", "").lower() == "birdnet" else None
     if tf is not None:
         try:
             gpus = tf.config.list_physical_devices('GPU')

@@ -22,7 +22,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      CHIRPKIT_BACKBONE: ${{ matrix.backbone }}
+      # Empty for Perch, to check what a new user gets without setting anything.
+      CHIRPKIT_BACKBONE: ${{ matrix.backbone == 'birdnet' && 'birdnet' || '' }}
       CHIRPKIT_MODEL_DIR: ${{ github.workspace }}/../models
       GIT_LFS_SKIP_SMUDGE: '1'
       UV_TORCH_BACKEND: cpu
@@ -35,10 +36,13 @@ jobs:
         run: |
           mkdir out && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
           uv venv --python 3.11 ../venv
-          extras=$([ "$CHIRPKIT_BACKBONE" = perch ] && echo perch,dev || echo tensorflow,torch-cpu,dev)
+          extras=$([ "$CHIRPKIT_BACKBONE" = birdnet ] && echo birdnet,dev || echo ui,dev)
           set -o pipefail
           uv pip install --python ../venv --exclude-newer "$(date -d '7 days ago' +%F)" ".[$extras]" pip-audit 2>&1 | tee out/install.log
           uv pip freeze --python ../venv > out/versions.txt
+          if [ -z "$CHIRPKIT_BACKBONE" ] && grep -iE '^(tensorflow|birdnet)' out/versions.txt; then
+            echo "::error::A plain install pulls in BirdNET or TensorFlow"; exit 1
+          fi
       - name: Real recordings
         run: set -o pipefail; repo=$PWD; cd "$RUNNER_TEMP" && "$repo/../venv/bin/python" "$repo/selfheal/recordings.py" 2>&1 | tee "$repo/out/recordings.log"
       - name: Tests, including those that need the model files

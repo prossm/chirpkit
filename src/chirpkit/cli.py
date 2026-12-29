@@ -3,6 +3,7 @@
 ChirpKit CLI - Command line interface for chirpkit package management and diagnostics.
 """
 
+import os
 import sys
 import platform
 import subprocess
@@ -24,8 +25,9 @@ class InstallationDiagnostics:
         """Validate core dependencies and provide recovery suggestions."""
         self.issues = []
         
-        # Check TensorFlow
-        self._check_tensorflow()
+        # TensorFlow is only for the optional BirdNET backbone
+        if os.environ.get('CHIRPKIT_BACKBONE', '').lower() == 'birdnet':
+            self._check_tensorflow()
         
         # Check PyTorch
         self._check_pytorch()
@@ -89,10 +91,10 @@ class InstallationDiagnostics:
         except ImportError:
             self.issues.append({
                 'component': 'pytorch',
-                'severity': 'info',
+                'severity': 'critical',
                 'issue': 'PyTorch not installed',
-                'fix': 'pip install torch torchvision torchaudio',
-                'description': 'PyTorch backend not available (optional)'
+                'fix': 'pip install torch',
+                'description': 'Required to run the models'
             })
     
     def _check_audio_libraries(self):
@@ -113,23 +115,13 @@ class InstallationDiagnostics:
     def _check_numpy(self):
         """Check numpy installation and version compatibility."""
         try:
-            import numpy as np
-            version = np.__version__
-            major_version = int(version.split('.')[0])
-            if major_version >= 2:
-                self.issues.append({
-                    'component': 'numpy',
-                    'severity': 'warning',
-                    'issue': f'NumPy {version} may have compatibility issues',
-                    'fix': 'pip install "numpy>=1.21.0,<2.0.0"',
-                    'description': 'NumPy 2.x may cause compatibility issues with ML libraries'
-                })
+            import numpy  # noqa: F401
         except ImportError:
             self.issues.append({
                 'component': 'numpy',
                 'severity': 'critical',
                 'issue': 'NumPy not installed',
-                'fix': 'pip install "numpy>=1.21.0,<2.0.0"',
+                'fix': 'pip install "numpy>=1.21.0"',
                 'description': 'Core numerical library required'
             })
     
@@ -178,60 +170,21 @@ class EnvironmentDetector:
         machine = platform.machine()
         python_version = sys.version_info
         
-        recommendations = {
-            'tensorflow_package': None,
-            'tensorflow_command': None,
-            'pytorch_command': 'pip install torch torchvision torchaudio',
-            'notes': [],
+        notes = {
+            'Darwin': ['Runs on Apple GPUs (Metal) when available'],
+            'Linux': ['Runs on NVIDIA GPUs (CUDA) when available, otherwise on the CPU'],
+            'Windows': ['Runs on NVIDIA GPUs (CUDA) when available, otherwise on the CPU'],
+        }
+        return {
+            'install_command': 'pip install git+https://github.com/prossm/chirpkit.git',
+            'notes': notes.get(system, []),
             'platform_info': {
                 'system': system,
                 'machine': machine,
                 'python': f"{python_version.major}.{python_version.minor}"
             }
         }
-        
-        if system == 'Darwin':  # macOS
-            if machine in ['arm64', 'aarch64']:  # Apple Silicon
-                recommendations.update({
-                    'tensorflow_package': 'tensorflow-macos',
-                    'tensorflow_command': 'pip install chirpkit[tensorflow-macos]',
-                    'notes': [
-                        'Apple Silicon detected - using tensorflow-macos',
-                        'GPU acceleration available via Metal Performance Shaders',
-                        'Consider installing with: pip install chirpkit[full]'
-                    ]
-                })
-            else:  # Intel Mac
-                recommendations.update({
-                    'tensorflow_package': 'tensorflow-macos',
-                    'tensorflow_command': 'pip install chirpkit[tensorflow-macos]',
-                    'notes': [
-                        'Intel macOS detected - using tensorflow-macos',
-                        'Consider installing with: pip install chirpkit[full]'
-                    ]
-                })
-        elif system == 'Linux':
-            recommendations.update({
-                'tensorflow_package': 'tensorflow',
-                'tensorflow_command': 'pip install chirpkit[tensorflow]',
-                'notes': [
-                    'Linux detected - using standard tensorflow',
-                    'For GPU support: pip install chirpkit[tensorflow-gpu]',
-                    'Ensure CUDA drivers are installed for GPU acceleration'
-                ]
-            })
-        elif system == 'Windows':
-            recommendations.update({
-                'tensorflow_package': 'tensorflow',
-                'tensorflow_command': 'pip install chirpkit[tensorflow]',
-                'notes': [
-                    'Windows detected - using standard tensorflow',
-                    'For GPU support: pip install chirpkit[tensorflow-gpu]'
-                ]
-            })
-        
-        return recommendations
-    
+
     @staticmethod
     def print_installation_guide():
         """Print customized installation instructions for current environment."""
@@ -245,7 +198,7 @@ class EnvironmentDetector:
         print()
         
         print("Recommended Installation:")
-        print(f"  {rec['tensorflow_command']}")
+        print(f"  {rec['install_command']}")
         print()
         
         if rec['notes']:
@@ -255,10 +208,10 @@ class EnvironmentDetector:
             print()
         
         print("Alternative Installation Options:")
-        print("  • Minimal: pip install chirpkit")
         print("  • With UI: pip install chirpkit[ui]")
         print("  • Development: pip install chirpkit[dev]")
         print("  • Complete: pip install chirpkit[full]")
+        print("  • Older BirdNET backbone (non-commercial use only): pip install chirpkit[birdnet]")
         print()
 
 
