@@ -1,0 +1,15 @@
+[Unit]
+Description=ChirpKit weekly self-heal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=%h/chirpkit-selfheal/repo
+# Always run the published version of the scripts, from a copy: the run itself switches branches.
+ExecStartPre=/usr/bin/git fetch --quiet origin
+ExecStartPre=/bin/sh -c 'rm -rf ../runner && mkdir ../runner && git archive origin/main selfheal | tar x -C ../runner'
+ExecStart=/usr/bin/python3 %h/chirpkit-selfheal/runner/selfheal/selfheal.py
+TimeoutStartSec=8h
+Nice=10

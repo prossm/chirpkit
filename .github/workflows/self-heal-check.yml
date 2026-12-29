@@ -1,0 +1,75 @@
+# The checks of the weekly self-heal (selfheal/README.md): install ChirpKit on a clean machine with
+# the newest packages that are at least 7 days old, run the tests, download the published models, and
+# identify real recordings. Also runs by itself every Wednesday, in case the Distiller is off: GitHub
+# emails Patrick when a scheduled run fails.
+name: self-heal check
+on:
+  push:
+    branches: ['heal/**']
+  schedule:
+    - cron: '0 14 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        backbone: [perch, birdnet]
+    name: ${{ matrix.backbone }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CHIRPKIT_BACKBONE: ${{ matrix.backbone }}
+      CHIRPKIT_MODEL_DIR: ${{ github.workspace }}/../models
+      GIT_LFS_SKIP_SMUDGE: '1'
+      UV_TORCH_BACKEND: cpu
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install
+        run: |
+          mkdir out && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+          uv venv --python 3.11 ../venv
+          extras=$([ "$CHIRPKIT_BACKBONE" = perch ] && echo perch,dev || echo tensorflow,torch-cpu,dev)
+          set -o pipefail
+          uv pip install --python ../venv --exclude-newer "$(date -d '7 days ago' +%F)" ".[$extras]" pip-audit 2>&1 | tee out/install.log
+          uv pip freeze --python ../venv > out/versions.txt
+      - name: Tests
+        if: matrix.backbone == 'perch'
+        run: set -o pipefail; ../venv/bin/python -m pytest tests selfheal -q -rs 2>&1 | tee out/tests.log
+      - name: Real recordings
+        if: success() || failure()
+        run: set -o pipefail; repo=$PWD; cd "$RUNNER_TEMP" && "$repo/../venv/bin/python" "$repo/selfheal/recordings.py" 2>&1 | tee "$repo/out/recordings.log"
+      - name: Command line, for the review
+        if: success() || failure()
+        run: |
+          repo=$PWD; cd "$RUNNER_TEMP"; bin="$repo/../venv/bin"
+          for c in "chirpkit --version" "chirpkit --help" "chirpkit" "chirpkit-doctor"; do
+            echo "\$ $c"; "$bin"/$c 2>&1 || echo "(exit $?)"; echo
+          done > "$repo/out/command-line.log"
+          "$bin/python" -m chirpkit.model_downloader list >> "$repo/out/command-line.log" 2>&1
+      - name: Known vulnerabilities (reported, not blocking)
+        if: success() || failure()
+        run: |
+          grep -vE ' @ |^chirpkit' out/versions.txt | sed 's/+cpu$//' > out/audited.txt
+          ../venv/bin/pip-audit --no-deps --disable-pip -r out/audited.txt > out/audit.log 2>&1 || true
+          cat out/audit.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: '${{ matrix.backbone }}', path: out, retention-days: 14 }
+  # A quiet Distiller must not look like a healthy week.
+  ran-this-week:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w self-heal-check.yml -e push --created ">=$(date -d '6 days ago' +%F)" --json databaseId --jq length)
+          [ "$n" != 0 ] || { echo "::error::The weekly self-heal hasn't run in 6 days. Is the Distiller on? See selfheal/README.md."; exit 1; }
