@@ -30,8 +30,10 @@ Model 6.0 was reported as 79.7% accurate, but that was measured against the same
 - 21 species have fewer than 30 recordings; they are their own classes, and the ensemble gets about half of their validation recordings right. Two species with no training recordings (*Gryllus vocalis*, *Natula pallidula*) are not in the class list.
 
 ### Backbones
-- **Perch 2.0 (model 7.0, recommended):** `pip install "chirpkit[perch]"` and set `CHIRPKIT_BACKBONE=perch`. Needs no TensorFlow or BirdNET.
-- **BirdNET (model 6.0, previous):** the default when `CHIRPKIT_BACKBONE` is unset, for existing deployments. Its labels are the uncorrected ones above.
+- **Perch 2.0 (model 7.0):** the default since ChirpKit 0.4.0. Needs no TensorFlow or BirdNET.
+- **BirdNET (model 6.0, previous):** optional. `pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"` and set `CHIRPKIT_BACKBONE=birdnet`. Its labels are the uncorrected ones above, and its model weights are for non-commercial use only.
+
+**Upgrading from 0.3.0 or earlier?** The default model changed from 6.0 to 7.0, so answers and class names differ. To keep the old behaviour, install the `birdnet` extra and set the variable.
 
 ### Attribution and licences
 - **Perch 2.0:** Copyright Google LLC, Apache License 2.0. ChirpKit uses the PyTorch conversion [perch-v2-pytorch](https://github.com/matijama/perch-v2-pytorch) (Apache 2.0). Their licence and NOTICE are in [third_party/perch-v2/](third_party/perch-v2/) and ship with the model files.
@@ -51,30 +53,16 @@ Model 6.0 was reported as 79.7% accurate, but that was measured against the same
 
 #### Option 1: Install from GitHub (Recommended for Users)
 
-**For Modern Python Projects (NumPy 1.26+, PyTorch 2.0+):**
+Needs Python 3.10 or newer.
 
 ```bash
-# Install directly from GitHub
 pip install git+https://github.com/prossm/chirpkit.git
 
-# Minimal production install (recommended for containers/servers)
-pip install "git+https://github.com/prossm/chirpkit.git#egg=chirpkit[inference]"
-
-# Full installation with all features
-pip install "git+https://github.com/prossm/chirpkit.git#egg=chirpkit[full]"
-
-# Platform-specific optimizations:
-# macOS with Apple Silicon/Intel
-pip install "git+https://github.com/prossm/chirpkit.git#egg=chirpkit[full]"
-
-# Linux/Windows with GPU support  
-pip install "git+https://github.com/prossm/chirpkit.git#egg=chirpkit[tensorflow-gpu,torch]"
+# With the web interface
+pip install "chirpkit[ui] @ git+https://github.com/prossm/chirpkit.git"
 ```
 
-**Models are downloaded on-demand** (~44MB total):
-- ✅ v6.0 Ensemble models (7 × 2.7MB = 19MB)
-- ✅ BirdNET embedding extractor (25MB TFLite model)
-- ✅ Label encoder for 231 labels (model 6.0)
+**Models are downloaded separately** (~66 MB): the Perch 2.0 encoder and the 7-model ensemble.
 - 📂 **Default location:** `~/.chirpkit/models/`
 - 🐳 **Custom location:** Use `model_root` parameter or `CHIRPKIT_ROOT_DIR` environment variable
 - 🔧 **Auto-download:** Disabled by default - enable with `auto_download=True` or use existing models
@@ -102,37 +90,15 @@ pip install -e .[full]
 - ✅ Training scripts and documentation
 - ✅ Example datasets and notebooks
 
-**Installation Recommendations:**
-- **Production/Containers**: `pip install chirpkit[inference]` (minimal dependencies)
-- **Development/Research**: `pip install chirpkit[full]` (all features)
-- **macOS**: Includes tensorflow-macos with Metal GPU support
-- **Linux**: Use `[tensorflow-gpu,torch]` for CUDA support  
-- **Windows**: Use `[tensorflow,torch]` for standard setup
-
 ### Manual Model Download (If Auto-Download Fails)
 
-If automatic model download fails, you can download manually:
-
 ```bash
-# Download from GitHub Releases
-wget https://github.com/prossm/chirpkit/releases/download/v6.0/chirpkit-ensemble.zip
-wget https://github.com/prossm/chirpkit/releases/download/v6.0/birdnet-models.zip
+wget https://github.com/prossm/chirpkit/releases/download/v0.3.0/chirpkit-perch-ensemble.zip
+wget https://github.com/prossm/chirpkit/releases/download/v0.3.0/perch-v2-encoder.zip
 
-# Extract to ~/.chirpkit/models/
 mkdir -p ~/.chirpkit/models/trained
-mkdir -p ~/.chirpkit/models/birdnet
-unzip chirpkit-ensemble.zip -d ~/.chirpkit/models/trained/
-unzip birdnet-models.zip -d ~/.chirpkit/models/
-
-# Or specify custom path in your code:
-from chirpkit import ChirpKitEnsembleClassifier
-classifier = ChirpKitEnsembleClassifier(model_dir="/path/to/chirpkit-ensemble")
-```
-
-**Note:** If GitHub Releases are not yet published, clone the repository with Git LFS:
-```bash
-git clone https://github.com/prossm/chirpkit.git
-cd chirpkit && git lfs pull
+unzip chirpkit-perch-ensemble.zip -d ~/.chirpkit/models/trained/
+unzip perch-v2-encoder.zip -d ~/.chirpkit/models/
 ```
 
 ### Flexible Model Configuration
@@ -152,32 +118,20 @@ classifier = InsectClassifier(
 
 # Explicit paths for full control
 classifier = InsectClassifier(
-    birdnet_model_path="/path/to/birdnet.tflite",
-    ensemble_path="/path/to/ensemble/",
+    ensemble_path="/path/to/chirpkit-perch-ensemble/",  # the encoder: CHIRPKIT_PERCH_WEIGHTS
     auto_download=False
 )
 ```
 
 **Environment Variables:**
 - `CHIRPKIT_ROOT_DIR`: Root directory for all models
-- `CHIRPKIT_BIRDNET_MODEL`: Explicit BirdNET model path
-- `CHIRPKIT_ENSEMBLE_DIR`: Explicit ensemble directory path
+- `CHIRPKIT_PERCH_ENSEMBLE_DIR`: Explicit ensemble directory path
+- `CHIRPKIT_PERCH_WEIGHTS`: Explicit Perch encoder directory path
+- `CHIRPKIT_BACKBONE`: `perch` (default) or `birdnet`
+- `CHIRPKIT_BIRDNET_MODEL`, `CHIRPKIT_ENSEMBLE_DIR`: The same paths for the BirdNET backbone
 - `CHIRPKIT_AUTO_DOWNLOAD`: Enable/disable automatic model downloads
 - `CHIRPKIT_MODEL_DIR`: Legacy override for model storage location
 - `CHIRPKIT_HOME`: Legacy alternative override
-
-**Configuration File Support:**
-```yaml
-# ~/.chirpkit/config.yaml
-models:
-  root_directory: "/models/chirpkit"
-  birdnet:
-    model_path: "birdnet/BirdNET_GLOBAL_6K_V2.4_Model_FP16.tflite"
-  ensemble:
-    path: "trained/chirpkit-ensemble"
-  download:
-    auto_download: false  # Don't auto-download in production
-```
 
 **Docker Example:**
 ```dockerfile
@@ -234,11 +188,11 @@ classifier = InsectClassifier(
 python -m chirpkit.model_downloader list
 
 # Download specific model
-python -m chirpkit.model_downloader download chirpkit-ensemble
-python -m chirpkit.model_downloader download birdnet
+python -m chirpkit.model_downloader download chirpkit-perch-ensemble
+python -m chirpkit.model_downloader download perch-v2
 
-# Download all models to custom location
-python -m chirpkit.model_downloader download --cache-dir /models/chirpkit
+# Download everything the backbone needs to a custom location
+CHIRPKIT_MODEL_DIR=/models/chirpkit python -m chirpkit.model_downloader download
 
 # Check installation health
 chirpkit-doctor
@@ -260,11 +214,9 @@ python -m chirpkit.model_downloader download
 ### Option 1: Use the Web Interface
 
 ```bash
-# Launch the web interface with v6.0 ensemble
+# Needs the ui extra; downloads the model the first time
 python simple_ui.py
 ```
-
-The UI will automatically load the v6.0 ensemble from `models/trained/chirpkit-ensemble/`.
 
 Access the web UI at `http://localhost:7860` to:
 - 🎤 Record insect sounds directly in your browser

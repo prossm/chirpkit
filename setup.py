@@ -29,28 +29,33 @@ setup(
         'scikit-learn>=1.0.0',
         'pandas>=1.3.0',
         'librosa>=0.9.0',
-        'soundfile>=0.10.0',
+        'soundfile>=0.12.0',
         'joblib>=1.0.0',
         'requests>=2.32.4',  # Security: CVE fixes in 2.32.4
         'PyYAML>=5.4.0',  # Configuration file support
-        # BirdNET dependency — pin to v2.4.0, the latest release that still exposes
-        # the embedding API this package calls: birdnet_analyzer.model.load_model(
-        # class_output=False) and .embeddings(). The default branch (and the PyPI
-        # build) removed/renamed these, so an unpinned install breaks embedding
-        # extraction (1024-dim) at inference time.
-        'birdnet-analyzer @ git+https://github.com/birdnet-team/BirdNET-Analyzer.git@v2.4.0',
+        # Perch 2.0 backbone (model 7.0), the default
+        'torch>=2.1.0',
+        'perch-v2-pytorch @ git+https://github.com/matijama/perch-v2-pytorch.git@70830fb6770a72f582689cbf0fd9174f319ccbed',
+        'safetensors>=0.4.0',
+        'soxr>=0.3.0',
         # Web interface (optional by default)
         'fastapi>=0.68.0',
         'uvicorn>=0.15.0',
     ],
     extras_require={
-        # Perch 2.0 backbone (model 7.0): CHIRPKIT_BACKBONE=perch. Needs no TensorFlow or BirdNET.
-        'perch': [
-            'perch-v2-pytorch @ git+https://github.com/matijama/perch-v2-pytorch.git@70830fb6770a72f582689cbf0fd9174f319ccbed',
-            'safetensors>=0.4.0',
-            'soxr>=0.3.0',
-            'soundfile>=0.12.0',
-            'torch>=2.1.0',
+        # Perch is part of the core install; the name stays so that chirpkit[perch] keeps working.
+        'perch': [],
+        # The older BirdNET backbone (model 6.0): CHIRPKIT_BACKBONE=birdnet. Its model weights are
+        # licensed for non-commercial use only.
+        'birdnet': [
+            # BirdNET dependency — pin to v2.4.0, the latest release that still exposes
+            # the embedding API this package calls: birdnet_analyzer.model.load_model(
+            # class_output=False) and .embeddings(). The default branch (and the PyPI
+            # build) removed/renamed these, so an unpinned install breaks embedding
+            # extraction (1024-dim) at inference time.
+            'birdnet-analyzer @ git+https://github.com/birdnet-team/BirdNET-Analyzer.git@v2.4.0',
+            'tensorflow>=2.12.0,<3.0.0; sys_platform != "darwin"',
+            'tensorflow-macos>=2.12.0,<=2.16.2; sys_platform == "darwin"',
         ],
         # TensorFlow variants for different platforms
         'tensorflow': [
@@ -101,7 +106,7 @@ setup(
             'resampy>=0.4.0',
         ],
         
-        # Inference-only (minimal production deployment)
+        # The core install is enough for inference; the name stays for existing installs
         'inference': [
             'torch>=2.0.0',  # Core ML backend
         ],
@@ -114,11 +119,8 @@ setup(
             'flake8>=3.9.0',
         ],
         
-        # Complete installation with recommended backends
+        # Everything except the BirdNET backbone
         'full': [
-            'tensorflow-macos>=2.12.0,<=2.16.2; sys_platform == "darwin"',
-            'tensorflow-metal>=1.0.0; sys_platform == "darwin"',
-            'tensorflow>=2.12.0,<3.0.0; sys_platform != "darwin"',
             'torch>=2.0.0',  # Modern PyTorch
             'torchvision>=0.15.0',
             'torchaudio>=2.0.0',
@@ -137,7 +139,7 @@ setup(
             'chirpkit-fix=chirpkit.cli:fix',
         ],
     },
-    python_requires='>=3.8',
+    python_requires='>=3.10',
     author='Patrick Metzger',
     description='A robust toolkit for insect sound classification and analysis',
     long_description=open('README.md').read() if 'README.md' in locals() else '',
@@ -147,10 +149,9 @@ setup(
         'Intended Audience :: Science/Research',
         'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.9',
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
         'Topic :: Scientific/Engineering :: Artificial Intelligence',
         'Topic :: Multimedia :: Sound/Audio :: Analysis',
     ],

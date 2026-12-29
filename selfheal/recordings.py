@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the published model as a new user would, and identify real recordings with it.
 
-    CHIRPKIT_BACKBONE=perch CHIRPKIT_MODEL_DIR=<empty folder> python selfheal/recordings.py
+    CHIRPKIT_MODEL_DIR=<empty folder> python selfheal/recordings.py      # CHIRPKIT_BACKBONE=birdnet for model 6.0
 
 Uses the installed chirpkit, so run it from outside the repo. Exit 0 means every check passed.
 """

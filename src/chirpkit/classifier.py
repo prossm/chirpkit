@@ -1,7 +1,7 @@
 """
 ChirpKit Insect Classifier
 
-Neural network-based insect sound identification using BirdNET embeddings
+Neural network-based insect sound identification using Perch 2.0 (default) or BirdNET embeddings
 and a 7-model ensemble for robust predictions.
 
 Model Version: v6.0 (ensemble architecture)
@@ -62,8 +62,9 @@ class InsectClassifier:
             auto_download: Whether to auto-download missing models (default: False)
             validate_compatibility: Whether to validate model compatibility (default: True)
             device: Device to use ('cpu', 'cuda', 'mps', or None for auto-detection)
-            backbone: 'birdnet' (model 6.0, 231 labels) or 'perch' (model 7.0, 252 species).
-                Default: the CHIRPKIT_BACKBONE environment variable, else 'birdnet'.
+            backbone: 'perch' (model 7.0, 252 species) or 'birdnet' (model 6.0, 231 labels; needs
+                pip install chirpkit[birdnet]). Default: the CHIRPKIT_BACKBONE environment variable,
+                else 'birdnet' if birdnet_model_path is given, else 'perch'.
                 With 'perch', neither BirdNET nor TensorFlow is loaded.
             **kwargs: Additional configuration options
 
@@ -83,7 +84,8 @@ class InsectClassifier:
             ./chirpkit.config.yaml or ./chirpkit.config.json
         """
         import os
-        self.backbone = (backbone or os.environ.get("CHIRPKIT_BACKBONE") or "birdnet").lower()
+        self.backbone = (backbone or os.environ.get("CHIRPKIT_BACKBONE")
+                         or ("birdnet" if birdnet_model_path else "perch")).lower()
         if self.backbone not in ("birdnet", "perch"):
             raise ValueError(f"backbone must be 'birdnet' or 'perch', got {self.backbone!r}")
 
@@ -111,7 +113,7 @@ class InsectClassifier:
 
         # Resolve model paths from configuration
         if self.backbone == "perch":
-            self.model_path, self.perch_weights = self._resolve_perch_paths(ensemble_path)
+            self.model_path, self.perch_weights = self._resolve_perch_paths(ensemble_path, model_root)
             self.birdnet_path = None
         else:
             self.model_path, self.birdnet_path = self._resolve_model_paths()
@@ -135,8 +137,8 @@ class InsectClassifier:
         self.cache_file = Path("species_cache.json")
         self.enable_enrichment = True
         
-    def _resolve_perch_paths(self, ensemble_path: Optional[str]) -> Tuple[str, str]:
-        """Perch ensemble and encoder directories: argument, environment, repo, then cache."""
+    def _resolve_perch_paths(self, ensemble_path: Optional[str], model_root: Optional[str] = None) -> Tuple[str, str]:
+        """Perch ensemble and encoder directories: argument, environment, model root, repo, then cache."""
         import os
         from .model_downloader import get_default_cache_dir
 
@@ -144,9 +146,10 @@ class InsectClassifier:
             for p in (explicit, os.environ.get(env)):
                 if p:
                     return str(Path(p).expanduser())
-            return str(dev) if dev.exists() else str(cached)
+            return str(dev) if dev.exists() and not root else str(cached)
 
-        cache = get_default_cache_dir()
+        root = model_root or os.environ.get("CHIRPKIT_ROOT_DIR")
+        cache = self.perch_root = Path(root).expanduser() if root else get_default_cache_dir()
         ens = pick(ensemble_path, "CHIRPKIT_PERCH_ENSEMBLE_DIR", Path("models/trained/chirpkit-perch-ensemble"),
                    cache / "trained" / "chirpkit-perch-ensemble")
         enc = pick(None, "CHIRPKIT_PERCH_WEIGHTS", Path("models/perch-v2"), cache / "perch-v2")
@@ -155,12 +158,11 @@ class InsectClassifier:
 
     def _download_missing_perch_models(self):
         """Download what's missing from the default location; a path the user chose is left alone."""
-        from .model_downloader import ModelDownloader, get_default_cache_dir
+        from .model_downloader import ModelDownloader
 
-        cache = get_default_cache_dir()
         for name, path in (("chirpkit-perch-ensemble", self.model_path), ("perch-v2", self.perch_weights)):
-            if Path(path) == ModelDownloader.get_model_path(name, cache):
-                ModelDownloader.download_model(name, cache_dir=cache)
+            if Path(path) == ModelDownloader.get_model_path(name, self.perch_root):
+                ModelDownloader.download_model(name, cache_dir=self.perch_root)
 
     def _resolve_model_paths(self) -> Tuple[str, Optional[str]]:
         """
@@ -281,7 +283,10 @@ class InsectClassifier:
         try:
             # Import models and transfer_learning from chirpkit package
             from .models.chirpkit_ensemble import ChirpKitEnsembleClassifier
-            from .transfer_learning.birdnet_embeddings import BirdNETEmbeddingExtractor
+            try:
+                from .transfer_learning.birdnet_embeddings import BirdNETEmbeddingExtractor
+            except ImportError as e:
+                raise ImportError(f"the BirdNET backbone needs extra packages: pip install chirpkit[birdnet] ({e})") from e
 
             logger.info("📦 Loading BirdNET embedding extractor...")
             # Pass resolved BirdNET path if available
