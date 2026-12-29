@@ -419,7 +419,7 @@ class InsectClassifier:
             traceback.print_exc()
             return {
                 'success': False,
-                'error': str(e),
+                'error': str(e) or f"{type(e).__name__} while classifying {audio_path}",
                 'species': None,
                 'confidence': 0.0
             }
@@ -595,7 +595,7 @@ class InsectClassifier:
             traceback.print_exc()
             return {
                 'success': False,
-                'error': str(e),
+                'error': str(e) or f"{type(e).__name__} while classifying {audio_path}",
                 'species': None,
                 'confidence': 0.0
             }

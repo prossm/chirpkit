@@ -5,7 +5,6 @@
 
 Uses the installed chirpkit, so run it from outside the repo. Exit 0 means every check passed.
 """
-import os
 import sys
 import time
 from pathlib import Path
@@ -18,14 +17,12 @@ EXPECTED = {
     "dog-day-cicada.mp3": "Neotibicen canicularis",
     "great-green-bush-cricket.mp3": "Tettigonia viridissima",
 }
-# Model 7.0 (Perch) must get all of them right, clearly. Model 6.0 (BirdNET) was trained on some
-# wrong labels, so for it only a working answer is required.
+# Both models score each of these at 0.93 or more.
 MIN_CONFIDENCE = 0.80
 MAX_SECONDS = 60
 
 
 def main():
-    strict = os.environ.get("CHIRPKIT_BACKBONE") == "perch"
     classifier = InsectClassifier(auto_download=True, device="cpu")
     if not classifier.load_model():
         print("FAIL  the model didn't load")
@@ -38,9 +35,7 @@ def main():
         seconds = time.time() - start
         found = (result.get("scientific_name") or "").replace("_", " ")
         confidence = result.get("confidence") or 0
-        good = result.get("success") and found and seconds <= MAX_SECONDS
-        if strict:
-            good = good and found == species and confidence >= MIN_CONFIDENCE
+        good = result.get("success") and found == species and confidence >= MIN_CONFIDENCE and seconds <= MAX_SECONDS
         failed += not good
         print(f"{'ok  ' if good else 'FAIL'}  {name}: {found or result.get('error')} ({confidence:.2f}, {seconds:.1f} s), "
               f"expected {species}")
