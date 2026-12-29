@@ -188,7 +188,8 @@ class ModelDownloader:
     def _download_from_github_release(model_name, model_info, model_path):
         """Download model from GitHub release (primary method)"""
         logger.info(f"📥 Downloading {model_info['description']}...")
-        logger.info(f"   Size: ~{model_info['size_mb']}MB (one-time download)")
+        if 'size_mb' in model_info:
+            logger.info(f"   Size: ~{model_info['size_mb']}MB (one-time download)")
         logger.info(f"   Source: GitHub Release")
         logger.info(f"   URL: {model_info['url']}")
 
@@ -230,6 +231,8 @@ class ModelDownloader:
     @staticmethod
     def _download_via_git_lfs(model_name, model_path):
         """Fallback: Clone repository with LFS and copy models"""
+        if model_name not in ('birdnet', 'chirpkit-ensemble'):
+            raise RuntimeError(f"{model_name} is only published as a GitHub release, not in Git LFS")
         print(f"📥 Fallback: Cloning ChirpKit repository with Git LFS...")
         print(f"   This may take a few minutes...")
 
@@ -373,7 +376,8 @@ class ModelDownloader:
             return model_path
 
         print(f"📥 Downloading {model_info['description']}...")
-        print(f"   Size: ~{model_info['size_mb']}MB (one-time download)")
+        if 'size_mb' in model_info:
+            print(f"   Size: ~{model_info['size_mb']}MB (one-time download)")
         print(f"   URL: {model_info['url']}")
 
         try:
@@ -484,7 +488,8 @@ class ModelDownloader:
 
             print(f"\n{model_name}:")
             print(f"  Description: {info['description']}")
-            print(f"  Size: {info['size_mb']}MB")
+            if 'size_mb' in info:
+                print(f"  Size: {info['size_mb']}MB")
             print(f"  Status: {status}")
             print(f"  Path: {path}")
 

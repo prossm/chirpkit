@@ -153,6 +153,15 @@ class InsectClassifier:
         logger.info(f"Perch backbone: ensemble {ens}, encoder {enc}")
         return ens, enc
 
+    def _download_missing_perch_models(self):
+        """Download what's missing from the default location; a path the user chose is left alone."""
+        from .model_downloader import ModelDownloader, get_default_cache_dir
+
+        cache = get_default_cache_dir()
+        for name, path in (("chirpkit-perch-ensemble", self.model_path), ("perch-v2", self.perch_weights)):
+            if Path(path) == ModelDownloader.get_model_path(name, cache):
+                ModelDownloader.download_model(name, cache_dir=cache)
+
     def _resolve_model_paths(self) -> Tuple[str, Optional[str]]:
         """
         Resolve model paths from configuration
@@ -308,6 +317,8 @@ class InsectClassifier:
     async def _load_perch(self):
         """Load the Perch encoder and the 252-species ensemble (no BirdNET, no TensorFlow)."""
         try:
+            if self.config.auto_download:
+                self._download_missing_perch_models()
             from .perch.extractor import PerchEmbeddingExtractor
             from .perch.ensemble import PerchEnsembleClassifier
 
@@ -363,6 +374,11 @@ class InsectClassifier:
                 aggregate='mean'
             )
 
+            # The BirdNET extractor returns all zeros when it can't read the audio. Classifying
+            # that would name a species for a file that was never heard.
+            if not embedding.any():
+                raise ValueError(f"no usable audio in {audio_path}")
+
             # Get ensemble prediction
             logger.info("🎯 Running ensemble prediction...")
             result = self.ensemble_classifier.predict(embedding, top_k=top_k)
@@ -408,7 +424,7 @@ class InsectClassifier:
             traceback.print_exc()
             return {
                 'success': False,
-                'error': str(e),
+                'error': str(e) or f"{type(e).__name__} while classifying {audio_path}",
                 'species': None,
                 'confidence': 0.0
             }
@@ -584,7 +600,7 @@ class InsectClassifier:
             traceback.print_exc()
             return {
                 'success': False,
-                'error': str(e),
+                'error': str(e) or f"{type(e).__name__} while classifying {audio_path}",
                 'species': None,
                 'confidence': 0.0
             }

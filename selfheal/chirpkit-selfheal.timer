@@ -1,0 +1,10 @@
+[Unit]
+Description=ChirpKit weekly self-heal, Monday night (SoundCurious's runs on Sunday)
+
+[Timer]
+OnCalendar=Mon *-*-* 02:00:00
+# If the Distiller was off at that time, run when it's back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
