@@ -6,6 +6,8 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Large data files stay in Git LFS; the run doesn't need them.
+Environment=GIT_LFS_SKIP_SMUDGE=1
 WorkingDirectory=%h/chirpkit-selfheal/repo
 # Always run the published version of the scripts, from a copy: the run itself switches branches.
 ExecStartPre=/usr/bin/git fetch --quiet origin

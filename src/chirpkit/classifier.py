@@ -374,6 +374,11 @@ class InsectClassifier:
                 aggregate='mean'
             )
 
+            # The BirdNET extractor returns all zeros when it can't read the audio. Classifying
+            # that would name a species for a file that was never heard.
+            if not embedding.any():
+                raise ValueError(f"no usable audio in {audio_path}")
+
             # Get ensemble prediction
             logger.info("🎯 Running ensemble prediction...")
             result = self.ensemble_classifier.predict(embedding, top_k=top_k)
