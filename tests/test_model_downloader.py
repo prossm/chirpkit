@@ -36,3 +36,23 @@ def test_listing_covers_every_model(capsys):
 def test_perch_models_do_not_claim_a_git_lfs_copy(name, tmp_path):
     with pytest.raises(RuntimeError, match="only published as a GitHub release"):
         ModelDownloader._download_via_git_lfs(name, tmp_path)
+
+
+@pytest.mark.parametrize("own_encoder", [False, True])
+def test_auto_download_fetches_missing_perch_models(own_encoder, tmp_path, monkeypatch):
+    from chirpkit import InsectClassifier
+
+    fetched = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("CHIRPKIT_MODEL_DIR", str(tmp_path / "models"))
+    monkeypatch.delenv("CHIRPKIT_PERCH_ENSEMBLE_DIR", raising=False)
+    monkeypatch.delenv("CHIRPKIT_PERCH_WEIGHTS", raising=False)
+    if own_encoder:
+        monkeypatch.setenv("CHIRPKIT_PERCH_WEIGHTS", str(tmp_path / "mine"))
+    monkeypatch.setattr(ModelDownloader, "download_model", lambda name, **kwargs: fetched.append(name))
+    InsectClassifier(backbone="perch", auto_download=True, device="cpu").load_model()  # fails: nothing is really fetched
+    assert fetched == ["chirpkit-perch-ensemble"] + ([] if own_encoder else ["perch-v2"])
+
+    fetched.clear()
+    InsectClassifier(backbone="perch", device="cpu").load_model()
+    assert fetched == []

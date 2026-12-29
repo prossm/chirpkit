@@ -336,7 +336,7 @@ Examples:
   chirpkit-doctor          Check installation health
   chirpkit-fix             Auto-fix installation issues
   
-For more information, visit: https://github.com/patrickmetzger/chirpkit
+For more information, visit: https://github.com/prossm/chirpkit
         """
     )
     

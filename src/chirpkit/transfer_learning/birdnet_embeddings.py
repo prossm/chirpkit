@@ -105,6 +105,10 @@ class BirdNETEmbeddingExtractor:
         # Point to ChirpKit's downloaded models
         chirpkit_model_dir = cache_dir / 'birdnet'
 
+        if self.auto_download and not chirpkit_model_dir.exists():
+            from chirpkit.model_downloader import ModelDownloader
+            ModelDownloader.download_model('birdnet', cache_dir=cache_dir)
+
         if chirpkit_model_dir.exists():
             # Use ChirpKit's downloaded models
             birdnet_cfg.MODEL_PATH = str(chirpkit_model_dir / 'BirdNET_GLOBAL_6K_V2.4_Model_FP16.tflite')

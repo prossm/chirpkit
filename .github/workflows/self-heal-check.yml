@@ -39,12 +39,14 @@ jobs:
           set -o pipefail
           uv pip install --python ../venv --exclude-newer "$(date -d '7 days ago' +%F)" ".[$extras]" pip-audit 2>&1 | tee out/install.log
           uv pip freeze --python ../venv > out/versions.txt
-      - name: Tests
-        if: matrix.backbone == 'perch'
-        run: set -o pipefail; ../venv/bin/python -m pytest tests selfheal -q -rs 2>&1 | tee out/tests.log
       - name: Real recordings
-        if: success() || failure()
         run: set -o pipefail; repo=$PWD; cd "$RUNNER_TEMP" && "$repo/../venv/bin/python" "$repo/selfheal/recordings.py" 2>&1 | tee "$repo/out/recordings.log"
+      - name: Tests, including those that need the model files
+        if: matrix.backbone == 'perch' && (success() || failure())
+        run: |
+          ln -s "$CHIRPKIT_MODEL_DIR/perch-v2" models/perch-v2
+          cp "$CHIRPKIT_MODEL_DIR"/trained/chirpkit-perch-ensemble/*.pth models/trained/chirpkit-perch-ensemble/ || true
+          set -o pipefail; ../venv/bin/python -m pytest tests selfheal -q -rs 2>&1 | tee out/tests.log
       - name: Command line, for the review
         if: success() || failure()
         run: |
