@@ -208,10 +208,11 @@ class EnvironmentDetector:
             print()
         
         print("Alternative Installation Options:")
-        print("  • With UI: pip install chirpkit[ui]")
-        print("  • Development: pip install chirpkit[dev]")
-        print("  • Complete: pip install chirpkit[full]")
-        print("  • Older BirdNET backbone (non-commercial use only): pip install chirpkit[birdnet]")
+        print('  • With UI: pip install "chirpkit[ui] @ git+https://github.com/prossm/chirpkit.git"')
+        print('  • Development: pip install "chirpkit[dev] @ git+https://github.com/prossm/chirpkit.git"')
+        print('  • Complete: pip install "chirpkit[full] @ git+https://github.com/prossm/chirpkit.git"')
+        print("  • Older BirdNET backbone (non-commercial use only): "
+              'pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"')
         print()
 
 

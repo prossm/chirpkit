@@ -561,27 +561,27 @@ pip install tensorflow==2.6.0 chirpkit  # May conflict
 
 ChirpKit uses flexible dependency management with platform-specific optimizations:
 
-**Core Dependencies:**
+**Core Dependencies** (see `setup.py`):
 ```
-numpy>=1.21.0,<2.0.0
+numpy>=1.21.0
 librosa>=0.9.0
 scikit-learn>=1.0.0
 pandas>=1.3.0
-soundfile>=0.10.0
+soundfile>=0.12.0
+torch>=2.1.0
+perch-v2-pytorch (pinned commit)
 ```
 
-**Backend Options (choose one):**
+**Backbones:**
 ```bash
-# TensorFlow (recommended)
-pip install chirpkit[tensorflow-macos]  # macOS
-pip install chirpkit[tensorflow]        # Linux/Windows
-pip install chirpkit[tensorflow-gpu]    # With CUDA
+# Perch 2.0 (default): needs no TensorFlow
+pip install git+https://github.com/prossm/chirpkit.git
 
-# PyTorch (optional)
-pip install chirpkit[torch]
+# BirdNET (model 6.0, non-commercial use only): adds TensorFlow and BirdNET-Analyzer
+pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"
 
-# Complete installation
-pip install chirpkit[full]
+# Everything except BirdNET
+pip install "chirpkit[full] @ git+https://github.com/prossm/chirpkit.git"
 ```
 
 ## 🎨 Usage Examples

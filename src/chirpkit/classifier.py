@@ -267,7 +267,7 @@ class InsectClassifier:
         model_loaded = await self._load_ensemble()
 
         if not model_loaded:
-            raise RuntimeError(f"Failed to load ChirpKit ensemble model v{__model_version__}")
+            raise RuntimeError(f"Failed to load ChirpKit ensemble model v{model_version}")
 
         # Load species cache for Wikipedia data
         await self._load_species_cache()
