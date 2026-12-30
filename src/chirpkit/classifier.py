@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .dependencies import DependencyManager, requires_torch
 from ._version import __version__, __model_version__
-from .model_downloader import get_default_cache_dir
+from .model_downloader import checkout_model, get_default_cache_dir
 from .utils import get_chirpkit_logger
 
 logger = get_chirpkit_logger(__name__)
@@ -134,25 +134,24 @@ class InsectClassifier:
 
         # Wikipedia integration
         self.species_cache = {}
-        self.cache_file = Path("species_cache.json")
+        self.cache_file = get_default_cache_dir() / "species_cache.json"
         self.enable_enrichment = True
         
     def _resolve_perch_paths(self, ensemble_path: Optional[str], model_root: Optional[str] = None) -> Tuple[str, str]:
-        """Perch ensemble and encoder directories: argument, environment, model root, repo, then cache."""
+        """Perch ensemble and encoder directories: argument, environment, model root, git checkout, then cache."""
         import os
-        from .model_downloader import get_default_cache_dir
 
-        def pick(explicit, env, dev, cached):
+        def pick(explicit, env, name, cached):
             for p in (explicit, os.environ.get(env)):
                 if p:
                     return str(Path(p).expanduser())
-            return str(dev) if dev.exists() and not root else str(cached)
+            return str((not root and checkout_model(name)) or cached)
 
         root = model_root or os.environ.get("CHIRPKIT_ROOT_DIR")
         cache = self.perch_root = Path(root).expanduser() if root else get_default_cache_dir()
-        ens = pick(ensemble_path, "CHIRPKIT_PERCH_ENSEMBLE_DIR", Path("models/trained/chirpkit-perch-ensemble"),
+        ens = pick(ensemble_path, "CHIRPKIT_PERCH_ENSEMBLE_DIR", "chirpkit-perch-ensemble",
                    cache / "trained" / "chirpkit-perch-ensemble")
-        enc = pick(None, "CHIRPKIT_PERCH_WEIGHTS", Path("models/perch-v2"), cache / "perch-v2")
+        enc = pick(None, "CHIRPKIT_PERCH_WEIGHTS", "perch-v2", cache / "perch-v2")
         logger.info(f"Perch backbone: ensemble {ens}, encoder {enc}")
         return ens, enc
 
@@ -172,8 +171,7 @@ class InsectClassifier:
             Tuple of (ensemble_path, birdnet_path)
         """
         from .config import ModelDiscovery, ModelValidator
-        from .model_downloader import get_default_cache_dir
-        
+
         ensemble_path = self.config.ensemble_path
         birdnet_path = self.config.birdnet_model_path
         
@@ -214,17 +212,10 @@ class InsectClassifier:
         if self.config.fallback_to_default:
             logger.info("Falling back to default model paths")
             
-            # Try development mode first
-            dev_model_path = Path("models/trained/chirpkit-ensemble")
-            if dev_model_path.exists():
-                default_ensemble_path = str(dev_model_path)
-                default_birdnet_path = None  # Let BirdNET extractor handle this
-            else:
-                # Use environment-aware cache directory
-                cache_dir = get_default_cache_dir()
-                default_ensemble_path = str(cache_dir / "trained" / "chirpkit-ensemble")
-                default_birdnet_path = None
-            
+            default_ensemble_path = str(checkout_model("chirpkit-ensemble")
+                                        or get_default_cache_dir() / "trained" / "chirpkit-ensemble")
+            default_birdnet_path = None  # Let BirdNET extractor handle this
+
             logger.info(f"Default ensemble path: {default_ensemble_path}")
             return default_ensemble_path, default_birdnet_path
         
@@ -286,7 +277,8 @@ class InsectClassifier:
             try:
                 from .transfer_learning.birdnet_embeddings import BirdNETEmbeddingExtractor
             except ImportError as e:
-                raise ImportError(f"the BirdNET backbone needs extra packages: pip install chirpkit[birdnet] ({e})") from e
+                raise ImportError(f"the BirdNET backbone needs extra packages: "
+                                  f'pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git" ({e})') from e
 
             logger.info("📦 Loading BirdNET embedding extractor...")
             # Pass resolved BirdNET path if available
@@ -536,6 +528,7 @@ class InsectClassifier:
     async def _save_species_cache(self):
         """Save species info cache to disk"""
         try:
+            self.cache_file.parent.mkdir(parents=True, exist_ok=True)
             with open(self.cache_file, 'w') as f:
                 json.dump(self.species_cache, f, indent=2)
         except Exception as e:

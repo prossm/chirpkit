@@ -5,6 +5,7 @@ Downloads pre-trained models on first use from GitHub releases.
 Models are cached in ~/.chirpkit/models/ for subsequent use.
 """
 
+import hashlib
 import os
 import urllib.request
 import urllib.error
@@ -55,14 +56,53 @@ def get_default_cache_dir():
     return Path.home() / '.chirpkit' / 'models'
 
 
+# The commit whose Git LFS copies back up the release downloads. A commit can't be changed after
+# the fact, so what it holds is as trustworthy as the checksums below.
+REPO_URL = 'https://github.com/prossm/chirpkit.git'
+REPO_COMMIT = '1fe072c9a57d6a3f073483689215adfeb8c028ba'
+
+
+def checkout_model(model_name):
+    """
+    The copy of a model inside the git checkout this code runs from, if there is a complete one.
+
+    Only this code's own checkout counts, never the current folder: model files can run code when
+    they are loaded, so a folder ChirpKit merely happens to be run in must not supply them.
+
+    Returns:
+        Path or None: The model directory; None if not in a checkout, or its files aren't there
+        (Perch weights aren't in git, and Git LFS leaves small text stand-ins until 'git lfs pull')
+    """
+    folder = Path(__file__).resolve().parents[2] / 'models' / ModelDownloader.FOLDERS[model_name]
+    for name in ModelDownloader.MODELS[model_name]['files']:
+        if name in ('LICENSE', 'NOTICE'):
+            continue
+        if not (folder / name).is_file():
+            return None
+        with open(folder / name, 'rb') as f:
+            if f.read(23) == b'version https://git-lfs':
+                return None
+    return folder
+
+
 class ModelDownloader:
     """Download ChirpKit models on first use"""
 
+    # Where each model lives inside the models directory
+    FOLDERS = {
+        'chirpkit-ensemble': 'trained/chirpkit-ensemble',
+        'chirpkit-perch-ensemble': 'trained/chirpkit-perch-ensemble',
+        'perch-v2': 'perch-v2',
+        'birdnet': 'birdnet',
+    }
+
     # Model download URLs (GitHub Releases)
-    # Note: Release version should match package version (v0.2.0)
+    # Each download must match its SHA-256, or it isn't unpacked. Publishing a new file means adding
+    # its new checksum here.
     MODELS = {
         'chirpkit-ensemble': {
             'url': 'https://github.com/prossm/chirpkit/releases/download/v0.2.0/chirpkit-ensemble.zip',
+            'sha256': 'fad53cba761eefedff472d2f8ce0e3b28d691f8f8935a1a99300e9a9ea24771c',
             'size_mb': 19,
             'description': 'ChirpKit ensemble model v6.0 - 7-model ensemble (79.7% accuracy)',
             'files': [
@@ -79,16 +119,26 @@ class ModelDownloader:
         },
         'chirpkit-perch-ensemble': {
             'url': 'https://github.com/prossm/chirpkit/releases/download/v0.3.0/chirpkit-perch-ensemble.zip',
+            'sha256': 'c873162dc199932f5de7a9ce76b4d64ee44316b25f65e63cb5f644b0ed94c9bc',
             'description': 'ChirpKit 7-model ensemble on Perch 2.0 embeddings (model 7.0, 252 species)',
             'files': ['ensemble_info.json', 'classes.json'] + [f'ensemble_model_{i}.pth' for i in range(1, 8)],
         },
         'perch-v2': {
             'url': 'https://github.com/prossm/chirpkit/releases/download/v0.3.0/perch-v2-encoder.zip',
+            'sha256': 'eb7a242ca64d49d99e046915b36bde6294513e1c8f18ecc3d3aa9ab117491a0a',
             'description': 'Perch 2.0 encoder (Google, Apache 2.0) in PyTorch format, embeddings only',
             'files': ['encoder.safetensors', 'labels.csv', 'LICENSE', 'NOTICE'],
         },
         'birdnet': {
             'url': 'https://github.com/prossm/chirpkit/releases/download/v0.2.0/birdnet-models.zip',
+            'sha256': '79cd5c58bc1d6822d79f3cd423423181cee47df9a5fc2f4b5543738c96f0b1fe',
+            # This zip has no folder inside, and no labels, which come from the repository.
+            'has_folder': False,
+            'extra_files': {
+                'BirdNET_GLOBAL_6K_V2.4_Labels.txt': (
+                    f'https://raw.githubusercontent.com/prossm/chirpkit/{REPO_COMMIT}/models/birdnet/BirdNET_GLOBAL_6K_V2.4_Labels.txt',
+                    '7399780d6743a806d79857f3dea16d8be2ecbd44b745f7e378555bdb7742e685'),
+            },
             'size_mb': 25,
             'description': 'BirdNET v2.4 embedding extractor',
             'files': [
@@ -116,13 +166,7 @@ class ModelDownloader:
             cache_path.mkdir(parents=True, exist_ok=True)
             return cache_path
 
-        # Try to use package directory first (for development)
-        package_dir = Path(__file__).parent.parent.parent.parent / "models"
-        if package_dir.exists() and (package_dir / "trained").exists():
-            # Development mode - models are in repo
-            return package_dir
-
-        # Production mode - use environment-aware cache directory
+        # Use environment-aware cache directory
         home_dir = get_default_cache_dir()
         home_dir.mkdir(parents=True, exist_ok=True)
         return home_dir
@@ -171,18 +215,27 @@ class ModelDownloader:
         Raises:
             ValueError: If model name is unknown
         """
-        model_dir = ModelDownloader.get_models_dir(cache_dir)
+        if model_name not in ModelDownloader.FOLDERS:
+            raise ValueError(f"Unknown model: {model_name}")
+        return ModelDownloader.get_models_dir(cache_dir) / ModelDownloader.FOLDERS[model_name]
 
-        if model_name == 'chirpkit-ensemble':
-            return model_dir / "trained" / "chirpkit-ensemble"
-        elif model_name == 'birdnet':
-            return model_dir / "birdnet"
-        elif model_name == 'chirpkit-perch-ensemble':
-            return model_dir / "trained" / "chirpkit-perch-ensemble"
-        elif model_name == 'perch-v2':
-            return model_dir / "perch-v2"
+    @staticmethod
+    def _fetch(url, sha256, target):
+        """Download a file, and refuse it if it isn't exactly the one that was published"""
+        def show_progress(block_num, block_size, total_size):
+            downloaded = block_num * block_size
+            percent = min(100, downloaded * 100 / total_size) if total_size > 0 else 0
+            print(f"\r   Progress: {percent:.1f}%", end='', flush=True)
 
-        raise ValueError(f"Unknown model: {model_name}")
+        urllib.request.urlretrieve(url, target, show_progress)
+        print()  # New line after progress
+
+        digest = hashlib.sha256()
+        with open(target, 'rb') as f:
+            for block in iter(lambda: f.read(1 << 20), b''):
+                digest.update(block)
+        if digest.hexdigest() != sha256:
+            raise ValueError(f"{url} isn't the file that was published (its checksum differs), so it wasn't used")
 
     @staticmethod
     def _download_from_github_release(model_name, model_info, model_path):
@@ -193,28 +246,20 @@ class ModelDownloader:
         logger.info(f"   Source: GitHub Release")
         logger.info(f"   URL: {model_info['url']}")
 
-        # Create temp file for download
-        with tempfile.NamedTemporaryFile(delete=False, suffix='.zip') as tmp:
-            tmp_path = tmp.name
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archive = Path(tmpdir) / 'model.zip'
+            ModelDownloader._fetch(model_info['url'], model_info['sha256'], archive)
+            extra = {name: Path(tmpdir) / name for name in model_info.get('extra_files', {})}
+            for name, path in extra.items():
+                ModelDownloader._fetch(*model_info['extra_files'][name], path)
 
-        # Download with progress
-        def show_progress(block_num, block_size, total_size):
-            downloaded = block_num * block_size
-            percent = min(100, downloaded * 100 / total_size) if total_size > 0 else 0
-            print(f"\r   Progress: {percent:.1f}%", end='', flush=True)
-
-        urllib.request.urlretrieve(model_info['url'], tmp_path, show_progress)
-        print()  # New line after progress
-
-        # Extract
-        print(f"📦 Extracting to {model_path}...")
-        model_path.parent.mkdir(parents=True, exist_ok=True)
-
-        with zipfile.ZipFile(tmp_path, 'r') as zip_ref:
-            zip_ref.extractall(model_path.parent)
-
-        # Clean up temp file
-        os.unlink(tmp_path)
+            # Extract
+            print(f"📦 Extracting to {model_path}...")
+            model_path.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(archive) as zip_ref:
+                zip_ref.extractall(model_path.parent if model_info.get('has_folder', True) else model_path)
+            for name, path in extra.items():
+                shutil.copyfile(path, model_path / name)
 
         # Verify all expected files are present
         missing_files = []
@@ -238,36 +283,24 @@ class ModelDownloader:
 
         with tempfile.TemporaryDirectory() as tmpdir:
             try:
-                # Clone repository
-                print("   Cloning repository...")
-                subprocess.run(
-                    ['git', 'clone', '--depth', '1', 'https://github.com/prossm/chirpkit.git', tmpdir],
-                    check=True,
-                    capture_output=True,
-                    text=True
-                )
+                def git(*args):
+                    subprocess.run(['git', *args], cwd=tmpdir, check=True, capture_output=True, text=True,
+                                   env={**os.environ, 'GIT_LFS_SKIP_SMUDGE': '1'})
 
-                # Pull LFS files
+                print("   Cloning repository...")
+                git('init', '--quiet')
+                git('remote', 'add', 'origin', REPO_URL)
+                git('fetch', '--quiet', '--depth', '1', 'origin', REPO_COMMIT)
+                git('checkout', '--quiet', 'FETCH_HEAD')
+
+                # Pull this model's files only
                 print("   Pulling LFS files...")
-                subprocess.run(
-                    ['git', 'lfs', 'pull'],
-                    cwd=tmpdir,
-                    check=True,
-                    capture_output=True,
-                    text=True
-                )
+                folder = f'models/{ModelDownloader.FOLDERS[model_name]}'
+                git('lfs', 'pull', '--include', f'{folder}/*')
 
                 # Copy models to cache
-                if model_name == 'birdnet':
-                    src_path = Path(tmpdir) / 'models' / 'birdnet'
-                    dst_path = model_path
-                    dst_path.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
-                elif model_name == 'chirpkit-ensemble':
-                    src_path = Path(tmpdir) / 'models' / 'trained' / 'chirpkit-ensemble'
-                    dst_path = model_path
-                    dst_path.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
+                model_path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(Path(tmpdir) / folder, model_path, dirs_exist_ok=True)
 
                 print(f"✅ {model_name} downloaded via Git LFS!")
                 return model_path
@@ -360,81 +393,8 @@ class ModelDownloader:
 
     @staticmethod
     def download_model_legacy(model_name, force=False):
-        """
-        Legacy download method (kept for reference).
-        Use download_model() instead which has automatic fallbacks.
-        """
-        if model_name not in ModelDownloader.MODELS:
-            raise ValueError(f"Unknown model: {model_name}. Available: {list(ModelDownloader.MODELS.keys())}")
-
-        model_info = ModelDownloader.MODELS[model_name]
-        model_path = ModelDownloader.get_model_path(model_name)
-
-        # Check if already downloaded
-        if not force and ModelDownloader.check_model_exists(model_name):
-            print(f"✅ {model_name} already downloaded at {model_path}")
-            return model_path
-
-        print(f"📥 Downloading {model_info['description']}...")
-        if 'size_mb' in model_info:
-            print(f"   Size: ~{model_info['size_mb']}MB (one-time download)")
-        print(f"   URL: {model_info['url']}")
-
-        try:
-            # Create temp file for download
-            with tempfile.NamedTemporaryFile(delete=False, suffix='.zip') as tmp:
-                tmp_path = tmp.name
-
-            # Download with progress
-            def show_progress(block_num, block_size, total_size):
-                downloaded = block_num * block_size
-                percent = min(100, downloaded * 100 / total_size) if total_size > 0 else 0
-                print(f"\r   Progress: {percent:.1f}%", end='', flush=True)
-
-            urllib.request.urlretrieve(model_info['url'], tmp_path, show_progress)
-            print()  # New line after progress
-
-            # Extract
-            print(f"📦 Extracting to {model_path}...")
-            model_path.parent.mkdir(parents=True, exist_ok=True)
-
-            with zipfile.ZipFile(tmp_path, 'r') as zip_ref:
-                zip_ref.extractall(model_path.parent)
-
-            # Clean up temp file
-            os.unlink(tmp_path)
-
-            # Verify all expected files are present
-            missing_files = []
-            for file_name in model_info['files']:
-                if not (model_path / file_name).exists():
-                    missing_files.append(file_name)
-
-            if missing_files:
-                print(f"⚠️  Warning: Some files missing: {missing_files}")
-
-            print(f"✅ {model_name} downloaded successfully!")
-            return model_path
-
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                print(f"\n❌ Model not found at {model_info['url']}")
-                print(f"   The model may not be released yet.")
-                print(f"\n💡 For now, please use models from the git repository:")
-                print(f"   git clone https://github.com/prossm/chirpkit.git")
-                print(f"   cd chirpkit")
-                print(f"   git lfs pull  # Download model files")
-            else:
-                print(f"\n❌ HTTP Error {e.code}: {e.reason}")
-            raise
-
-        except Exception as e:
-            print(f"\n❌ Failed to download {model_name}: {e}")
-            print(f"\n💡 Manual installation:")
-            print(f"   1. Download from: {model_info['url']}")
-            print(f"   2. Extract to: {model_path}")
-            print(f"   Or clone the full repository with git lfs")
-            raise
+        """Old name of download_model(), which it calls, so that every download is checked."""
+        return ModelDownloader.download_model(model_name, force=force)
 
     @staticmethod
     def download_all_models(force=False, cache_dir=None):

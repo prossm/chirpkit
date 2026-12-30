@@ -87,7 +87,7 @@ class ChirpKitEnsembleClassifier:
 
     def __init__(
         self,
-        model_dir: str = "models/trained/chirpkit-ensemble",
+        model_dir: Optional[str] = None,
         mode: str = "ensemble",
         tta_rounds: int = 10,
         tta_noise_std: float = 0.01,
@@ -99,7 +99,7 @@ class ChirpKitEnsembleClassifier:
         Initialize ensemble classifier
 
         Args:
-            model_dir: Directory containing ensemble models
+            model_dir: Directory containing ensemble models (default: the git checkout's, else the cache)
             mode: Deployment mode ('single', 'ensemble', 'ensemble_tta')
             tta_rounds: Number of TTA rounds (only for ensemble_tta mode)
             tta_noise_std: Standard deviation for TTA Gaussian noise
@@ -111,6 +111,9 @@ class ChirpKitEnsembleClassifier:
                 wrong, see experiments/labels/. Model 7.0 has corrected labels instead.)
         """
         self.merge_duplicate_labels = merge_duplicate_labels
+        if model_dir is None:
+            from ..model_downloader import ModelDownloader, checkout_model
+            model_dir = checkout_model('chirpkit-ensemble') or ModelDownloader.get_model_path('chirpkit-ensemble')
         self.model_dir = Path(model_dir)
         self.mode = mode
         self.tta_rounds = tta_rounds
@@ -173,20 +176,12 @@ class ChirpKitEnsembleClassifier:
             raise FileNotFoundError(f"Ensemble info not found: {info_path}")
 
         # Load label encoder
-        # Try to find label encoder in embeddings directory
-        label_encoder_paths = [
-            self.model_dir / "label_encoder.joblib",
-            Path("data/embeddings/combined/label_encoder.joblib"),
-            Path("data/embeddings_kaggle/chirpkit-birdnet-embeddings/label_encoder.joblib"),
-        ]
-
-        for encoder_path in label_encoder_paths:
-            if encoder_path.exists():
-                self.label_encoder = joblib.load(encoder_path)
-                print(f"   ✓ Label encoder loaded from {encoder_path}")
-                break
-        else:
-            raise FileNotFoundError(f"Label encoder not found in any of: {label_encoder_paths}")
+        # A .joblib file can run code when it's opened, so only the one next to the model is used.
+        encoder_path = self.model_dir / "label_encoder.joblib"
+        if not encoder_path.exists():
+            raise FileNotFoundError(f"Label encoder not found: {encoder_path}")
+        self.label_encoder = joblib.load(encoder_path)
+        print(f"   ✓ Label encoder loaded from {encoder_path}")
 
         # Load models
         if self.mode == 'single':
@@ -211,7 +206,7 @@ class ChirpKitEnsembleClassifier:
 
     def _load_single_model(self, model_path: Path) -> DeepMLPClassifier:
         """Load a single model from checkpoint"""
-        checkpoint = torch.load(model_path, map_location=self.device)
+        checkpoint = torch.load(model_path, map_location=self.device, weights_only=True)
 
         model = DeepMLPClassifier(
             n_classes=self.n_classes,
@@ -375,7 +370,7 @@ class ChirpKitEnsembleClassifier:
 
 
 def load_ensemble_classifier(
-    model_dir: str = "models/trained/chirpkit-ensemble",
+    model_dir: Optional[str] = None,
     mode: str = "ensemble",
     **kwargs
 ) -> ChirpKitEnsembleClassifier:
@@ -383,7 +378,7 @@ def load_ensemble_classifier(
     Convenience function to create and load ChirpKit ensemble classifier
 
     Args:
-        model_dir: Directory containing ensemble models
+        model_dir: Directory containing ensemble models (default: the git checkout's, else the cache)
         mode: Deployment mode ('single', 'ensemble', 'ensemble_tta')
         **kwargs: Additional arguments for ChirpKitEnsembleClassifier
 
