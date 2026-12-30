@@ -201,7 +201,8 @@ def heal(base, day, report):
     """Check main, let Claude fix it, and check again. Returns the commit to publish, or None."""
     evidence = WORK / "evidence"
     healthy, report["checks"] = run_checks(day, evidence)
-    report["audits"] = audits(evidence)
+    report["audits"], unscanned = audits(evidence)
+    report["attention"] += unscanned
     ok, fixed, done = healthy, None, []
     try:
         for _ in range(2):  # a failed repair gets one more try, with the new failure as evidence
@@ -233,12 +234,20 @@ def heal(base, day, report):
 
 
 def audits(evidence):
-    found = []
+    """Known vulnerabilities in the packages ChirpKit installs, and the scans that failed."""
+    found, failed = {}, []
     for backbone in ("perch", "birdnet"):
-        path = evidence / backbone / "audit.log"
-        clean = path.exists() and "No known vulnerabilities found" in path.read_text(errors="replace")
-        found.append(f"packages with {backbone}: " + ("no known vulnerabilities" if clean else "**has findings, or the scan failed**"))
-    return found
+        try:
+            packages = json.loads((evidence / backbone / "audit.json").read_text())["dependencies"]
+            if not packages:
+                raise ValueError("nothing was scanned")
+            for p in packages:
+                for v in p.get("vulns", []):
+                    fix = f"fixed in {', '.join(v['fix_versions'])}" if v["fix_versions"] else "no fixed version yet"
+                    found.setdefault(f"{p['name']} {p['version']}: {v['id']}, {fix}", []).append(backbone)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            failed.append(f"The vulnerability scan of the {backbone} install failed ({type(e).__name__})")
+    return [f"{what} (installed with {' and '.join(where)})" for what, where in found.items()], failed
 
 
 def publish(fixed, base):
@@ -249,13 +258,18 @@ def publish(fixed, base):
     git("push", "origin", f"{fixed}:refs/heads/main")
 
 
-def write_report(report, problem):
+def write_report(report, problem, dry_run=False):
     def section(title, items):
         return f"### {title}\n" + "\n".join(f"- {i}" for i in items) + "\n\n" if items else ""
     text = section("Needs you", ([problem] if problem else []) + report["attention"])
-    text += section("Fixed and published to main", report["done"]) + section("Noticed, not changed", report["suggestions"])
-    text += section("Vulnerability scans", report["audits"]) + section("Notes", report["notes"])
+    text += section("Fixed, but not published (trial run)" if dry_run else "Fixed and published to main", report["done"]) + section("Noticed, not changed", report["suggestions"])
+    text += section("Known vulnerabilities in the packages it installs", report["audits"]) + section("Notes", report["notes"])
     return (text + (f"[Checks]({report['checks']})" if report.get("checks") else ""))[:60000]
+
+
+def headline(report):
+    n = len(report["audits"])
+    return f"working, with {n} known {'vulnerability' if n == 1 else 'vulnerabilities'}" if n else "all good"
 
 
 def send_report(title, text, ok):
@@ -298,8 +312,8 @@ def main():
         report["notes"] += [f"Fixed but not published: {d}" for d in report["done"]]
         report["done"] = []
     ok = not (problem or report["attention"])
-    title = f"ChirpKit weekly maintenance, {day}: " + ("all good" if ok else "needs you")
-    text = write_report(report, problem)
+    title = f"ChirpKit weekly maintenance, {day}: " + ("needs you" if not ok else headline(report))
+    text = write_report(report, problem, dry_run)
     print(f"\n{title}\n\n{text}", flush=True)
     if not dry_run:
         send_report(title, text, ok)
