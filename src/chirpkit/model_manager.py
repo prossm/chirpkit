@@ -5,6 +5,7 @@ Model management utilities for ChirpKit
 from pathlib import Path
 from typing import Optional, Tuple
 from ._version import __version__, __model_version__
+from .model_downloader import ModelDownloader, checkout_model
 from .utils import get_chirpkit_logger
 
 logger = get_chirpkit_logger(__name__)
@@ -12,17 +13,15 @@ logger = get_chirpkit_logger(__name__)
 class ModelManager:
     """Manages ChirpKit ensemble model paths"""
 
-    DEFAULT_MODEL_DIR = Path("models/trained/chirpkit-ensemble")
-
     @classmethod
     def get_default_model_path(cls) -> Path:
         """
         Get path to ensemble model directory
 
         Returns:
-            Path to ensemble model directory
+            Path to ensemble model directory (the git checkout's, else the cache)
         """
-        return cls.DEFAULT_MODEL_DIR
+        return checkout_model('chirpkit-ensemble') or ModelDownloader.get_model_path('chirpkit-ensemble')
 
     @classmethod
     def verify_ensemble_files(cls, model_dir: Optional[Path] = None) -> bool:
@@ -30,13 +29,13 @@ class ModelManager:
         Verify that all required ensemble files exist
 
         Args:
-            model_dir: Directory to check. Defaults to DEFAULT_MODEL_DIR
+            model_dir: Directory to check. Defaults to get_default_model_path()
 
         Returns:
             True if all files present, False otherwise
         """
         if model_dir is None:
-            model_dir = cls.DEFAULT_MODEL_DIR
+            model_dir = cls.get_default_model_path()
 
         required_files = [
             'ensemble_info.json',

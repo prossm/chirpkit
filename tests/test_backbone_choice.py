@@ -55,7 +55,7 @@ def test_birdnet_without_its_packages_says_what_to_install(tmp_path):
     done = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, capture_output=True, text=True, timeout=120,
                           env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
     assert done.returncode == 0, done.stderr[-2000:]
-    assert "pip install chirpkit[birdnet]" in done.stdout + done.stderr
+    assert 'pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"' in done.stdout + done.stderr
 
 
 def test_web_ui_builds_and_answers(monkeypatch):

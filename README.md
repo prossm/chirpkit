@@ -65,6 +65,7 @@ pip install "chirpkit[ui] @ git+https://github.com/prossm/chirpkit.git"
 **Models are downloaded separately** (~66 MB): the Perch 2.0 encoder and the 7-model ensemble.
 - 📂 **Default location:** `~/.chirpkit/models/`
 - 🐳 **Custom location:** Use `model_root` parameter or `CHIRPKIT_ROOT_DIR` environment variable
+- 🔒 **Checked:** every download must match a known SHA-256 checksum, or it isn't used
 - 🔧 **Auto-download:** Disabled by default - enable with `auto_download=True` or use existing models
 
 #### Option 2: Clone Repository (For Development)
@@ -445,75 +446,44 @@ chirpkit/
 
 ### Common Installation Issues
 
-#### TensorFlow Issues
+#### Version Conflicts
 
-**Problem**: `AttributeError: module 'tensorflow' has no attribute '__version__'`
-```bash
-# Corrupted TensorFlow installation
-pip uninstall tensorflow tensorflow-macos keras -y
-pip cache purge
-pip install tensorflow-macos  # macOS
-# OR
-pip install tensorflow        # Linux/Windows
-```
+Install ChirpKit in its own virtual environment, with pip only (mixing conda and pip for these packages often breaks them):
 
-**Problem**: Dependency solver failures, version conflicts
 ```bash
-# Don't mix conda and pip for ML packages
-# Use virtual environments with pip exclusively:
 python -m venv chirpkit_env
 source chirpkit_env/bin/activate  # Linux/macOS
 chirpkit_env\Scripts\activate     # Windows
-pip install chirpkit[full]
+pip install git+https://github.com/prossm/chirpkit.git
 ```
 
-#### Platform-Specific Solutions
+NumPy 1.21 and newer both work, including NumPy 2.
 
-**macOS Users:**
-- ✅ Use `tensorflow-macos` (includes Metal GPU support)
-- ✅ Don't install `tensorflow-metal` separately (built-in for TF 2.16+)
-- ✅ CPU-only operation is normal and sufficient for most use cases
+#### A Model File Is Refused
 
-**Linux Users:**
-- ✅ Use standard `tensorflow` package  
-- ✅ For GPU: Ensure CUDA drivers installed first
-- ✅ Check GPU availability: `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+ChirpKit checks every model it downloads against a known checksum, and doesn't use a file that differs. That usually
+means the download was cut off or changed on the way (by a proxy, for example). Try again on another network.
 
-**Windows Users:**
-- ✅ Use standard `tensorflow` package
-- ✅ For GPU: Install CUDA toolkit and cuDNN
-- ✅ Consider using WSL2 for better compatibility
+#### TensorFlow Issues (BirdNET Only)
 
-#### NumPy Version Conflicts
+The default Perch model doesn't use TensorFlow. If the older BirdNET model reports a broken TensorFlow, reinstall it:
 
-**Problem**: NumPy 2.x compatibility issues
 ```bash
-# Downgrade to compatible version
-pip install "numpy>=1.21.0,<2.0.0"
+pip uninstall tensorflow tensorflow-macos keras -y
+pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"
 ```
+
+#### GPU
+
+A GPU is optional; the CPU is enough for most uses. ChirpKit uses Apple GPUs (Metal) and NVIDIA GPUs (CUDA) when PyTorch
+finds them. To choose, set `CHIRPKIT_DEVICE` to `cpu`, `mps`, or `cuda`.
 
 ### Environment Detection
 
-ChirpKit automatically detects your environment and suggests optimal installation:
+To see how to install ChirpKit on your machine:
 
 ```bash
 chirpkit install-guide
-```
-
-Example output:
-```
-ChirpKit Installation Recommendations
-====================================
-Platform: Darwin arm64
-Python: 3.11
-
-Recommended Installation:
-  pip install chirpkit[tensorflow-macos]
-
-Notes:
-  • Apple Silicon detected - using tensorflow-macos
-  • GPU acceleration available via Metal Performance Shaders
-  • Consider installing with: pip install chirpkit[full]
 ```
 
 ### Diagnostic Tools
@@ -531,57 +501,45 @@ python -c "import chirpkit; chirpkit.DependencyManager.validate_installation()"
 
 ### Virtual Environment Best Practices
 
-**Recommended Setup:**
 ```bash
 # Create isolated environment
 python -m venv chirpkit_env
 source chirpkit_env/bin/activate
 
-# Install chirpkit with appropriate extras
-pip install chirpkit[full]  # Complete installation
+# Install ChirpKit with everything except BirdNET
+pip install "chirpkit[full] @ git+https://github.com/prossm/chirpkit.git"
 
 # Verify installation
 chirpkit-doctor
 ```
 
-**Avoid These Patterns:**
-```bash
-# ❌ Don't mix package managers
-conda install tensorflow-deps
-pip install chirpkit
-
-# ❌ Don't use system Python
-sudo pip install chirpkit
-
-# ❌ Don't ignore version constraints  
-pip install tensorflow==2.6.0 chirpkit  # May conflict
-```
+Don't install into the system Python (`sudo pip install`).
 
 ## 📋 Requirements
 
 ChirpKit uses flexible dependency management with platform-specific optimizations:
 
-**Core Dependencies:**
+**Core Dependencies** (see `setup.py`):
 ```
-numpy>=1.21.0,<2.0.0
+numpy>=1.21.0
 librosa>=0.9.0
 scikit-learn>=1.0.0
 pandas>=1.3.0
-soundfile>=0.10.0
+soundfile>=0.12.0
+torch>=2.1.0
+perch-v2-pytorch (pinned commit)
 ```
 
-**Backend Options (choose one):**
+**Backbones:**
 ```bash
-# TensorFlow (recommended)
-pip install chirpkit[tensorflow-macos]  # macOS
-pip install chirpkit[tensorflow]        # Linux/Windows
-pip install chirpkit[tensorflow-gpu]    # With CUDA
+# Perch 2.0 (default): needs no TensorFlow
+pip install git+https://github.com/prossm/chirpkit.git
 
-# PyTorch (optional)
-pip install chirpkit[torch]
+# BirdNET (model 6.0, non-commercial use only): adds TensorFlow and BirdNET-Analyzer
+pip install "chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git"
 
-# Complete installation
-pip install chirpkit[full]
+# Everything except BirdNET
+pip install "chirpkit[full] @ git+https://github.com/prossm/chirpkit.git"
 ```
 
 ## 🎨 Usage Examples

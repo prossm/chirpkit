@@ -58,7 +58,7 @@ except ImportError:
 
 if not USING_BIRDNET_ANALYZER:
     logger.info("ℹ️  BirdNET-Analyzer not available - using standalone TFLite implementation")
-    logger.info("💡 Install with: pip install 'birdnet-analyzer @ git+https://github.com/kahst/BirdNET-Analyzer.git'")
+    logger.info("💡 Install with: pip install 'chirpkit[birdnet] @ git+https://github.com/prossm/chirpkit.git'")
 
 
 class BirdNETEmbeddingExtractor:
@@ -81,7 +81,7 @@ class BirdNETEmbeddingExtractor:
 
         if USING_BIRDNET_ANALYZER:
             # Use full BirdNET-Analyzer (for training)
-            self._init_with_analyzer()
+            self._init_with_analyzer(model_path)
         else:
             # Use standalone TFLite (for inference)
             self._init_standalone(model_path)
@@ -92,8 +92,11 @@ class BirdNETEmbeddingExtractor:
         print(f"   Embedding dim: {self.EMBEDDING_DIM}")
         print(f"   Bandpass filter: {self.BANDPASS_FMIN}-{self.BANDPASS_FMAX}Hz")
 
-    def _init_with_analyzer(self):
+    def _init_with_analyzer(self, model_path=None):
         """Initialize using full BirdNET-Analyzer"""
+        if model_path is not None and not Path(model_path).is_file():
+            raise FileNotFoundError(f"BirdNET model not found at {model_path}")
+
         # Import get_default_cache_dir to respect environment variables
         try:
             from chirpkit.model_downloader import get_default_cache_dir
@@ -105,11 +108,17 @@ class BirdNETEmbeddingExtractor:
         # Point to ChirpKit's downloaded models
         chirpkit_model_dir = cache_dir / 'birdnet'
 
-        if self.auto_download and not chirpkit_model_dir.exists():
+        if model_path is None and self.auto_download and not chirpkit_model_dir.exists():
             from chirpkit.model_downloader import ModelDownloader
             ModelDownloader.download_model('birdnet', cache_dir=cache_dir)
 
-        if chirpkit_model_dir.exists():
+        if model_path is not None:
+            # The model the user chose; its labels are used if they are next to it
+            birdnet_cfg.MODEL_PATH = str(model_path)
+            labels = Path(model_path).with_name('BirdNET_GLOBAL_6K_V2.4_Labels.txt')
+            if labels.exists():
+                birdnet_cfg.LABELS_FILE = str(labels)
+        elif chirpkit_model_dir.exists():
             # Use ChirpKit's downloaded models
             birdnet_cfg.MODEL_PATH = str(chirpkit_model_dir / 'BirdNET_GLOBAL_6K_V2.4_Model_FP16.tflite')
             birdnet_cfg.LABELS_FILE = str(chirpkit_model_dir / 'BirdNET_GLOBAL_6K_V2.4_Labels.txt')

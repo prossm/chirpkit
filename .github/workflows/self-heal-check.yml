@@ -63,8 +63,8 @@ jobs:
         if: success() || failure()
         run: |
           grep -vE ' @ |^chirpkit' out/versions.txt | sed 's/+cpu$//' > out/audited.txt
-          ../venv/bin/pip-audit --no-deps --disable-pip -r out/audited.txt > out/audit.log 2>&1 || true
-          cat out/audit.log
+          ../venv/bin/pip-audit --no-deps --disable-pip -f json -r out/audited.txt > out/audit.json 2> out/audit.log || true
+          cat out/audit.log out/audit.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: '${{ matrix.backbone }}', path: out, retention-days: 14 }

@@ -1,4 +1,5 @@
 """The limits on what the weekly self-heal may publish."""
+import json
 import shutil
 import subprocess
 import sys
@@ -64,3 +65,18 @@ def test_anything_else_is_refused(repo, monkeypatch, break_it, reason):
     break_it(edited)
     assert reason in selfheal.take_edits(edited, clone)
     assert not subprocess.run(["git", "status", "--porcelain"], cwd=clone, capture_output=True, text=True).stdout
+
+
+def test_report_names_vulnerabilities_and_failed_scans(tmp_path):
+    (tmp_path / "perch").mkdir()
+    (tmp_path / "perch/audit.json").write_text(json.dumps({"dependencies": [
+        {"name": "numpy", "version": "2.0", "vulns": []},
+        {"name": "pillow", "version": "13.0.0", "vulns": [{"id": "CVE-1", "fix_versions": []}]}]}))
+    found, failed = selfheal.audits(tmp_path)
+    assert found == ["pillow 13.0.0: CVE-1, no fixed version yet (installed with perch)"]
+    assert len(failed) == 1 and "birdnet" in failed[0]
+    assert selfheal.headline({"audits": found}) == "working, with 1 known vulnerability"
+    assert selfheal.headline({"audits": []}) == "all good"
+    report = {"attention": [], "done": ["a fix"], "suggestions": [], "audits": found, "notes": []}
+    assert "pillow" in selfheal.write_report(report, None) and "published to main" in selfheal.write_report(report, None)
+    assert "not published" in selfheal.write_report(report, None, dry_run=True)

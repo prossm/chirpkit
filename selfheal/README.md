@@ -25,7 +25,7 @@ out each week whether those still work, and adapting the code when they don't.
 
     systemctl --user list-timers chirpkit-selfheal.timer      # next run
     systemctl --user start --no-block chirpkit-selfheal       # run now
-    journalctl --user -u chirpkit-selfheal -f                 # watch
+    journalctl _SYSTEMD_USER_UNIT=chirpkit-selfheal.service -f  # watch
     systemctl --user disable --now chirpkit-selfheal.timer    # turn it off
     python3 ~/chirpkit-selfheal/runner/selfheal/selfheal.py --dry-run
 
