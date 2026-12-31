@@ -101,6 +101,7 @@ def test_auto_download_fetches_missing_perch_models(own_encoder, tmp_path, monke
     from chirpkit import InsectClassifier
 
     fetched = []
+    monkeypatch.setattr("chirpkit.classifier.checkout_model", lambda name: None)  # no models in this checkout
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("CHIRPKIT_MODEL_DIR", str(tmp_path / "models"))
     monkeypatch.delenv("CHIRPKIT_PERCH_ENSEMBLE_DIR", raising=False)
